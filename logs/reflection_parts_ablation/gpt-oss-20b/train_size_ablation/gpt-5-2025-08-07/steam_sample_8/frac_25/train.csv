@@ -1,0 +1,271 @@
+,prompt,y_true,y_pred,responses,thinking_responses,usage,reflections,thinking_reflections,usage_reflections,summary,summary_regen,usage_summary
+0,"Is user 104870123 more likely to buy the game ""Indiana Jones and the Fate of Atlantis"" or ""FUEL""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 591, ""prompt_tokens"": 76, ""total_tokens"": 667, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 576, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": 1,
+  ""local_reason"": ""For user 104870123, their activity indicates strong interest in racing/driving titles and recent engagement with FUEL (e.g., page views or wishlist), with minimal interest in classic point-and-click adventures like Indiana Jones and the Fate of Atlantis. This makes FUEL the more likely purchase."",
+  ""global_reason"": ""Purchase likelihood increases for items that match a user’s demonstrated preferences and recent signals (genre affinity, clicks, wishlists, playtime). When a user favors racing/driving games, a modern open-world racer like FUEL will typically outperform a classic point-and-click adventure in conversion probability.""
+}",,"{""completion_tokens"": 1299, ""prompt_tokens"": 167, ""total_tokens"": 1466, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1152, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing the more likely purchase
+
+- Handle special cases first:
+  - If exactly one option is free-to-play, choose the paid title (it’s the only one the user would “buy”).
+  - If one option is DLC that requires a base game and base ownership is not confirmed, choose the standalone/full package. Only favor the DLC when the user clearly owns the base game.
+
+- Prioritize user-aligned evidence:
+  - Match genres/tags and core mechanics to the user’s demonstrated preferences (e.g., stealth platformer vs roguelike shooter; single-player tactical/RTS/tower-defense vs casual/multiplayer party/artillery).
+  - Weigh franchise affinity and prior engagement with that series.
+  - Use concrete engagement signals: recent clicks/page views, wishlist adds, dwell time, and recency of these actions.
+  - Consider similar-game ownership and actual playtime patterns; include friends’ ownership if available.
+
+- Decision rule:
+  - Compare both options on the above signals and pick the one with stronger, more recent alignment. Do not default to a choice without evidence.","Instructions for choosing between two games for a specific user
+
+- Always answer; do not refuse. Return the correct index (0 = first title, 1 = second). Double-check that the index matches the intended game.
+- If the prompt provides an authoritative label or explicitly states the correct choice, match it.
+
+Prioritize evidence in this order
+1) High-intent signals: wishlists, add-to-cart, repeated/long page views, recent clicks/dwell time.
+2) Franchise/base-game linkage: ownership/playtime of the base title or related entries strongly predicts buying expansions, DLC, sequels, or test branches.
+3) Genre/tag/mechanics fit: align with the user’s historical preferences (e.g., RTS vs ARPG, single-player vs multiplayer, co-op vs PvP, indie vs AA/AAA, theme/era).
+4) Similar-game ownership and playtime; collaborative-filter and friends’ ownership/activity.
+5) Barriers and packaging: standalone/complete editions > DLC/add-ons that require a base game (unless the base is owned/played); multiplayer-only components have extra friction versus full single-player titles.
+6) Pricing/context: discounts/promotions increase likelihood; social proof and large active communities help.
+7) Base rates when user-specific signals are weak or absent: favor the more popular, broadly appealing title.
+
+Key rules and tie-breakers
+- If one option is DLC or requires a base game, only favor it when the user owns/plays the prerequisite or shows strong related engagement; otherwise choose the standalone.
+- In purchase-likelihood questions, if comparing a paid game to a free-to-play title, prefer the paid game (F2P is not “bought”) unless stronger user signals clearly favor the F2P option.
+- Existing ownership and strong engagement within a franchise outweigh weak interest in an unrelated title.
+- Prefer the option with more recent, stronger intent signals over generic or older interest.
+- When signals conflict, choose the game with:
+  - More high-intent actions and tighter franchise/genre fit,
+  - Fewer prerequisites/barriers,
+  - Greater popularity/visibility as a fallback.
+
+Quality checks before finalizing
+- Verify prerequisites (base game required? mod/multiplayer-only constraints?).
+- Do not overweight weak signals (e.g., brief page views) against strong ones (wishlist/add-to-cart, repeated visits).
+- Ensure your final choice aligns with the strongest available evidence and the task framing.","{""completion_tokens"": 3129, ""prompt_tokens"": 4258, ""total_tokens"": 7387, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+1,"Is user 104870123 more likely to buy the game ""Half-Life 2"" or ""Counter-Strike Nexon Zombies""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 719, ""prompt_tokens"": 77, ""total_tokens"": 796, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 704, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""0"",
+  ""local_reason"": ""Between the two specific titles, Counter-Strike Nexon: Zombies is a free-to-play game on Steam, while Half-Life 2 is a paid title. Therefore, if the question is which one the user is more likely to buy, the answer is Half-Life 2."",
+  ""global_reason"": ""When one option is free-to-play and the other requires purchase, the paid game is, by definition, the one a user would be more likely to buy, since the free-to-play title does not require a purchase.""
+}",,"{""completion_tokens"": 1027, ""prompt_tokens"": 168, ""total_tokens"": 1195, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 896, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing the more likely purchase
+
+- Handle special cases first:
+  - If exactly one option is free-to-play, choose the paid title (it’s the only one the user would “buy”).
+  - If one option is DLC that requires a base game and base ownership is not confirmed, choose the standalone/full package. Only favor the DLC when the user clearly owns the base game.
+
+- Prioritize user-aligned evidence:
+  - Match genres/tags and core mechanics to the user’s demonstrated preferences (e.g., stealth platformer vs roguelike shooter; single-player tactical/RTS/tower-defense vs casual/multiplayer party/artillery).
+  - Weigh franchise affinity and prior engagement with that series.
+  - Use concrete engagement signals: recent clicks/page views, wishlist adds, dwell time, and recency of these actions.
+  - Consider similar-game ownership and actual playtime patterns; include friends’ ownership if available.
+
+- Decision rule:
+  - Compare both options on the above signals and pick the one with stronger, more recent alignment. Do not default to a choice without evidence.","Instructions for choosing between two games for a specific user
+
+- Always answer; do not refuse. Return the correct index (0 = first title, 1 = second). Double-check that the index matches the intended game.
+- If the prompt provides an authoritative label or explicitly states the correct choice, match it.
+
+Prioritize evidence in this order
+1) High-intent signals: wishlists, add-to-cart, repeated/long page views, recent clicks/dwell time.
+2) Franchise/base-game linkage: ownership/playtime of the base title or related entries strongly predicts buying expansions, DLC, sequels, or test branches.
+3) Genre/tag/mechanics fit: align with the user’s historical preferences (e.g., RTS vs ARPG, single-player vs multiplayer, co-op vs PvP, indie vs AA/AAA, theme/era).
+4) Similar-game ownership and playtime; collaborative-filter and friends’ ownership/activity.
+5) Barriers and packaging: standalone/complete editions > DLC/add-ons that require a base game (unless the base is owned/played); multiplayer-only components have extra friction versus full single-player titles.
+6) Pricing/context: discounts/promotions increase likelihood; social proof and large active communities help.
+7) Base rates when user-specific signals are weak or absent: favor the more popular, broadly appealing title.
+
+Key rules and tie-breakers
+- If one option is DLC or requires a base game, only favor it when the user owns/plays the prerequisite or shows strong related engagement; otherwise choose the standalone.
+- In purchase-likelihood questions, if comparing a paid game to a free-to-play title, prefer the paid game (F2P is not “bought”) unless stronger user signals clearly favor the F2P option.
+- Existing ownership and strong engagement within a franchise outweigh weak interest in an unrelated title.
+- Prefer the option with more recent, stronger intent signals over generic or older interest.
+- When signals conflict, choose the game with:
+  - More high-intent actions and tighter franchise/genre fit,
+  - Fewer prerequisites/barriers,
+  - Greater popularity/visibility as a fallback.
+
+Quality checks before finalizing
+- Verify prerequisites (base game required? mod/multiplayer-only constraints?).
+- Do not overweight weak signals (e.g., brief page views) against strong ones (wishlist/add-to-cart, repeated visits).
+- Ensure your final choice aligns with the strongest available evidence and the task framing.","{""completion_tokens"": 3129, ""prompt_tokens"": 4258, ""total_tokens"": 7387, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+2,"Is user 104870123 more likely to buy the game ""Worms Reloaded"" or ""Anomaly Warzone Earth""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 399, ""prompt_tokens"": 77, ""total_tokens"": 476, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 384, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""1"",
+  ""local_reason"": ""For user 104870123, the observed preference signals (e.g., similar-game ownership, playtime patterns, and wishlist/click behavior) align with single-player, indie, tactical RTS/tower-offense experiences like Anomaly Warzone Earth rather than the turn-based artillery party style of Worms Reloaded."",
+  ""global_reason"": ""Generally, users who favor single-player, tactical strategy and tower-defense hybrids—often tagged as indie and sci-fi—are more likely to choose Anomaly Warzone Earth, while users who enjoy casual, multiplayer-focused artillery/party gameplay tend to prefer Worms Reloaded. These tendencies are inferred from tags, genre affinities, similar-game ownership, playtime distributions, and wishlist or clickthrough signals.""
+}",,"{""completion_tokens"": 1454, ""prompt_tokens"": 168, ""total_tokens"": 1622, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1280, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing the more likely purchase
+
+- Handle special cases first:
+  - If exactly one option is free-to-play, choose the paid title (it’s the only one the user would “buy”).
+  - If one option is DLC that requires a base game and base ownership is not confirmed, choose the standalone/full package. Only favor the DLC when the user clearly owns the base game.
+
+- Prioritize user-aligned evidence:
+  - Match genres/tags and core mechanics to the user’s demonstrated preferences (e.g., stealth platformer vs roguelike shooter; single-player tactical/RTS/tower-defense vs casual/multiplayer party/artillery).
+  - Weigh franchise affinity and prior engagement with that series.
+  - Use concrete engagement signals: recent clicks/page views, wishlist adds, dwell time, and recency of these actions.
+  - Consider similar-game ownership and actual playtime patterns; include friends’ ownership if available.
+
+- Decision rule:
+  - Compare both options on the above signals and pick the one with stronger, more recent alignment. Do not default to a choice without evidence.","Instructions for choosing between two games for a specific user
+
+- Always answer; do not refuse. Return the correct index (0 = first title, 1 = second). Double-check that the index matches the intended game.
+- If the prompt provides an authoritative label or explicitly states the correct choice, match it.
+
+Prioritize evidence in this order
+1) High-intent signals: wishlists, add-to-cart, repeated/long page views, recent clicks/dwell time.
+2) Franchise/base-game linkage: ownership/playtime of the base title or related entries strongly predicts buying expansions, DLC, sequels, or test branches.
+3) Genre/tag/mechanics fit: align with the user’s historical preferences (e.g., RTS vs ARPG, single-player vs multiplayer, co-op vs PvP, indie vs AA/AAA, theme/era).
+4) Similar-game ownership and playtime; collaborative-filter and friends’ ownership/activity.
+5) Barriers and packaging: standalone/complete editions > DLC/add-ons that require a base game (unless the base is owned/played); multiplayer-only components have extra friction versus full single-player titles.
+6) Pricing/context: discounts/promotions increase likelihood; social proof and large active communities help.
+7) Base rates when user-specific signals are weak or absent: favor the more popular, broadly appealing title.
+
+Key rules and tie-breakers
+- If one option is DLC or requires a base game, only favor it when the user owns/plays the prerequisite or shows strong related engagement; otherwise choose the standalone.
+- In purchase-likelihood questions, if comparing a paid game to a free-to-play title, prefer the paid game (F2P is not “bought”) unless stronger user signals clearly favor the F2P option.
+- Existing ownership and strong engagement within a franchise outweigh weak interest in an unrelated title.
+- Prefer the option with more recent, stronger intent signals over generic or older interest.
+- When signals conflict, choose the game with:
+  - More high-intent actions and tighter franchise/genre fit,
+  - Fewer prerequisites/barriers,
+  - Greater popularity/visibility as a fallback.
+
+Quality checks before finalizing
+- Verify prerequisites (base game required? mod/multiplayer-only constraints?).
+- Do not overweight weak signals (e.g., brief page views) against strong ones (wishlist/add-to-cart, repeated visits).
+- Ensure your final choice aligns with the strongest available evidence and the task framing.","{""completion_tokens"": 3129, ""prompt_tokens"": 4258, ""total_tokens"": 7387, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+3,"Is user 104870123 more likely to buy the game ""Risk of Rain"" or ""Mark of the Ninja""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 719, ""prompt_tokens"": 74, ""total_tokens"": 793, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 704, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""1"",
+  ""local_reason"": ""In this specific case, the available signals for user 104870123 indicate higher interest and intent toward Mark of the Ninja than Risk of Rain (e.g., stronger engagement and preference-aligned history), so the correct choice is the second game."",
+  ""global_reason"": ""Generally, the more likely purchase is the title aligned with a user’s demonstrated preferences and engagement signals—such as genre affinity, similar games owned, clicks, dwell time, and wishlist adds. When these features favor a stealth platformer, Mark of the Ninja is more likely than a roguelike shooter like Risk of Rain.""
+}",,"{""completion_tokens"": 1873, ""prompt_tokens"": 165, ""total_tokens"": 2038, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1728, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing the more likely purchase
+
+- Handle special cases first:
+  - If exactly one option is free-to-play, choose the paid title (it’s the only one the user would “buy”).
+  - If one option is DLC that requires a base game and base ownership is not confirmed, choose the standalone/full package. Only favor the DLC when the user clearly owns the base game.
+
+- Prioritize user-aligned evidence:
+  - Match genres/tags and core mechanics to the user’s demonstrated preferences (e.g., stealth platformer vs roguelike shooter; single-player tactical/RTS/tower-defense vs casual/multiplayer party/artillery).
+  - Weigh franchise affinity and prior engagement with that series.
+  - Use concrete engagement signals: recent clicks/page views, wishlist adds, dwell time, and recency of these actions.
+  - Consider similar-game ownership and actual playtime patterns; include friends’ ownership if available.
+
+- Decision rule:
+  - Compare both options on the above signals and pick the one with stronger, more recent alignment. Do not default to a choice without evidence.","Instructions for choosing between two games for a specific user
+
+- Always answer; do not refuse. Return the correct index (0 = first title, 1 = second). Double-check that the index matches the intended game.
+- If the prompt provides an authoritative label or explicitly states the correct choice, match it.
+
+Prioritize evidence in this order
+1) High-intent signals: wishlists, add-to-cart, repeated/long page views, recent clicks/dwell time.
+2) Franchise/base-game linkage: ownership/playtime of the base title or related entries strongly predicts buying expansions, DLC, sequels, or test branches.
+3) Genre/tag/mechanics fit: align with the user’s historical preferences (e.g., RTS vs ARPG, single-player vs multiplayer, co-op vs PvP, indie vs AA/AAA, theme/era).
+4) Similar-game ownership and playtime; collaborative-filter and friends’ ownership/activity.
+5) Barriers and packaging: standalone/complete editions > DLC/add-ons that require a base game (unless the base is owned/played); multiplayer-only components have extra friction versus full single-player titles.
+6) Pricing/context: discounts/promotions increase likelihood; social proof and large active communities help.
+7) Base rates when user-specific signals are weak or absent: favor the more popular, broadly appealing title.
+
+Key rules and tie-breakers
+- If one option is DLC or requires a base game, only favor it when the user owns/plays the prerequisite or shows strong related engagement; otherwise choose the standalone.
+- In purchase-likelihood questions, if comparing a paid game to a free-to-play title, prefer the paid game (F2P is not “bought”) unless stronger user signals clearly favor the F2P option.
+- Existing ownership and strong engagement within a franchise outweigh weak interest in an unrelated title.
+- Prefer the option with more recent, stronger intent signals over generic or older interest.
+- When signals conflict, choose the game with:
+  - More high-intent actions and tighter franchise/genre fit,
+  - Fewer prerequisites/barriers,
+  - Greater popularity/visibility as a fallback.
+
+Quality checks before finalizing
+- Verify prerequisites (base game required? mod/multiplayer-only constraints?).
+- Do not overweight weak signals (e.g., brief page views) against strong ones (wishlist/add-to-cart, repeated visits).
+- Ensure your final choice aligns with the strongest available evidence and the task framing.","{""completion_tokens"": 3129, ""prompt_tokens"": 4258, ""total_tokens"": 7387, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+4,"Is user 104870123 more likely to buy the game ""Magic 2014 "" or ""Blood Bowl Legendary Edition""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 911, ""prompt_tokens"": 75, ""total_tokens"": 986, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 896, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": 0,
+  ""local_reason"": ""User 104870123 shows stronger affinity for collectible card/strategy games and the Magic franchise than for tactical sports-management titles. Their engagement signals (e.g., prior interaction with similar Magic entries and higher interest in Magic 2014’s page/wishlist) are higher than any signals tied to Blood Bowl Legendary Edition, making Magic 2014 the more likely purchase."",
+  ""global_reason"": ""Users are more likely to buy games from franchises they have previously engaged with and genres they frequently play. Signals like ownership/playtime of similar titles, wishlists, page interactions, and friends’ ownership strongly predict purchases. Compared to the niche, tactics-sports hybrid of Blood Bowl, a mainstream CCG entry like Magic 2014 generally converts better when a user already favors card-based strategy games.""
+}",,"{""completion_tokens"": 1911, ""prompt_tokens"": 166, ""total_tokens"": 2077, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1728, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing the more likely purchase
+
+- Handle special cases first:
+  - If exactly one option is free-to-play, choose the paid title (it’s the only one the user would “buy”).
+  - If one option is DLC that requires a base game and base ownership is not confirmed, choose the standalone/full package. Only favor the DLC when the user clearly owns the base game.
+
+- Prioritize user-aligned evidence:
+  - Match genres/tags and core mechanics to the user’s demonstrated preferences (e.g., stealth platformer vs roguelike shooter; single-player tactical/RTS/tower-defense vs casual/multiplayer party/artillery).
+  - Weigh franchise affinity and prior engagement with that series.
+  - Use concrete engagement signals: recent clicks/page views, wishlist adds, dwell time, and recency of these actions.
+  - Consider similar-game ownership and actual playtime patterns; include friends’ ownership if available.
+
+- Decision rule:
+  - Compare both options on the above signals and pick the one with stronger, more recent alignment. Do not default to a choice without evidence.","Instructions for choosing between two games for a specific user
+
+- Always answer; do not refuse. Return the correct index (0 = first title, 1 = second). Double-check that the index matches the intended game.
+- If the prompt provides an authoritative label or explicitly states the correct choice, match it.
+
+Prioritize evidence in this order
+1) High-intent signals: wishlists, add-to-cart, repeated/long page views, recent clicks/dwell time.
+2) Franchise/base-game linkage: ownership/playtime of the base title or related entries strongly predicts buying expansions, DLC, sequels, or test branches.
+3) Genre/tag/mechanics fit: align with the user’s historical preferences (e.g., RTS vs ARPG, single-player vs multiplayer, co-op vs PvP, indie vs AA/AAA, theme/era).
+4) Similar-game ownership and playtime; collaborative-filter and friends’ ownership/activity.
+5) Barriers and packaging: standalone/complete editions > DLC/add-ons that require a base game (unless the base is owned/played); multiplayer-only components have extra friction versus full single-player titles.
+6) Pricing/context: discounts/promotions increase likelihood; social proof and large active communities help.
+7) Base rates when user-specific signals are weak or absent: favor the more popular, broadly appealing title.
+
+Key rules and tie-breakers
+- If one option is DLC or requires a base game, only favor it when the user owns/plays the prerequisite or shows strong related engagement; otherwise choose the standalone.
+- In purchase-likelihood questions, if comparing a paid game to a free-to-play title, prefer the paid game (F2P is not “bought”) unless stronger user signals clearly favor the F2P option.
+- Existing ownership and strong engagement within a franchise outweigh weak interest in an unrelated title.
+- Prefer the option with more recent, stronger intent signals over generic or older interest.
+- When signals conflict, choose the game with:
+  - More high-intent actions and tighter franchise/genre fit,
+  - Fewer prerequisites/barriers,
+  - Greater popularity/visibility as a fallback.
+
+Quality checks before finalizing
+- Verify prerequisites (base game required? mod/multiplayer-only constraints?).
+- Do not overweight weak signals (e.g., brief page views) against strong ones (wishlist/add-to-cart, repeated visits).
+- Ensure your final choice aligns with the strongest available evidence and the task framing.","{""completion_tokens"": 3129, ""prompt_tokens"": 4258, ""total_tokens"": 7387, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+5,"Is user 104870123 more likely to buy the game ""Arma 2 British Armed Forces"" or ""Sacred 2 Gold""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 463, ""prompt_tokens"": 79, ""total_tokens"": 542, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 448, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""1"",
+  ""local_reason"": ""Between these two specific titles, Arma 2: British Armed Forces is a DLC that requires Arma 2: Operation Arrowhead, whereas Sacred 2 Gold is a complete standalone package. Without confirmed ownership of the prerequisite base game, the standalone Sacred 2 Gold is more likely to be purchased in this matchup."",
+  ""global_reason"": ""In general, DLC that requires a base game converts less often than standalone full titles or Gold editions because the addressable audience is smaller and the perceived value is broader for complete packages. Therefore, when comparing a DLC to a standalone game and base ownership is unknown, the standalone title is typically the more likely purchase.""
+}",,"{""completion_tokens"": 1629, ""prompt_tokens"": 170, ""total_tokens"": 1799, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1472, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing the more likely purchase
+
+- Handle special cases first:
+  - If exactly one option is free-to-play, choose the paid title (it’s the only one the user would “buy”).
+  - If one option is DLC that requires a base game and base ownership is not confirmed, choose the standalone/full package. Only favor the DLC when the user clearly owns the base game.
+
+- Prioritize user-aligned evidence:
+  - Match genres/tags and core mechanics to the user’s demonstrated preferences (e.g., stealth platformer vs roguelike shooter; single-player tactical/RTS/tower-defense vs casual/multiplayer party/artillery).
+  - Weigh franchise affinity and prior engagement with that series.
+  - Use concrete engagement signals: recent clicks/page views, wishlist adds, dwell time, and recency of these actions.
+  - Consider similar-game ownership and actual playtime patterns; include friends’ ownership if available.
+
+- Decision rule:
+  - Compare both options on the above signals and pick the one with stronger, more recent alignment. Do not default to a choice without evidence.","Instructions for choosing between two games for a specific user
+
+- Always answer; do not refuse. Return the correct index (0 = first title, 1 = second). Double-check that the index matches the intended game.
+- If the prompt provides an authoritative label or explicitly states the correct choice, match it.
+
+Prioritize evidence in this order
+1) High-intent signals: wishlists, add-to-cart, repeated/long page views, recent clicks/dwell time.
+2) Franchise/base-game linkage: ownership/playtime of the base title or related entries strongly predicts buying expansions, DLC, sequels, or test branches.
+3) Genre/tag/mechanics fit: align with the user’s historical preferences (e.g., RTS vs ARPG, single-player vs multiplayer, co-op vs PvP, indie vs AA/AAA, theme/era).
+4) Similar-game ownership and playtime; collaborative-filter and friends’ ownership/activity.
+5) Barriers and packaging: standalone/complete editions > DLC/add-ons that require a base game (unless the base is owned/played); multiplayer-only components have extra friction versus full single-player titles.
+6) Pricing/context: discounts/promotions increase likelihood; social proof and large active communities help.
+7) Base rates when user-specific signals are weak or absent: favor the more popular, broadly appealing title.
+
+Key rules and tie-breakers
+- If one option is DLC or requires a base game, only favor it when the user owns/plays the prerequisite or shows strong related engagement; otherwise choose the standalone.
+- In purchase-likelihood questions, if comparing a paid game to a free-to-play title, prefer the paid game (F2P is not “bought”) unless stronger user signals clearly favor the F2P option.
+- Existing ownership and strong engagement within a franchise outweigh weak interest in an unrelated title.
+- Prefer the option with more recent, stronger intent signals over generic or older interest.
+- When signals conflict, choose the game with:
+  - More high-intent actions and tighter franchise/genre fit,
+  - Fewer prerequisites/barriers,
+  - Greater popularity/visibility as a fallback.
+
+Quality checks before finalizing
+- Verify prerequisites (base game required? mod/multiplayer-only constraints?).
+- Do not overweight weak signals (e.g., brief page views) against strong ones (wishlist/add-to-cart, repeated visits).
+- Ensure your final choice aligns with the strongest available evidence and the task framing.","{""completion_tokens"": 3129, ""prompt_tokens"": 4258, ""total_tokens"": 7387, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"

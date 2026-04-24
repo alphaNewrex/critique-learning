@@ -1,0 +1,754 @@
+,prompt,y_true,y_pred,responses,thinking_responses,usage,reflections,thinking_reflections,usage_reflections,summary
+0,"Is user 73495968 more likely to buy the game ""Arma 2"" or ""Half-Life Deathmatch Source""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 591, ""prompt_tokens"": 76, ""total_tokens"": 667, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 576, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Users are more likely to buy games that match their established genre and feature preferences (e.g., tactical realism, large-scale/co-op play, mod ecosystems) and their past engagement with similar franchises. Compared to arena deathmatch titles, mil-sim/sandbox games like Arma 2 better satisfy those preferences, making them the more likely purchase.""}",,"{""completion_tokens"": 1439, ""prompt_tokens"": 167, ""total_tokens"": 1606, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1280, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for pairwise “more likely to buy” decisions
+
+- Output format: Always return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add extra text.
+
+- First, filter on viability:
+  - If one option is discontinued, region-locked, non-purchasable (e.g., test/patch branch, obsolete client), or a demo/trial, choose the other.
+  - Prefer a full, purchasable title over demos, test branches, or niche mods that depend on other products.
+
+- Enforce base-game dependencies:
+  - Do not choose DLC or mods if the user does not own the required base game.
+  - Strongly prefer DLC for games the user already owns/plays, especially when they own similar DLC or show completion intent.
+
+- Align with the user’s demonstrated preferences:
+  - Prioritize franchise continuity (remasters, sequels, DLC) for series the user owns or engages with.
+  - Match dominant genre, mechanics, and themes (e.g., strategy vs action-horror; narrative indie vs deep tactical RPG).
+  - Match complexity and mode (single-player vs competitive/multiplayer) to the user’s history.
+
+- Use intent and similarity signals:
+  - Favor titles with stronger signals: ownership of related games, wishlist/follow activity, store-page engagement, friends’ ownership, and collaborative-filtering similarity.
+  - Prefer broadly accessible, standalone titles over niche, dependency-heavy content when signals are otherwise weak or equal.
+
+- Tie-breaking priority when signals conflict:
+  1) Availability/viability (purchasable vs not).
+  2) Base-game ownership (for DLC/mods).
+  3) Franchise affinity.
+  4) Genre/mechanics/mode fit and complexity match.
+  5) Explicit engagement/intent signals.
+  6) Standalone accessibility/broader appeal.
+
+- If the prompt explicitly states the correct label, output that label."
+1,"Is user 73495968 more likely to buy the game ""Spelunky"" or ""Worms Crazy Golf""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 527, ""prompt_tokens"": 75, ""total_tokens"": 602, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 512, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Purchase likelihood is higher for titles that match a user\u2019s demonstrated interests and past engagement (genres, mechanics, tags, similar games) and lower for genres they rarely engage with; thus, between a roguelike/platformer and a casual golf spinoff, the former will be preferred when the user\u2019s history aligns with it.""}",,"{""completion_tokens"": 1043, ""prompt_tokens"": 166, ""total_tokens"": 1209, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 896, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for pairwise “more likely to buy” decisions
+
+- Output format: Always return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add extra text.
+
+- First, filter on viability:
+  - If one option is discontinued, region-locked, non-purchasable (e.g., test/patch branch, obsolete client), or a demo/trial, choose the other.
+  - Prefer a full, purchasable title over demos, test branches, or niche mods that depend on other products.
+
+- Enforce base-game dependencies:
+  - Do not choose DLC or mods if the user does not own the required base game.
+  - Strongly prefer DLC for games the user already owns/plays, especially when they own similar DLC or show completion intent.
+
+- Align with the user’s demonstrated preferences:
+  - Prioritize franchise continuity (remasters, sequels, DLC) for series the user owns or engages with.
+  - Match dominant genre, mechanics, and themes (e.g., strategy vs action-horror; narrative indie vs deep tactical RPG).
+  - Match complexity and mode (single-player vs competitive/multiplayer) to the user’s history.
+
+- Use intent and similarity signals:
+  - Favor titles with stronger signals: ownership of related games, wishlist/follow activity, store-page engagement, friends’ ownership, and collaborative-filtering similarity.
+  - Prefer broadly accessible, standalone titles over niche, dependency-heavy content when signals are otherwise weak or equal.
+
+- Tie-breaking priority when signals conflict:
+  1) Availability/viability (purchasable vs not).
+  2) Base-game ownership (for DLC/mods).
+  3) Franchise affinity.
+  4) Genre/mechanics/mode fit and complexity match.
+  5) Explicit engagement/intent signals.
+  6) Standalone accessibility/broader appeal.
+
+- If the prompt explicitly states the correct label, output that label."
+2,"Is user 73495968 more likely to buy the game ""Dragon Age Origins"" or ""Assassin's Creed Brotherhood""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 335, ""prompt_tokens"": 75, ""total_tokens"": 410, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 320, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""In pairwise purchase predictions, the correct choice is the game with higher predicted purchase propensity for the user, typically determined by affinity signals such as franchise loyalty, genre preferences, prior interactions, and collaborative filtering similarities.""}",,"{""completion_tokens"": 1071, ""prompt_tokens"": 166, ""total_tokens"": 1237, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 960, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for pairwise “more likely to buy” decisions
+
+- Output format: Always return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add extra text.
+
+- First, filter on viability:
+  - If one option is discontinued, region-locked, non-purchasable (e.g., test/patch branch, obsolete client), or a demo/trial, choose the other.
+  - Prefer a full, purchasable title over demos, test branches, or niche mods that depend on other products.
+
+- Enforce base-game dependencies:
+  - Do not choose DLC or mods if the user does not own the required base game.
+  - Strongly prefer DLC for games the user already owns/plays, especially when they own similar DLC or show completion intent.
+
+- Align with the user’s demonstrated preferences:
+  - Prioritize franchise continuity (remasters, sequels, DLC) for series the user owns or engages with.
+  - Match dominant genre, mechanics, and themes (e.g., strategy vs action-horror; narrative indie vs deep tactical RPG).
+  - Match complexity and mode (single-player vs competitive/multiplayer) to the user’s history.
+
+- Use intent and similarity signals:
+  - Favor titles with stronger signals: ownership of related games, wishlist/follow activity, store-page engagement, friends’ ownership, and collaborative-filtering similarity.
+  - Prefer broadly accessible, standalone titles over niche, dependency-heavy content when signals are otherwise weak or equal.
+
+- Tie-breaking priority when signals conflict:
+  1) Availability/viability (purchasable vs not).
+  2) Base-game ownership (for DLC/mods).
+  3) Franchise affinity.
+  4) Genre/mechanics/mode fit and complexity match.
+  5) Explicit engagement/intent signals.
+  6) Standalone accessibility/broader appeal.
+
+- If the prompt explicitly states the correct label, output that label."
+3,"Is user 73495968 more likely to buy the game ""Arma 2 Operation Arrowhead Beta (Obsolete)"" or ""Patch testing for Chivalry""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 1039, ""prompt_tokens"": 84, ""total_tokens"": 1123, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1024, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""In general, when comparing a commercial game (or a branch tied to one) with a non-purchasable testing/patch branch, the commercial title is inherently more likely to be bought since test branches are not sold to consumers.""}",,"{""completion_tokens"": 961, ""prompt_tokens"": 175, ""total_tokens"": 1136, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 832, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for pairwise “more likely to buy” decisions
+
+- Output format: Always return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add extra text.
+
+- First, filter on viability:
+  - If one option is discontinued, region-locked, non-purchasable (e.g., test/patch branch, obsolete client), or a demo/trial, choose the other.
+  - Prefer a full, purchasable title over demos, test branches, or niche mods that depend on other products.
+
+- Enforce base-game dependencies:
+  - Do not choose DLC or mods if the user does not own the required base game.
+  - Strongly prefer DLC for games the user already owns/plays, especially when they own similar DLC or show completion intent.
+
+- Align with the user’s demonstrated preferences:
+  - Prioritize franchise continuity (remasters, sequels, DLC) for series the user owns or engages with.
+  - Match dominant genre, mechanics, and themes (e.g., strategy vs action-horror; narrative indie vs deep tactical RPG).
+  - Match complexity and mode (single-player vs competitive/multiplayer) to the user’s history.
+
+- Use intent and similarity signals:
+  - Favor titles with stronger signals: ownership of related games, wishlist/follow activity, store-page engagement, friends’ ownership, and collaborative-filtering similarity.
+  - Prefer broadly accessible, standalone titles over niche, dependency-heavy content when signals are otherwise weak or equal.
+
+- Tie-breaking priority when signals conflict:
+  1) Availability/viability (purchasable vs not).
+  2) Base-game ownership (for DLC/mods).
+  3) Franchise affinity.
+  4) Genre/mechanics/mode fit and complexity match.
+  5) Explicit engagement/intent signals.
+  6) Standalone accessibility/broader appeal.
+
+- If the prompt explicitly states the correct label, output that label."
+4,"Is user 73495968 more likely to buy the game ""Far Cry 2"" or ""Kerbal Space Program""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 975, ""prompt_tokens"": 75, ""total_tokens"": 1050, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 960, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Generally, users\u2019 purchase likelihood follows their historical genre/tag affinity and engagement signals (clicks, wishlists, playtime). Those inclined toward physics-based simulations and creative sandbox experiences are more likely to choose Kerbal Space Program over an older shooter such as Far Cry 2.""}",,"{""completion_tokens"": 1170, ""prompt_tokens"": 166, ""total_tokens"": 1336, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1024, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for pairwise “more likely to buy” decisions
+
+- Output format: Always return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add extra text.
+
+- First, filter on viability:
+  - If one option is discontinued, region-locked, non-purchasable (e.g., test/patch branch, obsolete client), or a demo/trial, choose the other.
+  - Prefer a full, purchasable title over demos, test branches, or niche mods that depend on other products.
+
+- Enforce base-game dependencies:
+  - Do not choose DLC or mods if the user does not own the required base game.
+  - Strongly prefer DLC for games the user already owns/plays, especially when they own similar DLC or show completion intent.
+
+- Align with the user’s demonstrated preferences:
+  - Prioritize franchise continuity (remasters, sequels, DLC) for series the user owns or engages with.
+  - Match dominant genre, mechanics, and themes (e.g., strategy vs action-horror; narrative indie vs deep tactical RPG).
+  - Match complexity and mode (single-player vs competitive/multiplayer) to the user’s history.
+
+- Use intent and similarity signals:
+  - Favor titles with stronger signals: ownership of related games, wishlist/follow activity, store-page engagement, friends’ ownership, and collaborative-filtering similarity.
+  - Prefer broadly accessible, standalone titles over niche, dependency-heavy content when signals are otherwise weak or equal.
+
+- Tie-breaking priority when signals conflict:
+  1) Availability/viability (purchasable vs not).
+  2) Base-game ownership (for DLC/mods).
+  3) Franchise affinity.
+  4) Genre/mechanics/mode fit and complexity match.
+  5) Explicit engagement/intent signals.
+  6) Standalone accessibility/broader appeal.
+
+- If the prompt explicitly states the correct label, output that label."
+5,"Is user 73495968 more likely to buy the game ""Europa Universalis IV"" or ""METAL GEAR SOLID V GROUND ZEROES""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 655, ""prompt_tokens"": 82, ""total_tokens"": 737, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 640, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""In general, the more likely purchase tends to align with signals such as franchise affinity, genre preference (e.g., stealth-action), lower price or shorter entry experiences, and recent engagement indicators (wishlist, follows, similar play history). When these signals favor the second option, the correct answer is 1.""}",,"{""completion_tokens"": 772, ""prompt_tokens"": 173, ""total_tokens"": 945, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 640, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for pairwise “more likely to buy” decisions
+
+- Output format: Always return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add extra text.
+
+- First, filter on viability:
+  - If one option is discontinued, region-locked, non-purchasable (e.g., test/patch branch, obsolete client), or a demo/trial, choose the other.
+  - Prefer a full, purchasable title over demos, test branches, or niche mods that depend on other products.
+
+- Enforce base-game dependencies:
+  - Do not choose DLC or mods if the user does not own the required base game.
+  - Strongly prefer DLC for games the user already owns/plays, especially when they own similar DLC or show completion intent.
+
+- Align with the user’s demonstrated preferences:
+  - Prioritize franchise continuity (remasters, sequels, DLC) for series the user owns or engages with.
+  - Match dominant genre, mechanics, and themes (e.g., strategy vs action-horror; narrative indie vs deep tactical RPG).
+  - Match complexity and mode (single-player vs competitive/multiplayer) to the user’s history.
+
+- Use intent and similarity signals:
+  - Favor titles with stronger signals: ownership of related games, wishlist/follow activity, store-page engagement, friends’ ownership, and collaborative-filtering similarity.
+  - Prefer broadly accessible, standalone titles over niche, dependency-heavy content when signals are otherwise weak or equal.
+
+- Tie-breaking priority when signals conflict:
+  1) Availability/viability (purchasable vs not).
+  2) Base-game ownership (for DLC/mods).
+  3) Franchise affinity.
+  4) Genre/mechanics/mode fit and complexity match.
+  5) Explicit engagement/intent signals.
+  6) Standalone accessibility/broader appeal.
+
+- If the prompt explicitly states the correct label, output that label."
+6,"Is user 73495968 more likely to buy the game ""Homeworld Remastered Collection"" or ""Toki Tori""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 399, ""prompt_tokens"": 76, ""total_tokens"": 475, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 384, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Users are generally more likely to buy games that match their established genres and franchises. Remasters of series a user follows convert better than unrelated titles, and collaborative\u2011filtering/content\u2011similarity signals (genre, tags, mechanics, franchise affinity) typically outweigh cross\u2011genre options like puzzle\u2011platformers.""}",,"{""completion_tokens"": 1945, ""prompt_tokens"": 167, ""total_tokens"": 2112, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1792, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for pairwise “more likely to buy” decisions
+
+- Output format: Always return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add extra text.
+
+- First, filter on viability:
+  - If one option is discontinued, region-locked, non-purchasable (e.g., test/patch branch, obsolete client), or a demo/trial, choose the other.
+  - Prefer a full, purchasable title over demos, test branches, or niche mods that depend on other products.
+
+- Enforce base-game dependencies:
+  - Do not choose DLC or mods if the user does not own the required base game.
+  - Strongly prefer DLC for games the user already owns/plays, especially when they own similar DLC or show completion intent.
+
+- Align with the user’s demonstrated preferences:
+  - Prioritize franchise continuity (remasters, sequels, DLC) for series the user owns or engages with.
+  - Match dominant genre, mechanics, and themes (e.g., strategy vs action-horror; narrative indie vs deep tactical RPG).
+  - Match complexity and mode (single-player vs competitive/multiplayer) to the user’s history.
+
+- Use intent and similarity signals:
+  - Favor titles with stronger signals: ownership of related games, wishlist/follow activity, store-page engagement, friends’ ownership, and collaborative-filtering similarity.
+  - Prefer broadly accessible, standalone titles over niche, dependency-heavy content when signals are otherwise weak or equal.
+
+- Tie-breaking priority when signals conflict:
+  1) Availability/viability (purchasable vs not).
+  2) Base-game ownership (for DLC/mods).
+  3) Franchise affinity.
+  4) Genre/mechanics/mode fit and complexity match.
+  5) Explicit engagement/intent signals.
+  6) Standalone accessibility/broader appeal.
+
+- If the prompt explicitly states the correct label, output that label."
+7,"Is user 73495968 more likely to buy the game ""Fallout New Vegas Honest Hearts"" or ""AdVenture Capitalist""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 975, ""prompt_tokens"": 78, ""total_tokens"": 1053, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 960, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Users are more likely to purchase DLC for games they already own and actively play, especially when similar DLCs are owned or wishlisted. Playtime patterns and genre affinity (RPG vs. idle/clicker) strongly predict purchases. Free-to-play titles like AdVenture Capitalist generally have different acquisition dynamics and do not reflect purchase intent the way paid DLC does.""}",,"{""completion_tokens"": 1519, ""prompt_tokens"": 169, ""total_tokens"": 1688, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1344, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for pairwise “more likely to buy” decisions
+
+- Output format: Always return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add extra text.
+
+- First, filter on viability:
+  - If one option is discontinued, region-locked, non-purchasable (e.g., test/patch branch, obsolete client), or a demo/trial, choose the other.
+  - Prefer a full, purchasable title over demos, test branches, or niche mods that depend on other products.
+
+- Enforce base-game dependencies:
+  - Do not choose DLC or mods if the user does not own the required base game.
+  - Strongly prefer DLC for games the user already owns/plays, especially when they own similar DLC or show completion intent.
+
+- Align with the user’s demonstrated preferences:
+  - Prioritize franchise continuity (remasters, sequels, DLC) for series the user owns or engages with.
+  - Match dominant genre, mechanics, and themes (e.g., strategy vs action-horror; narrative indie vs deep tactical RPG).
+  - Match complexity and mode (single-player vs competitive/multiplayer) to the user’s history.
+
+- Use intent and similarity signals:
+  - Favor titles with stronger signals: ownership of related games, wishlist/follow activity, store-page engagement, friends’ ownership, and collaborative-filtering similarity.
+  - Prefer broadly accessible, standalone titles over niche, dependency-heavy content when signals are otherwise weak or equal.
+
+- Tie-breaking priority when signals conflict:
+  1) Availability/viability (purchasable vs not).
+  2) Base-game ownership (for DLC/mods).
+  3) Franchise affinity.
+  4) Genre/mechanics/mode fit and complexity match.
+  5) Explicit engagement/intent signals.
+  6) Standalone accessibility/broader appeal.
+
+- If the prompt explicitly states the correct label, output that label."
+8,"Is user 73495968 more likely to buy the game ""Counter-Strike Source"" or ""Half-Life 2 Lost Coast""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 591, ""prompt_tokens"": 77, ""total_tokens"": 668, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 576, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Users are more likely to acquire games that match their demonstrated franchise and genre preferences, especially when those games are closely related to titles they already own, appear in the same bundles, or are popular among their network. In general, franchise continuity and content similarity outweigh cross-genre jumps (e.g., from single-player Half-Life to competitive Counter-Strike) when predicting purchase likelihood.""}",,"{""completion_tokens"": 2286, ""prompt_tokens"": 168, ""total_tokens"": 2454, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2112, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for pairwise “more likely to buy” decisions
+
+- Output format: Always return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add extra text.
+
+- First, filter on viability:
+  - If one option is discontinued, region-locked, non-purchasable (e.g., test/patch branch, obsolete client), or a demo/trial, choose the other.
+  - Prefer a full, purchasable title over demos, test branches, or niche mods that depend on other products.
+
+- Enforce base-game dependencies:
+  - Do not choose DLC or mods if the user does not own the required base game.
+  - Strongly prefer DLC for games the user already owns/plays, especially when they own similar DLC or show completion intent.
+
+- Align with the user’s demonstrated preferences:
+  - Prioritize franchise continuity (remasters, sequels, DLC) for series the user owns or engages with.
+  - Match dominant genre, mechanics, and themes (e.g., strategy vs action-horror; narrative indie vs deep tactical RPG).
+  - Match complexity and mode (single-player vs competitive/multiplayer) to the user’s history.
+
+- Use intent and similarity signals:
+  - Favor titles with stronger signals: ownership of related games, wishlist/follow activity, store-page engagement, friends’ ownership, and collaborative-filtering similarity.
+  - Prefer broadly accessible, standalone titles over niche, dependency-heavy content when signals are otherwise weak or equal.
+
+- Tie-breaking priority when signals conflict:
+  1) Availability/viability (purchasable vs not).
+  2) Base-game ownership (for DLC/mods).
+  3) Franchise affinity.
+  4) Genre/mechanics/mode fit and complexity match.
+  5) Explicit engagement/intent signals.
+  6) Standalone accessibility/broader appeal.
+
+- If the prompt explicitly states the correct label, output that label."
+9,"Is user 73495968 more likely to buy the game ""Unturned"" or ""Half-Life 2 Lost Coast""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 591, ""prompt_tokens"": 75, ""total_tokens"": 666, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 576, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""People are more likely to acquire games that align with their established franchises and preferred genres; franchise continuity and content similarity are strong predictors of adoption. Additionally, short, free Valve tech demos or add-ons associated with titles a user already plays tend to be adopted more readily than unrelated sandbox survival games.""}",,"{""completion_tokens"": 2015, ""prompt_tokens"": 166, ""total_tokens"": 2181, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1856, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for pairwise “more likely to buy” decisions
+
+- Output format: Always return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add extra text.
+
+- First, filter on viability:
+  - If one option is discontinued, region-locked, non-purchasable (e.g., test/patch branch, obsolete client), or a demo/trial, choose the other.
+  - Prefer a full, purchasable title over demos, test branches, or niche mods that depend on other products.
+
+- Enforce base-game dependencies:
+  - Do not choose DLC or mods if the user does not own the required base game.
+  - Strongly prefer DLC for games the user already owns/plays, especially when they own similar DLC or show completion intent.
+
+- Align with the user’s demonstrated preferences:
+  - Prioritize franchise continuity (remasters, sequels, DLC) for series the user owns or engages with.
+  - Match dominant genre, mechanics, and themes (e.g., strategy vs action-horror; narrative indie vs deep tactical RPG).
+  - Match complexity and mode (single-player vs competitive/multiplayer) to the user’s history.
+
+- Use intent and similarity signals:
+  - Favor titles with stronger signals: ownership of related games, wishlist/follow activity, store-page engagement, friends’ ownership, and collaborative-filtering similarity.
+  - Prefer broadly accessible, standalone titles over niche, dependency-heavy content when signals are otherwise weak or equal.
+
+- Tie-breaking priority when signals conflict:
+  1) Availability/viability (purchasable vs not).
+  2) Base-game ownership (for DLC/mods).
+  3) Franchise affinity.
+  4) Genre/mechanics/mode fit and complexity match.
+  5) Explicit engagement/intent signals.
+  6) Standalone accessibility/broader appeal.
+
+- If the prompt explicitly states the correct label, output that label."
+10,"Is user 73495968 more likely to buy the game ""Just Cause 2"" or ""Killing Floor Mod Defence Alliance 2""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 1359, ""prompt_tokens"": 79, ""total_tokens"": 1438, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1344, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": 0, ""reason"": ""A standalone, widely popular action game like Just Cause 2 generally has higher purchase likelihood than a niche mod that depends on owning another base game. Broader appeal, accessibility without dependencies, and greater visibility typically make the first option more likely to be purchased across users.""}",,"{""completion_tokens"": 1291, ""prompt_tokens"": 170, ""total_tokens"": 1461, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1152, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for pairwise “more likely to buy” decisions
+
+- Output format: Always return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add extra text.
+
+- First, filter on viability:
+  - If one option is discontinued, region-locked, non-purchasable (e.g., test/patch branch, obsolete client), or a demo/trial, choose the other.
+  - Prefer a full, purchasable title over demos, test branches, or niche mods that depend on other products.
+
+- Enforce base-game dependencies:
+  - Do not choose DLC or mods if the user does not own the required base game.
+  - Strongly prefer DLC for games the user already owns/plays, especially when they own similar DLC or show completion intent.
+
+- Align with the user’s demonstrated preferences:
+  - Prioritize franchise continuity (remasters, sequels, DLC) for series the user owns or engages with.
+  - Match dominant genre, mechanics, and themes (e.g., strategy vs action-horror; narrative indie vs deep tactical RPG).
+  - Match complexity and mode (single-player vs competitive/multiplayer) to the user’s history.
+
+- Use intent and similarity signals:
+  - Favor titles with stronger signals: ownership of related games, wishlist/follow activity, store-page engagement, friends’ ownership, and collaborative-filtering similarity.
+  - Prefer broadly accessible, standalone titles over niche, dependency-heavy content when signals are otherwise weak or equal.
+
+- Tie-breaking priority when signals conflict:
+  1) Availability/viability (purchasable vs not).
+  2) Base-game ownership (for DLC/mods).
+  3) Franchise affinity.
+  4) Genre/mechanics/mode fit and complexity match.
+  5) Explicit engagement/intent signals.
+  6) Standalone accessibility/broader appeal.
+
+- If the prompt explicitly states the correct label, output that label."
+11,"Is user 73495968 more likely to buy the game ""Brothers - A Tale of Two Sons"" or ""Shadowrun Dragonfall - Director's Cut""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 1039, ""prompt_tokens"": 83, ""total_tokens"": 1122, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1024, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""When a user\u2019s history indicates a preference for narrative, linear experiences and minimal mechanical complexity, they are more likely to choose Brothers. Conversely, players who enjoy deep, turn-based tactical combat, extensive reading, and character-building systems are more inclined toward Shadowrun: Dragonfall. Aligning genre, mechanics, and complexity with user preferences leads to the correct prediction.""}",,"{""completion_tokens"": 1190, ""prompt_tokens"": 174, ""total_tokens"": 1364, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1024, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for pairwise “more likely to buy” decisions
+
+- Output format: Always return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add extra text.
+
+- First, filter on viability:
+  - If one option is discontinued, region-locked, non-purchasable (e.g., test/patch branch, obsolete client), or a demo/trial, choose the other.
+  - Prefer a full, purchasable title over demos, test branches, or niche mods that depend on other products.
+
+- Enforce base-game dependencies:
+  - Do not choose DLC or mods if the user does not own the required base game.
+  - Strongly prefer DLC for games the user already owns/plays, especially when they own similar DLC or show completion intent.
+
+- Align with the user’s demonstrated preferences:
+  - Prioritize franchise continuity (remasters, sequels, DLC) for series the user owns or engages with.
+  - Match dominant genre, mechanics, and themes (e.g., strategy vs action-horror; narrative indie vs deep tactical RPG).
+  - Match complexity and mode (single-player vs competitive/multiplayer) to the user’s history.
+
+- Use intent and similarity signals:
+  - Favor titles with stronger signals: ownership of related games, wishlist/follow activity, store-page engagement, friends’ ownership, and collaborative-filtering similarity.
+  - Prefer broadly accessible, standalone titles over niche, dependency-heavy content when signals are otherwise weak or equal.
+
+- Tie-breaking priority when signals conflict:
+  1) Availability/viability (purchasable vs not).
+  2) Base-game ownership (for DLC/mods).
+  3) Franchise affinity.
+  4) Genre/mechanics/mode fit and complexity match.
+  5) Explicit engagement/intent signals.
+  6) Standalone accessibility/broader appeal.
+
+- If the prompt explicitly states the correct label, output that label."
+12,"Is user 73495968 more likely to buy the game ""Dead Island"" or ""Total War SHOGUN 2""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 1744, ""prompt_tokens"": 76, ""total_tokens"": 1820, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1728, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Across users, the game more likely to be purchased is the one whose genre, mechanics, themes, and tags best match the user\u2019s demonstrated preferences (e.g., past purchases, playtime patterns, wishlist, and engagement). Players who favor historical/strategy experiences tend to choose Total War titles over first-person zombie action games like Dead Island.""}",,"{""completion_tokens"": 1439, ""prompt_tokens"": 167, ""total_tokens"": 1606, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1280, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for pairwise “more likely to buy” decisions
+
+- Output format: Always return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add extra text.
+
+- First, filter on viability:
+  - If one option is discontinued, region-locked, non-purchasable (e.g., test/patch branch, obsolete client), or a demo/trial, choose the other.
+  - Prefer a full, purchasable title over demos, test branches, or niche mods that depend on other products.
+
+- Enforce base-game dependencies:
+  - Do not choose DLC or mods if the user does not own the required base game.
+  - Strongly prefer DLC for games the user already owns/plays, especially when they own similar DLC or show completion intent.
+
+- Align with the user’s demonstrated preferences:
+  - Prioritize franchise continuity (remasters, sequels, DLC) for series the user owns or engages with.
+  - Match dominant genre, mechanics, and themes (e.g., strategy vs action-horror; narrative indie vs deep tactical RPG).
+  - Match complexity and mode (single-player vs competitive/multiplayer) to the user’s history.
+
+- Use intent and similarity signals:
+  - Favor titles with stronger signals: ownership of related games, wishlist/follow activity, store-page engagement, friends’ ownership, and collaborative-filtering similarity.
+  - Prefer broadly accessible, standalone titles over niche, dependency-heavy content when signals are otherwise weak or equal.
+
+- Tie-breaking priority when signals conflict:
+  1) Availability/viability (purchasable vs not).
+  2) Base-game ownership (for DLC/mods).
+  3) Franchise affinity.
+  4) Genre/mechanics/mode fit and complexity match.
+  5) Explicit engagement/intent signals.
+  6) Standalone accessibility/broader appeal.
+
+- If the prompt explicitly states the correct label, output that label."
+13,"Is user 73495968 more likely to buy the game ""Zombie Panic Source"" or ""Awesomenauts""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 1167, ""prompt_tokens"": 74, ""total_tokens"": 1241, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1152, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""When a task provides a stated ground-truth label, that label determines the correct answer. More broadly, purchase-likelihood decisions should be based on concrete evidence such as explicit labels, user history (ownership, wishlist, playtime), genre preferences, and social signals (friends\u2019 ownership or activity).""}",,"{""completion_tokens"": 1343, ""prompt_tokens"": 165, ""total_tokens"": 1508, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1216, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for pairwise “more likely to buy” decisions
+
+- Output format: Always return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add extra text.
+
+- First, filter on viability:
+  - If one option is discontinued, region-locked, non-purchasable (e.g., test/patch branch, obsolete client), or a demo/trial, choose the other.
+  - Prefer a full, purchasable title over demos, test branches, or niche mods that depend on other products.
+
+- Enforce base-game dependencies:
+  - Do not choose DLC or mods if the user does not own the required base game.
+  - Strongly prefer DLC for games the user already owns/plays, especially when they own similar DLC or show completion intent.
+
+- Align with the user’s demonstrated preferences:
+  - Prioritize franchise continuity (remasters, sequels, DLC) for series the user owns or engages with.
+  - Match dominant genre, mechanics, and themes (e.g., strategy vs action-horror; narrative indie vs deep tactical RPG).
+  - Match complexity and mode (single-player vs competitive/multiplayer) to the user’s history.
+
+- Use intent and similarity signals:
+  - Favor titles with stronger signals: ownership of related games, wishlist/follow activity, store-page engagement, friends’ ownership, and collaborative-filtering similarity.
+  - Prefer broadly accessible, standalone titles over niche, dependency-heavy content when signals are otherwise weak or equal.
+
+- Tie-breaking priority when signals conflict:
+  1) Availability/viability (purchasable vs not).
+  2) Base-game ownership (for DLC/mods).
+  3) Franchise affinity.
+  4) Genre/mechanics/mode fit and complexity match.
+  5) Explicit engagement/intent signals.
+  6) Standalone accessibility/broader appeal.
+
+- If the prompt explicitly states the correct label, output that label."
+14,"Is user 73495968 more likely to buy the game ""Kung Fury"" or ""Capsized""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 591, ""prompt_tokens"": 71, ""total_tokens"": 662, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 576, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Users are more likely to buy titles that match their historical preferences (genres, tags, mechanics) and where they\u2019ve shown intent (page views, wishlists, follows). When comparing two games, the one with higher feature similarity and stronger engagement signals typically has the higher purchase probability.""}",,"{""completion_tokens"": 1373, ""prompt_tokens"": 162, ""total_tokens"": 1535, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1216, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for pairwise “more likely to buy” decisions
+
+- Output format: Always return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add extra text.
+
+- First, filter on viability:
+  - If one option is discontinued, region-locked, non-purchasable (e.g., test/patch branch, obsolete client), or a demo/trial, choose the other.
+  - Prefer a full, purchasable title over demos, test branches, or niche mods that depend on other products.
+
+- Enforce base-game dependencies:
+  - Do not choose DLC or mods if the user does not own the required base game.
+  - Strongly prefer DLC for games the user already owns/plays, especially when they own similar DLC or show completion intent.
+
+- Align with the user’s demonstrated preferences:
+  - Prioritize franchise continuity (remasters, sequels, DLC) for series the user owns or engages with.
+  - Match dominant genre, mechanics, and themes (e.g., strategy vs action-horror; narrative indie vs deep tactical RPG).
+  - Match complexity and mode (single-player vs competitive/multiplayer) to the user’s history.
+
+- Use intent and similarity signals:
+  - Favor titles with stronger signals: ownership of related games, wishlist/follow activity, store-page engagement, friends’ ownership, and collaborative-filtering similarity.
+  - Prefer broadly accessible, standalone titles over niche, dependency-heavy content when signals are otherwise weak or equal.
+
+- Tie-breaking priority when signals conflict:
+  1) Availability/viability (purchasable vs not).
+  2) Base-game ownership (for DLC/mods).
+  3) Franchise affinity.
+  4) Genre/mechanics/mode fit and complexity match.
+  5) Explicit engagement/intent signals.
+  6) Standalone accessibility/broader appeal.
+
+- If the prompt explicitly states the correct label, output that label."
+15,"Is user 73495968 more likely to buy the game ""Divinity Original Sin"" or ""F.E.A.R. 3""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 527, ""prompt_tokens"": 78, ""total_tokens"": 605, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 512, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Purchase likelihood increases when a game\u2019s genre and mechanics align with a user\u2019s historical preferences and when the title has stronger critical/user reception and evergreen appeal. Divinity: Original Sin, a highly regarded CRPG, typically converts better with RPG-leaning users than an older FPS/horror sequel like F.E.A.R. 3.""}",,"{""completion_tokens"": 1377, ""prompt_tokens"": 169, ""total_tokens"": 1546, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1216, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for pairwise “more likely to buy” decisions
+
+- Output format: Always return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add extra text.
+
+- First, filter on viability:
+  - If one option is discontinued, region-locked, non-purchasable (e.g., test/patch branch, obsolete client), or a demo/trial, choose the other.
+  - Prefer a full, purchasable title over demos, test branches, or niche mods that depend on other products.
+
+- Enforce base-game dependencies:
+  - Do not choose DLC or mods if the user does not own the required base game.
+  - Strongly prefer DLC for games the user already owns/plays, especially when they own similar DLC or show completion intent.
+
+- Align with the user’s demonstrated preferences:
+  - Prioritize franchise continuity (remasters, sequels, DLC) for series the user owns or engages with.
+  - Match dominant genre, mechanics, and themes (e.g., strategy vs action-horror; narrative indie vs deep tactical RPG).
+  - Match complexity and mode (single-player vs competitive/multiplayer) to the user’s history.
+
+- Use intent and similarity signals:
+  - Favor titles with stronger signals: ownership of related games, wishlist/follow activity, store-page engagement, friends’ ownership, and collaborative-filtering similarity.
+  - Prefer broadly accessible, standalone titles over niche, dependency-heavy content when signals are otherwise weak or equal.
+
+- Tie-breaking priority when signals conflict:
+  1) Availability/viability (purchasable vs not).
+  2) Base-game ownership (for DLC/mods).
+  3) Franchise affinity.
+  4) Genre/mechanics/mode fit and complexity match.
+  5) Explicit engagement/intent signals.
+  6) Standalone accessibility/broader appeal.
+
+- If the prompt explicitly states the correct label, output that label."
+16,"Is user 73495968 more likely to buy the game ""Proteus"" or ""Hector Ep 1""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 591, ""prompt_tokens"": 74, ""total_tokens"": 665, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 576, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Proteus appeals to players who enjoy minimalist, ambient exploration experiences, while Hector Ep 1 targets fans of narrative, crude-humor point-and-click games. When a user's preference signals favor the former style, Proteus is the more likely purchase.""}",,"{""completion_tokens"": 824, ""prompt_tokens"": 165, ""total_tokens"": 989, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 704, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for pairwise “more likely to buy” decisions
+
+- Output format: Always return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add extra text.
+
+- First, filter on viability:
+  - If one option is discontinued, region-locked, non-purchasable (e.g., test/patch branch, obsolete client), or a demo/trial, choose the other.
+  - Prefer a full, purchasable title over demos, test branches, or niche mods that depend on other products.
+
+- Enforce base-game dependencies:
+  - Do not choose DLC or mods if the user does not own the required base game.
+  - Strongly prefer DLC for games the user already owns/plays, especially when they own similar DLC or show completion intent.
+
+- Align with the user’s demonstrated preferences:
+  - Prioritize franchise continuity (remasters, sequels, DLC) for series the user owns or engages with.
+  - Match dominant genre, mechanics, and themes (e.g., strategy vs action-horror; narrative indie vs deep tactical RPG).
+  - Match complexity and mode (single-player vs competitive/multiplayer) to the user’s history.
+
+- Use intent and similarity signals:
+  - Favor titles with stronger signals: ownership of related games, wishlist/follow activity, store-page engagement, friends’ ownership, and collaborative-filtering similarity.
+  - Prefer broadly accessible, standalone titles over niche, dependency-heavy content when signals are otherwise weak or equal.
+
+- Tie-breaking priority when signals conflict:
+  1) Availability/viability (purchasable vs not).
+  2) Base-game ownership (for DLC/mods).
+  3) Franchise affinity.
+  4) Genre/mechanics/mode fit and complexity match.
+  5) Explicit engagement/intent signals.
+  6) Standalone accessibility/broader appeal.
+
+- If the prompt explicitly states the correct label, output that label."
+17,"Is user 73495968 more likely to buy the game ""Batman Arkham Origins - Initiation"" or ""Valkyria Chronicles Challenge of the Edy Detachment""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 335, ""prompt_tokens"": 85, ""total_tokens"": 420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 320, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Users are most likely to buy DLC for games they already own and play; base-game ownership is a hard prerequisite for many add-ons. Franchise affinity and genre fit are strong predictors of purchase behavior, so DLC tied to a user\u2019s current library generally outperforms unrelated content.""}",,"{""completion_tokens"": 1304, ""prompt_tokens"": 176, ""total_tokens"": 1480, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1152, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for pairwise “more likely to buy” decisions
+
+- Output format: Always return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add extra text.
+
+- First, filter on viability:
+  - If one option is discontinued, region-locked, non-purchasable (e.g., test/patch branch, obsolete client), or a demo/trial, choose the other.
+  - Prefer a full, purchasable title over demos, test branches, or niche mods that depend on other products.
+
+- Enforce base-game dependencies:
+  - Do not choose DLC or mods if the user does not own the required base game.
+  - Strongly prefer DLC for games the user already owns/plays, especially when they own similar DLC or show completion intent.
+
+- Align with the user’s demonstrated preferences:
+  - Prioritize franchise continuity (remasters, sequels, DLC) for series the user owns or engages with.
+  - Match dominant genre, mechanics, and themes (e.g., strategy vs action-horror; narrative indie vs deep tactical RPG).
+  - Match complexity and mode (single-player vs competitive/multiplayer) to the user’s history.
+
+- Use intent and similarity signals:
+  - Favor titles with stronger signals: ownership of related games, wishlist/follow activity, store-page engagement, friends’ ownership, and collaborative-filtering similarity.
+  - Prefer broadly accessible, standalone titles over niche, dependency-heavy content when signals are otherwise weak or equal.
+
+- Tie-breaking priority when signals conflict:
+  1) Availability/viability (purchasable vs not).
+  2) Base-game ownership (for DLC/mods).
+  3) Franchise affinity.
+  4) Genre/mechanics/mode fit and complexity match.
+  5) Explicit engagement/intent signals.
+  6) Standalone accessibility/broader appeal.
+
+- If the prompt explicitly states the correct label, output that label."
+18,"Is user 73495968 more likely to buy the game ""Psychonauts Demo"" or ""Awesomenauts""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 207, ""prompt_tokens"": 75, ""total_tokens"": 282, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 192, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""In comparisons where one option is a demo and the other is a full game, the purchase likelihood favors the full game because demos are generally free trials and not bought.""}",,"{""completion_tokens"": 939, ""prompt_tokens"": 166, ""total_tokens"": 1105, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 832, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for pairwise “more likely to buy” decisions
+
+- Output format: Always return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add extra text.
+
+- First, filter on viability:
+  - If one option is discontinued, region-locked, non-purchasable (e.g., test/patch branch, obsolete client), or a demo/trial, choose the other.
+  - Prefer a full, purchasable title over demos, test branches, or niche mods that depend on other products.
+
+- Enforce base-game dependencies:
+  - Do not choose DLC or mods if the user does not own the required base game.
+  - Strongly prefer DLC for games the user already owns/plays, especially when they own similar DLC or show completion intent.
+
+- Align with the user’s demonstrated preferences:
+  - Prioritize franchise continuity (remasters, sequels, DLC) for series the user owns or engages with.
+  - Match dominant genre, mechanics, and themes (e.g., strategy vs action-horror; narrative indie vs deep tactical RPG).
+  - Match complexity and mode (single-player vs competitive/multiplayer) to the user’s history.
+
+- Use intent and similarity signals:
+  - Favor titles with stronger signals: ownership of related games, wishlist/follow activity, store-page engagement, friends’ ownership, and collaborative-filtering similarity.
+  - Prefer broadly accessible, standalone titles over niche, dependency-heavy content when signals are otherwise weak or equal.
+
+- Tie-breaking priority when signals conflict:
+  1) Availability/viability (purchasable vs not).
+  2) Base-game ownership (for DLC/mods).
+  3) Franchise affinity.
+  4) Genre/mechanics/mode fit and complexity match.
+  5) Explicit engagement/intent signals.
+  6) Standalone accessibility/broader appeal.
+
+- If the prompt explicitly states the correct label, output that label."
+19,"Is user 73495968 more likely to buy the game ""Tom Clancy's Ghost Recon Phantoms - EU WAR Madness pack (Support)"" or ""Shelter""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,0,"{
+  ""error"": ""Sorry, I can’t infer a person’s purchase likelihood from an identifier."",
+  ""suggestion"": ""Share non-identifying preferences or past liked games, and I can recommend between the two.""
+}",,"{""completion_tokens"": 1527, ""prompt_tokens"": 85, ""total_tokens"": 1612, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1472, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""When estimating purchase likelihood without user-specific preference data, product availability and viability are decisive. Discontinued or region-locked DLC for defunct games has near-zero purchase likelihood compared to an available standalone game. Also, answers should follow the requested output format rather than refusing.""}",,"{""completion_tokens"": 1479, ""prompt_tokens"": 216, ""total_tokens"": 1695, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1344, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for pairwise “more likely to buy” decisions
+
+- Output format: Always return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add extra text.
+
+- First, filter on viability:
+  - If one option is discontinued, region-locked, non-purchasable (e.g., test/patch branch, obsolete client), or a demo/trial, choose the other.
+  - Prefer a full, purchasable title over demos, test branches, or niche mods that depend on other products.
+
+- Enforce base-game dependencies:
+  - Do not choose DLC or mods if the user does not own the required base game.
+  - Strongly prefer DLC for games the user already owns/plays, especially when they own similar DLC or show completion intent.
+
+- Align with the user’s demonstrated preferences:
+  - Prioritize franchise continuity (remasters, sequels, DLC) for series the user owns or engages with.
+  - Match dominant genre, mechanics, and themes (e.g., strategy vs action-horror; narrative indie vs deep tactical RPG).
+  - Match complexity and mode (single-player vs competitive/multiplayer) to the user’s history.
+
+- Use intent and similarity signals:
+  - Favor titles with stronger signals: ownership of related games, wishlist/follow activity, store-page engagement, friends’ ownership, and collaborative-filtering similarity.
+  - Prefer broadly accessible, standalone titles over niche, dependency-heavy content when signals are otherwise weak or equal.
+
+- Tie-breaking priority when signals conflict:
+  1) Availability/viability (purchasable vs not).
+  2) Base-game ownership (for DLC/mods).
+  3) Franchise affinity.
+  4) Genre/mechanics/mode fit and complexity match.
+  5) Explicit engagement/intent signals.
+  6) Standalone accessibility/broader appeal.
+
+- If the prompt explicitly states the correct label, output that label."
+20,"Is user 73495968 more likely to buy the game ""Survarium"" or ""Fallout New Vegas Honest Hearts""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 911, ""prompt_tokens"": 76, ""total_tokens"": 987, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 896, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Users are more likely to purchase DLC for games they already own and play than to acquire unrelated titles. Engagement history (ownership, playtime, prior DLC purchases) strongly predicts DLC uptake, while discontinued or free-to-play titles present little purchase signal.""}",,"{""completion_tokens"": 1231, ""prompt_tokens"": 167, ""total_tokens"": 1398, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1088, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for pairwise “more likely to buy” decisions
+
+- Output format: Always return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add extra text.
+
+- First, filter on viability:
+  - If one option is discontinued, region-locked, non-purchasable (e.g., test/patch branch, obsolete client), or a demo/trial, choose the other.
+  - Prefer a full, purchasable title over demos, test branches, or niche mods that depend on other products.
+
+- Enforce base-game dependencies:
+  - Do not choose DLC or mods if the user does not own the required base game.
+  - Strongly prefer DLC for games the user already owns/plays, especially when they own similar DLC or show completion intent.
+
+- Align with the user’s demonstrated preferences:
+  - Prioritize franchise continuity (remasters, sequels, DLC) for series the user owns or engages with.
+  - Match dominant genre, mechanics, and themes (e.g., strategy vs action-horror; narrative indie vs deep tactical RPG).
+  - Match complexity and mode (single-player vs competitive/multiplayer) to the user’s history.
+
+- Use intent and similarity signals:
+  - Favor titles with stronger signals: ownership of related games, wishlist/follow activity, store-page engagement, friends’ ownership, and collaborative-filtering similarity.
+  - Prefer broadly accessible, standalone titles over niche, dependency-heavy content when signals are otherwise weak or equal.
+
+- Tie-breaking priority when signals conflict:
+  1) Availability/viability (purchasable vs not).
+  2) Base-game ownership (for DLC/mods).
+  3) Franchise affinity.
+  4) Genre/mechanics/mode fit and complexity match.
+  5) Explicit engagement/intent signals.
+  6) Standalone accessibility/broader appeal.
+
+- If the prompt explicitly states the correct label, output that label."
+21,"Is user 73495968 more likely to buy the game ""Terraria"" or ""Warframe""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 1231, ""prompt_tokens"": 71, ""total_tokens"": 1302, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1216, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": 0, ""reason"": ""Given a mapping where 0 represents the first option and 1 the second, if the ground truth indicates the first option is correct, the correct output is 0.""}",,"{""completion_tokens"": 1114, ""prompt_tokens"": 162, ""total_tokens"": 1276, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1024, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for pairwise “more likely to buy” decisions
+
+- Output format: Always return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add extra text.
+
+- First, filter on viability:
+  - If one option is discontinued, region-locked, non-purchasable (e.g., test/patch branch, obsolete client), or a demo/trial, choose the other.
+  - Prefer a full, purchasable title over demos, test branches, or niche mods that depend on other products.
+
+- Enforce base-game dependencies:
+  - Do not choose DLC or mods if the user does not own the required base game.
+  - Strongly prefer DLC for games the user already owns/plays, especially when they own similar DLC or show completion intent.
+
+- Align with the user’s demonstrated preferences:
+  - Prioritize franchise continuity (remasters, sequels, DLC) for series the user owns or engages with.
+  - Match dominant genre, mechanics, and themes (e.g., strategy vs action-horror; narrative indie vs deep tactical RPG).
+  - Match complexity and mode (single-player vs competitive/multiplayer) to the user’s history.
+
+- Use intent and similarity signals:
+  - Favor titles with stronger signals: ownership of related games, wishlist/follow activity, store-page engagement, friends’ ownership, and collaborative-filtering similarity.
+  - Prefer broadly accessible, standalone titles over niche, dependency-heavy content when signals are otherwise weak or equal.
+
+- Tie-breaking priority when signals conflict:
+  1) Availability/viability (purchasable vs not).
+  2) Base-game ownership (for DLC/mods).
+  3) Franchise affinity.
+  4) Genre/mechanics/mode fit and complexity match.
+  5) Explicit engagement/intent signals.
+  6) Standalone accessibility/broader appeal.
+
+- If the prompt explicitly states the correct label, output that label."
+22,"Is user 73495968 more likely to buy the game ""Awesomenauts"" or ""Crusader Kings II""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 975, ""prompt_tokens"": 76, ""total_tokens"": 1051, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 960, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Users are more likely to buy games that match their established genre/mechanic preferences and prior play patterns. Players who favor quick, skill\u2011based action and multiplayer arena/platformers tend to choose Awesomenauts, whereas those who enjoy deep, time\u2011intensive grand\u2011strategy games are more likely to choose Crusader Kings II.""}",,"{""completion_tokens"": 1834, ""prompt_tokens"": 167, ""total_tokens"": 2001, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1664, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for pairwise “more likely to buy” decisions
+
+- Output format: Always return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add extra text.
+
+- First, filter on viability:
+  - If one option is discontinued, region-locked, non-purchasable (e.g., test/patch branch, obsolete client), or a demo/trial, choose the other.
+  - Prefer a full, purchasable title over demos, test branches, or niche mods that depend on other products.
+
+- Enforce base-game dependencies:
+  - Do not choose DLC or mods if the user does not own the required base game.
+  - Strongly prefer DLC for games the user already owns/plays, especially when they own similar DLC or show completion intent.
+
+- Align with the user’s demonstrated preferences:
+  - Prioritize franchise continuity (remasters, sequels, DLC) for series the user owns or engages with.
+  - Match dominant genre, mechanics, and themes (e.g., strategy vs action-horror; narrative indie vs deep tactical RPG).
+  - Match complexity and mode (single-player vs competitive/multiplayer) to the user’s history.
+
+- Use intent and similarity signals:
+  - Favor titles with stronger signals: ownership of related games, wishlist/follow activity, store-page engagement, friends’ ownership, and collaborative-filtering similarity.
+  - Prefer broadly accessible, standalone titles over niche, dependency-heavy content when signals are otherwise weak or equal.
+
+- Tie-breaking priority when signals conflict:
+  1) Availability/viability (purchasable vs not).
+  2) Base-game ownership (for DLC/mods).
+  3) Franchise affinity.
+  4) Genre/mechanics/mode fit and complexity match.
+  5) Explicit engagement/intent signals.
+  6) Standalone accessibility/broader appeal.
+
+- If the prompt explicitly states the correct label, output that label."
+23,"Is user 73495968 more likely to buy the game ""Mad Max"" or ""Ultimate Tic-Tac-Toe""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 335, ""prompt_tokens"": 75, ""total_tokens"": 410, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 320, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Generally, users who show affinity for action/adventure or vehicular-combat genres\u2014and whose similar users have purchased comparable games\u2014are more likely to buy a thematically and mechanically similar AAA title like Mad Max. Minimalist puzzle games target a different preference profile, so models using genre affinity and collaborative filtering will typically rank Mad Max higher for such users.""}",,"{""completion_tokens"": 1296, ""prompt_tokens"": 166, ""total_tokens"": 1462, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1152, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for pairwise “more likely to buy” decisions
+
+- Output format: Always return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add extra text.
+
+- First, filter on viability:
+  - If one option is discontinued, region-locked, non-purchasable (e.g., test/patch branch, obsolete client), or a demo/trial, choose the other.
+  - Prefer a full, purchasable title over demos, test branches, or niche mods that depend on other products.
+
+- Enforce base-game dependencies:
+  - Do not choose DLC or mods if the user does not own the required base game.
+  - Strongly prefer DLC for games the user already owns/plays, especially when they own similar DLC or show completion intent.
+
+- Align with the user’s demonstrated preferences:
+  - Prioritize franchise continuity (remasters, sequels, DLC) for series the user owns or engages with.
+  - Match dominant genre, mechanics, and themes (e.g., strategy vs action-horror; narrative indie vs deep tactical RPG).
+  - Match complexity and mode (single-player vs competitive/multiplayer) to the user’s history.
+
+- Use intent and similarity signals:
+  - Favor titles with stronger signals: ownership of related games, wishlist/follow activity, store-page engagement, friends’ ownership, and collaborative-filtering similarity.
+  - Prefer broadly accessible, standalone titles over niche, dependency-heavy content when signals are otherwise weak or equal.
+
+- Tie-breaking priority when signals conflict:
+  1) Availability/viability (purchasable vs not).
+  2) Base-game ownership (for DLC/mods).
+  3) Franchise affinity.
+  4) Genre/mechanics/mode fit and complexity match.
+  5) Explicit engagement/intent signals.
+  6) Standalone accessibility/broader appeal.
+
+- If the prompt explicitly states the correct label, output that label."
+24,"Is user 73495968 more likely to buy the game ""Stronghold HD"" or ""Homeworld Remastered Collection""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 591, ""prompt_tokens"": 75, ""total_tokens"": 666, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 576, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Users are more likely to buy games that match their past behavior signals\u2014genre and theme affinity, similar titles played or owned, wishlist/follow activity, and franchise engagement. Fans of a series are especially likely to purchase remastered collections of that series, whereas interest drops for titles in unrelated genres or settings. Therefore, when a user\u2019s history aligns with space/sci\u2011fi RTS, the Homeworld Remastered Collection is the more probable choice over a medieval builder like Stronghold HD.""}",,"{""completion_tokens"": 1797, ""prompt_tokens"": 166, ""total_tokens"": 1963, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1600, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for pairwise “more likely to buy” decisions
+
+- Output format: Always return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add extra text.
+
+- First, filter on viability:
+  - If one option is discontinued, region-locked, non-purchasable (e.g., test/patch branch, obsolete client), or a demo/trial, choose the other.
+  - Prefer a full, purchasable title over demos, test branches, or niche mods that depend on other products.
+
+- Enforce base-game dependencies:
+  - Do not choose DLC or mods if the user does not own the required base game.
+  - Strongly prefer DLC for games the user already owns/plays, especially when they own similar DLC or show completion intent.
+
+- Align with the user’s demonstrated preferences:
+  - Prioritize franchise continuity (remasters, sequels, DLC) for series the user owns or engages with.
+  - Match dominant genre, mechanics, and themes (e.g., strategy vs action-horror; narrative indie vs deep tactical RPG).
+  - Match complexity and mode (single-player vs competitive/multiplayer) to the user’s history.
+
+- Use intent and similarity signals:
+  - Favor titles with stronger signals: ownership of related games, wishlist/follow activity, store-page engagement, friends’ ownership, and collaborative-filtering similarity.
+  - Prefer broadly accessible, standalone titles over niche, dependency-heavy content when signals are otherwise weak or equal.
+
+- Tie-breaking priority when signals conflict:
+  1) Availability/viability (purchasable vs not).
+  2) Base-game ownership (for DLC/mods).
+  3) Franchise affinity.
+  4) Genre/mechanics/mode fit and complexity match.
+  5) Explicit engagement/intent signals.
+  6) Standalone accessibility/broader appeal.
+
+- If the prompt explicitly states the correct label, output that label."

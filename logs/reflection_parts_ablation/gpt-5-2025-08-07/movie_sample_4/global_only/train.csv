@@ -1,0 +1,626 @@
+,prompt,y_true,y_pred,responses,thinking_responses,usage,reflections,thinking_reflections,usage_reflections,summary,usage_summary
+0,"Is user 97060 more likely to watch the movie ""Son in Law (1993)"" or ""Men of Honor (2000)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 271, ""prompt_tokens"": 79, ""total_tokens"": 350, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 256, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""When a user\u2019s history leans toward serious dramas, collaborative-filtering and content-based models assign higher watch likelihood to films matching genre, tone, and cast (e.g., biographical military dramas) and lower likelihood to mismatched slapstick comedies. In general, widely appealing, inspirational dramas with well-known actors draw more consistent interest than niche \u201990s slapstick comedies, leading to a higher predicted probability for Men of Honor.""}",,"{""completion_tokens"": 1305, ""prompt_tokens"": 170, ""total_tokens"": 1475, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1088, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","- Primary rule: Choose the item with the higher user-specific predicted score or any direct positive interaction (watch/rating). These signals outweigh general heuristics.
+- Otherwise, pick the title that best matches the user’s established profile across:
+  - Genre/subgenre and tone
+  - Era (favor 1990s for this user)
+  - Language (favor English over foreign/subtitled)
+  - Audience/maturity (favor adult-oriented over family/YA)
+  - Format (favor scripted over documentary)
+  - Cast/creator/franchise affinities
+  - Themes (e.g., character-driven, relationship-focused, inspirational)
+- For this user, favor:
+  - 1990s, character-driven dramas/romances
+  - Legal/courtroom dramas and political satire/black comedies
+  - Inspirational sports dramas (especially football)
+  - Select 1990s thrillers that fit the above tones
+  - Mainstream, English-language ensemble relationship films
+- Downweight/avoid:
+  - Supernatural/gory/creature horror
+  - Animated/family films and YA fantasy franchises
+  - Foreign-language/neorealist social dramas
+  - Very old classics (e.g., 1940s noir) when competing with 1990s options
+  - Documentaries when competing with scripted narratives
+  - Campy/older superhero sequels
+  - Generic action/spy thrillers when the alternative better matches known preferences
+- Tie-breakers: Use creator/cast affinity and similarity to previously liked titles when era is similar.
+- Do not default to general popularity, awards, or recency when they conflict with the user’s profile.","{""completion_tokens"": 4578, ""prompt_tokens"": 4586, ""total_tokens"": 9164, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3968, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+1,"Is user 97060 more likely to watch the movie ""Into the Wild (2007)"" or ""Bridges of Madison County, The (1995)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 335, ""prompt_tokens"": 83, ""total_tokens"": 418, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 320, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""In recommender systems, users are more likely to prefer titles that match their established tastes in genre, era, and tone. When a user consistently favors romance/drama from a specific period and shows lower engagement with adventure/road movies, models will assign a higher predicted preference to the romance/drama option\u2014making The Bridges of Madison County the more likely choice.""}",,"{""completion_tokens"": 1566, ""prompt_tokens"": 174, ""total_tokens"": 1740, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1408, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","- Primary rule: Choose the item with the higher user-specific predicted score or any direct positive interaction (watch/rating). These signals outweigh general heuristics.
+- Otherwise, pick the title that best matches the user’s established profile across:
+  - Genre/subgenre and tone
+  - Era (favor 1990s for this user)
+  - Language (favor English over foreign/subtitled)
+  - Audience/maturity (favor adult-oriented over family/YA)
+  - Format (favor scripted over documentary)
+  - Cast/creator/franchise affinities
+  - Themes (e.g., character-driven, relationship-focused, inspirational)
+- For this user, favor:
+  - 1990s, character-driven dramas/romances
+  - Legal/courtroom dramas and political satire/black comedies
+  - Inspirational sports dramas (especially football)
+  - Select 1990s thrillers that fit the above tones
+  - Mainstream, English-language ensemble relationship films
+- Downweight/avoid:
+  - Supernatural/gory/creature horror
+  - Animated/family films and YA fantasy franchises
+  - Foreign-language/neorealist social dramas
+  - Very old classics (e.g., 1940s noir) when competing with 1990s options
+  - Documentaries when competing with scripted narratives
+  - Campy/older superhero sequels
+  - Generic action/spy thrillers when the alternative better matches known preferences
+- Tie-breakers: Use creator/cast affinity and similarity to previously liked titles when era is similar.
+- Do not default to general popularity, awards, or recency when they conflict with the user’s profile.","{""completion_tokens"": 4578, ""prompt_tokens"": 4586, ""total_tokens"": 9164, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3968, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+2,"Is user 97060 more likely to watch the movie ""Nothing to Lose (1994)"" or ""Trapped (2002)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 591, ""prompt_tokens"": 78, ""total_tokens"": 669, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 576, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Between two candidates, the item that better matches a user\u2019s historical preferences\u2014particularly genre, tone, and release period\u2014is more likely to be chosen than a less aligned outlier. This principle holds across recommendation tasks.""}",,"{""completion_tokens"": 1459, ""prompt_tokens"": 169, ""total_tokens"": 1628, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1344, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","- Primary rule: Choose the item with the higher user-specific predicted score or any direct positive interaction (watch/rating). These signals outweigh general heuristics.
+- Otherwise, pick the title that best matches the user’s established profile across:
+  - Genre/subgenre and tone
+  - Era (favor 1990s for this user)
+  - Language (favor English over foreign/subtitled)
+  - Audience/maturity (favor adult-oriented over family/YA)
+  - Format (favor scripted over documentary)
+  - Cast/creator/franchise affinities
+  - Themes (e.g., character-driven, relationship-focused, inspirational)
+- For this user, favor:
+  - 1990s, character-driven dramas/romances
+  - Legal/courtroom dramas and political satire/black comedies
+  - Inspirational sports dramas (especially football)
+  - Select 1990s thrillers that fit the above tones
+  - Mainstream, English-language ensemble relationship films
+- Downweight/avoid:
+  - Supernatural/gory/creature horror
+  - Animated/family films and YA fantasy franchises
+  - Foreign-language/neorealist social dramas
+  - Very old classics (e.g., 1940s noir) when competing with 1990s options
+  - Documentaries when competing with scripted narratives
+  - Campy/older superhero sequels
+  - Generic action/spy thrillers when the alternative better matches known preferences
+- Tie-breakers: Use creator/cast affinity and similarity to previously liked titles when era is similar.
+- Do not default to general popularity, awards, or recency when they conflict with the user’s profile.","{""completion_tokens"": 4578, ""prompt_tokens"": 4586, ""total_tokens"": 9164, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3968, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+3,"Is user 97060 more likely to watch the movie ""Goodfellas (1990)"" or ""Shining, The (1980)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 719, ""prompt_tokens"": 80, ""total_tokens"": 799, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 704, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": 0, ""reason"": ""In pairwise preference prediction, the correct answer is the item with the higher predicted affinity score for the user. Recommender systems derive this from prior interactions and item/user features; typically, stronger alignment with a user's known preferences (e.g., crime/drama vs. psychological horror) leads to a higher score and thus the chosen item.""}",,"{""completion_tokens"": 1292, ""prompt_tokens"": 171, ""total_tokens"": 1463, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1152, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","- Primary rule: Choose the item with the higher user-specific predicted score or any direct positive interaction (watch/rating). These signals outweigh general heuristics.
+- Otherwise, pick the title that best matches the user’s established profile across:
+  - Genre/subgenre and tone
+  - Era (favor 1990s for this user)
+  - Language (favor English over foreign/subtitled)
+  - Audience/maturity (favor adult-oriented over family/YA)
+  - Format (favor scripted over documentary)
+  - Cast/creator/franchise affinities
+  - Themes (e.g., character-driven, relationship-focused, inspirational)
+- For this user, favor:
+  - 1990s, character-driven dramas/romances
+  - Legal/courtroom dramas and political satire/black comedies
+  - Inspirational sports dramas (especially football)
+  - Select 1990s thrillers that fit the above tones
+  - Mainstream, English-language ensemble relationship films
+- Downweight/avoid:
+  - Supernatural/gory/creature horror
+  - Animated/family films and YA fantasy franchises
+  - Foreign-language/neorealist social dramas
+  - Very old classics (e.g., 1940s noir) when competing with 1990s options
+  - Documentaries when competing with scripted narratives
+  - Campy/older superhero sequels
+  - Generic action/spy thrillers when the alternative better matches known preferences
+- Tie-breakers: Use creator/cast affinity and similarity to previously liked titles when era is similar.
+- Do not default to general popularity, awards, or recency when they conflict with the user’s profile.","{""completion_tokens"": 4578, ""prompt_tokens"": 4586, ""total_tokens"": 9164, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3968, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+4,"Is user 97060 more likely to watch the movie ""Prisoners (2013)"" or ""Far and Away (1992)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 399, ""prompt_tokens"": 79, ""total_tokens"": 478, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 384, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Users are more likely to watch items that match their established patterns across genre, tone, era, and cast/creator affinity. Collaborative and content-based recommenders prioritize items whose attributes and co-engagement signals mirror a user\u2019s past behavior, making a 1990s romantic adventure a better fit than a gritty 2010s thriller when the user\u2019s history skews that way.""}",,"{""completion_tokens"": 1252, ""prompt_tokens"": 170, ""total_tokens"": 1422, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1088, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","- Primary rule: Choose the item with the higher user-specific predicted score or any direct positive interaction (watch/rating). These signals outweigh general heuristics.
+- Otherwise, pick the title that best matches the user’s established profile across:
+  - Genre/subgenre and tone
+  - Era (favor 1990s for this user)
+  - Language (favor English over foreign/subtitled)
+  - Audience/maturity (favor adult-oriented over family/YA)
+  - Format (favor scripted over documentary)
+  - Cast/creator/franchise affinities
+  - Themes (e.g., character-driven, relationship-focused, inspirational)
+- For this user, favor:
+  - 1990s, character-driven dramas/romances
+  - Legal/courtroom dramas and political satire/black comedies
+  - Inspirational sports dramas (especially football)
+  - Select 1990s thrillers that fit the above tones
+  - Mainstream, English-language ensemble relationship films
+- Downweight/avoid:
+  - Supernatural/gory/creature horror
+  - Animated/family films and YA fantasy franchises
+  - Foreign-language/neorealist social dramas
+  - Very old classics (e.g., 1940s noir) when competing with 1990s options
+  - Documentaries when competing with scripted narratives
+  - Campy/older superhero sequels
+  - Generic action/spy thrillers when the alternative better matches known preferences
+- Tie-breakers: Use creator/cast affinity and similarity to previously liked titles when era is similar.
+- Do not default to general popularity, awards, or recency when they conflict with the user’s profile.","{""completion_tokens"": 4578, ""prompt_tokens"": 4586, ""total_tokens"": 9164, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3968, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+5,"Is user 97060 more likely to watch the movie ""Tailor of Panama, The (2001)"" or ""Playing by Heart (1998)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 783, ""prompt_tokens"": 82, ""total_tokens"": 865, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 768, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""When deciding which of two movies a specific user is more likely to watch, the strongest cues are direct signals (prior watches/ratings) and, secondarily, alignment with stable preferences (genre, tone, era, cast/crew) and collaborative filtering patterns. A movie that matches the user\u2019s demonstrated taste and has stronger collaborative signals among similar users is more likely to be chosen; here, Playing by Heart better fits those criteria than The Tailor of Panama.""}",,"{""completion_tokens"": 1880, ""prompt_tokens"": 173, ""total_tokens"": 2053, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1664, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","- Primary rule: Choose the item with the higher user-specific predicted score or any direct positive interaction (watch/rating). These signals outweigh general heuristics.
+- Otherwise, pick the title that best matches the user’s established profile across:
+  - Genre/subgenre and tone
+  - Era (favor 1990s for this user)
+  - Language (favor English over foreign/subtitled)
+  - Audience/maturity (favor adult-oriented over family/YA)
+  - Format (favor scripted over documentary)
+  - Cast/creator/franchise affinities
+  - Themes (e.g., character-driven, relationship-focused, inspirational)
+- For this user, favor:
+  - 1990s, character-driven dramas/romances
+  - Legal/courtroom dramas and political satire/black comedies
+  - Inspirational sports dramas (especially football)
+  - Select 1990s thrillers that fit the above tones
+  - Mainstream, English-language ensemble relationship films
+- Downweight/avoid:
+  - Supernatural/gory/creature horror
+  - Animated/family films and YA fantasy franchises
+  - Foreign-language/neorealist social dramas
+  - Very old classics (e.g., 1940s noir) when competing with 1990s options
+  - Documentaries when competing with scripted narratives
+  - Campy/older superhero sequels
+  - Generic action/spy thrillers when the alternative better matches known preferences
+- Tie-breakers: Use creator/cast affinity and similarity to previously liked titles when era is similar.
+- Do not default to general popularity, awards, or recency when they conflict with the user’s profile.","{""completion_tokens"": 4578, ""prompt_tokens"": 4586, ""total_tokens"": 9164, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3968, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+6,"Is user 97060 more likely to watch the movie ""Big Sleep, The (1946)"" or ""Circle of Friends (1995)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 847, ""prompt_tokens"": 80, ""total_tokens"": 927, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 832, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Users are generally more likely to watch titles that match their preferred era and genre; recency and popularity biases also favor more modern, mainstream dramas over niche, mid\u2011century noir. Collaborative and content\u2011based signals (genre, tone, era similarity) typically assign higher watch probabilities to a 1990s drama/romance than to a 1940s noir.""}",,"{""completion_tokens"": 1466, ""prompt_tokens"": 171, ""total_tokens"": 1637, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1280, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","- Primary rule: Choose the item with the higher user-specific predicted score or any direct positive interaction (watch/rating). These signals outweigh general heuristics.
+- Otherwise, pick the title that best matches the user’s established profile across:
+  - Genre/subgenre and tone
+  - Era (favor 1990s for this user)
+  - Language (favor English over foreign/subtitled)
+  - Audience/maturity (favor adult-oriented over family/YA)
+  - Format (favor scripted over documentary)
+  - Cast/creator/franchise affinities
+  - Themes (e.g., character-driven, relationship-focused, inspirational)
+- For this user, favor:
+  - 1990s, character-driven dramas/romances
+  - Legal/courtroom dramas and political satire/black comedies
+  - Inspirational sports dramas (especially football)
+  - Select 1990s thrillers that fit the above tones
+  - Mainstream, English-language ensemble relationship films
+- Downweight/avoid:
+  - Supernatural/gory/creature horror
+  - Animated/family films and YA fantasy franchises
+  - Foreign-language/neorealist social dramas
+  - Very old classics (e.g., 1940s noir) when competing with 1990s options
+  - Documentaries when competing with scripted narratives
+  - Campy/older superhero sequels
+  - Generic action/spy thrillers when the alternative better matches known preferences
+- Tie-breakers: Use creator/cast affinity and similarity to previously liked titles when era is similar.
+- Do not default to general popularity, awards, or recency when they conflict with the user’s profile.","{""completion_tokens"": 4578, ""prompt_tokens"": 4586, ""total_tokens"": 9164, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3968, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+7,"Is user 97060 more likely to watch the movie ""Toy Story 2 (1999)"" or ""Fight Club (1999)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 527, ""prompt_tokens"": 79, ""total_tokens"": 606, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 512, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""In recommender systems, users are more likely to watch items that match their demonstrated preferences and those preferred by similar users. When a user consistently favors dark, mature genres, collaborative filtering and content-based features will generally prioritize a film like Fight Club over a family-oriented animated sequel.""}",,"{""completion_tokens"": 1425, ""prompt_tokens"": 170, ""total_tokens"": 1595, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1280, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","- Primary rule: Choose the item with the higher user-specific predicted score or any direct positive interaction (watch/rating). These signals outweigh general heuristics.
+- Otherwise, pick the title that best matches the user’s established profile across:
+  - Genre/subgenre and tone
+  - Era (favor 1990s for this user)
+  - Language (favor English over foreign/subtitled)
+  - Audience/maturity (favor adult-oriented over family/YA)
+  - Format (favor scripted over documentary)
+  - Cast/creator/franchise affinities
+  - Themes (e.g., character-driven, relationship-focused, inspirational)
+- For this user, favor:
+  - 1990s, character-driven dramas/romances
+  - Legal/courtroom dramas and political satire/black comedies
+  - Inspirational sports dramas (especially football)
+  - Select 1990s thrillers that fit the above tones
+  - Mainstream, English-language ensemble relationship films
+- Downweight/avoid:
+  - Supernatural/gory/creature horror
+  - Animated/family films and YA fantasy franchises
+  - Foreign-language/neorealist social dramas
+  - Very old classics (e.g., 1940s noir) when competing with 1990s options
+  - Documentaries when competing with scripted narratives
+  - Campy/older superhero sequels
+  - Generic action/spy thrillers when the alternative better matches known preferences
+- Tie-breakers: Use creator/cast affinity and similarity to previously liked titles when era is similar.
+- Do not default to general popularity, awards, or recency when they conflict with the user’s profile.","{""completion_tokens"": 4578, ""prompt_tokens"": 4586, ""total_tokens"": 9164, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3968, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+8,"Is user 97060 more likely to watch the movie ""Pianist, The (2002)"" or ""Charlie's Angels (2000)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 527, ""prompt_tokens"": 81, ""total_tokens"": 608, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 512, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Users are generally more likely to watch films aligned with their established genre and tone preferences; recommender models that combine collaborative filtering and content similarity prioritize items matching past likes. Broad-appeal, action-comedy titles tend to receive higher watch-through rates than heavy historical dramas for mainstream-leaning profiles, making the action-comedy the more likely choice.""}",,"{""completion_tokens"": 1009, ""prompt_tokens"": 172, ""total_tokens"": 1181, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 832, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","- Primary rule: Choose the item with the higher user-specific predicted score or any direct positive interaction (watch/rating). These signals outweigh general heuristics.
+- Otherwise, pick the title that best matches the user’s established profile across:
+  - Genre/subgenre and tone
+  - Era (favor 1990s for this user)
+  - Language (favor English over foreign/subtitled)
+  - Audience/maturity (favor adult-oriented over family/YA)
+  - Format (favor scripted over documentary)
+  - Cast/creator/franchise affinities
+  - Themes (e.g., character-driven, relationship-focused, inspirational)
+- For this user, favor:
+  - 1990s, character-driven dramas/romances
+  - Legal/courtroom dramas and political satire/black comedies
+  - Inspirational sports dramas (especially football)
+  - Select 1990s thrillers that fit the above tones
+  - Mainstream, English-language ensemble relationship films
+- Downweight/avoid:
+  - Supernatural/gory/creature horror
+  - Animated/family films and YA fantasy franchises
+  - Foreign-language/neorealist social dramas
+  - Very old classics (e.g., 1940s noir) when competing with 1990s options
+  - Documentaries when competing with scripted narratives
+  - Campy/older superhero sequels
+  - Generic action/spy thrillers when the alternative better matches known preferences
+- Tie-breakers: Use creator/cast affinity and similarity to previously liked titles when era is similar.
+- Do not default to general popularity, awards, or recency when they conflict with the user’s profile.","{""completion_tokens"": 4578, ""prompt_tokens"": 4586, ""total_tokens"": 9164, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3968, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+9,"Is user 97060 more likely to watch the movie ""Joy Luck Club, The (1993)"" or ""Frida (2002)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 975, ""prompt_tokens"": 80, ""total_tokens"": 1055, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 960, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""In recommendation settings, the item more aligned with a user\u2019s historical preferences (genres, themes, era) and supported by collaborative-filtering signals is more likely to be chosen than a less aligned alternative.""}",,"{""completion_tokens"": 1466, ""prompt_tokens"": 171, ""total_tokens"": 1637, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1344, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","- Primary rule: Choose the item with the higher user-specific predicted score or any direct positive interaction (watch/rating). These signals outweigh general heuristics.
+- Otherwise, pick the title that best matches the user’s established profile across:
+  - Genre/subgenre and tone
+  - Era (favor 1990s for this user)
+  - Language (favor English over foreign/subtitled)
+  - Audience/maturity (favor adult-oriented over family/YA)
+  - Format (favor scripted over documentary)
+  - Cast/creator/franchise affinities
+  - Themes (e.g., character-driven, relationship-focused, inspirational)
+- For this user, favor:
+  - 1990s, character-driven dramas/romances
+  - Legal/courtroom dramas and political satire/black comedies
+  - Inspirational sports dramas (especially football)
+  - Select 1990s thrillers that fit the above tones
+  - Mainstream, English-language ensemble relationship films
+- Downweight/avoid:
+  - Supernatural/gory/creature horror
+  - Animated/family films and YA fantasy franchises
+  - Foreign-language/neorealist social dramas
+  - Very old classics (e.g., 1940s noir) when competing with 1990s options
+  - Documentaries when competing with scripted narratives
+  - Campy/older superhero sequels
+  - Generic action/spy thrillers when the alternative better matches known preferences
+- Tie-breakers: Use creator/cast affinity and similarity to previously liked titles when era is similar.
+- Do not default to general popularity, awards, or recency when they conflict with the user’s profile.","{""completion_tokens"": 4578, ""prompt_tokens"": 4586, ""total_tokens"": 9164, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3968, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+10,"Is user 97060 more likely to watch the movie ""Harry Potter and the Chamber of Secrets (2002)"" or ""Phenomenon (1996)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 335, ""prompt_tokens"": 83, ""total_tokens"": 418, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 320, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Users are more likely to choose titles that align with their historical preferences across genre, tone, era, and franchise affinity. When a user favors adult-oriented 1990s dramas and disfavors young-adult fantasy series, a 1990s sentimental drama is the more probable choice over a 2000s family fantasy sequel.""}",,"{""completion_tokens"": 1320, ""prompt_tokens"": 174, ""total_tokens"": 1494, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1152, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","- Primary rule: Choose the item with the higher user-specific predicted score or any direct positive interaction (watch/rating). These signals outweigh general heuristics.
+- Otherwise, pick the title that best matches the user’s established profile across:
+  - Genre/subgenre and tone
+  - Era (favor 1990s for this user)
+  - Language (favor English over foreign/subtitled)
+  - Audience/maturity (favor adult-oriented over family/YA)
+  - Format (favor scripted over documentary)
+  - Cast/creator/franchise affinities
+  - Themes (e.g., character-driven, relationship-focused, inspirational)
+- For this user, favor:
+  - 1990s, character-driven dramas/romances
+  - Legal/courtroom dramas and political satire/black comedies
+  - Inspirational sports dramas (especially football)
+  - Select 1990s thrillers that fit the above tones
+  - Mainstream, English-language ensemble relationship films
+- Downweight/avoid:
+  - Supernatural/gory/creature horror
+  - Animated/family films and YA fantasy franchises
+  - Foreign-language/neorealist social dramas
+  - Very old classics (e.g., 1940s noir) when competing with 1990s options
+  - Documentaries when competing with scripted narratives
+  - Campy/older superhero sequels
+  - Generic action/spy thrillers when the alternative better matches known preferences
+- Tie-breakers: Use creator/cast affinity and similarity to previously liked titles when era is similar.
+- Do not default to general popularity, awards, or recency when they conflict with the user’s profile.","{""completion_tokens"": 4578, ""prompt_tokens"": 4586, ""total_tokens"": 9164, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3968, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+11,"Is user 97060 more likely to watch the movie ""RocknRolla (2008)"" or ""Parent Trap, The (1998)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 719, ""prompt_tokens"": 81, ""total_tokens"": 800, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 704, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Users are more likely to watch films that match their established genre and tone preferences. Collaborative filtering and content features (e.g., family vs. crime genre, MPAA rating, and era) consistently predict higher interest for titles aligned with a user\u2019s profile, making the family-oriented option more likely than a stylized crime caper when those are the user\u2019s known tastes.""}",,"{""completion_tokens"": 952, ""prompt_tokens"": 172, ""total_tokens"": 1124, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 768, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","- Primary rule: Choose the item with the higher user-specific predicted score or any direct positive interaction (watch/rating). These signals outweigh general heuristics.
+- Otherwise, pick the title that best matches the user’s established profile across:
+  - Genre/subgenre and tone
+  - Era (favor 1990s for this user)
+  - Language (favor English over foreign/subtitled)
+  - Audience/maturity (favor adult-oriented over family/YA)
+  - Format (favor scripted over documentary)
+  - Cast/creator/franchise affinities
+  - Themes (e.g., character-driven, relationship-focused, inspirational)
+- For this user, favor:
+  - 1990s, character-driven dramas/romances
+  - Legal/courtroom dramas and political satire/black comedies
+  - Inspirational sports dramas (especially football)
+  - Select 1990s thrillers that fit the above tones
+  - Mainstream, English-language ensemble relationship films
+- Downweight/avoid:
+  - Supernatural/gory/creature horror
+  - Animated/family films and YA fantasy franchises
+  - Foreign-language/neorealist social dramas
+  - Very old classics (e.g., 1940s noir) when competing with 1990s options
+  - Documentaries when competing with scripted narratives
+  - Campy/older superhero sequels
+  - Generic action/spy thrillers when the alternative better matches known preferences
+- Tie-breakers: Use creator/cast affinity and similarity to previously liked titles when era is similar.
+- Do not default to general popularity, awards, or recency when they conflict with the user’s profile.","{""completion_tokens"": 4578, ""prompt_tokens"": 4586, ""total_tokens"": 9164, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3968, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+12,"Is user 97060 more likely to watch the movie ""Friends & Lovers (1999)"" or ""Not One Less (Yi ge dou bu neng shao) (1999)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 335, ""prompt_tokens"": 88, ""total_tokens"": 423, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 320, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""In general, when a user consistently prefers English-language, mainstream or indie relationship dramas and rarely selects foreign-language/subtitled films, the linguistically and tonally aligned option is more likely. Matching on language, genre, and pacing\u2014reinforced by past engagement patterns\u2014usually yields better predictions than choosing a foreign-language, slow-paced social drama that the user type tends to avoid.""}",,"{""completion_tokens"": 1017, ""prompt_tokens"": 179, ""total_tokens"": 1196, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 832, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","- Primary rule: Choose the item with the higher user-specific predicted score or any direct positive interaction (watch/rating). These signals outweigh general heuristics.
+- Otherwise, pick the title that best matches the user’s established profile across:
+  - Genre/subgenre and tone
+  - Era (favor 1990s for this user)
+  - Language (favor English over foreign/subtitled)
+  - Audience/maturity (favor adult-oriented over family/YA)
+  - Format (favor scripted over documentary)
+  - Cast/creator/franchise affinities
+  - Themes (e.g., character-driven, relationship-focused, inspirational)
+- For this user, favor:
+  - 1990s, character-driven dramas/romances
+  - Legal/courtroom dramas and political satire/black comedies
+  - Inspirational sports dramas (especially football)
+  - Select 1990s thrillers that fit the above tones
+  - Mainstream, English-language ensemble relationship films
+- Downweight/avoid:
+  - Supernatural/gory/creature horror
+  - Animated/family films and YA fantasy franchises
+  - Foreign-language/neorealist social dramas
+  - Very old classics (e.g., 1940s noir) when competing with 1990s options
+  - Documentaries when competing with scripted narratives
+  - Campy/older superhero sequels
+  - Generic action/spy thrillers when the alternative better matches known preferences
+- Tie-breakers: Use creator/cast affinity and similarity to previously liked titles when era is similar.
+- Do not default to general popularity, awards, or recency when they conflict with the user’s profile.","{""completion_tokens"": 4578, ""prompt_tokens"": 4586, ""total_tokens"": 9164, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3968, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+13,"Is user 97060 more likely to watch the movie ""Inception (2010)"" or ""Saving Private Ryan (1998)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 655, ""prompt_tokens"": 78, ""total_tokens"": 733, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 640, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Between two candidates, the correct pick is the one with stronger user-specific evidence\u2014such as observed interactions, higher predicted score from collaborative filtering, or better alignment with the user\u2019s demonstrated genre/director preferences. These signals generally indicate the item the user is more likely to watch.""}",,"{""completion_tokens"": 1155, ""prompt_tokens"": 169, ""total_tokens"": 1324, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1024, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","- Primary rule: Choose the item with the higher user-specific predicted score or any direct positive interaction (watch/rating). These signals outweigh general heuristics.
+- Otherwise, pick the title that best matches the user’s established profile across:
+  - Genre/subgenre and tone
+  - Era (favor 1990s for this user)
+  - Language (favor English over foreign/subtitled)
+  - Audience/maturity (favor adult-oriented over family/YA)
+  - Format (favor scripted over documentary)
+  - Cast/creator/franchise affinities
+  - Themes (e.g., character-driven, relationship-focused, inspirational)
+- For this user, favor:
+  - 1990s, character-driven dramas/romances
+  - Legal/courtroom dramas and political satire/black comedies
+  - Inspirational sports dramas (especially football)
+  - Select 1990s thrillers that fit the above tones
+  - Mainstream, English-language ensemble relationship films
+- Downweight/avoid:
+  - Supernatural/gory/creature horror
+  - Animated/family films and YA fantasy franchises
+  - Foreign-language/neorealist social dramas
+  - Very old classics (e.g., 1940s noir) when competing with 1990s options
+  - Documentaries when competing with scripted narratives
+  - Campy/older superhero sequels
+  - Generic action/spy thrillers when the alternative better matches known preferences
+- Tie-breakers: Use creator/cast affinity and similarity to previously liked titles when era is similar.
+- Do not default to general popularity, awards, or recency when they conflict with the user’s profile.","{""completion_tokens"": 4578, ""prompt_tokens"": 4586, ""total_tokens"": 9164, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3968, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+14,"Is user 97060 more likely to watch the movie ""Rudy (1993)"" or ""When We Were Kings (1996)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 271, ""prompt_tokens"": 79, ""total_tokens"": 350, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 256, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""When a user shows a preference for narrative dramas over documentaries and for specific sports (e.g., football) over others (e.g., boxing), the title that aligns with those preferences is generally more likely to be chosen. In recommender tasks, matching format (scripted vs documentary), sport/theme, and tone (inspirational underdog) reliably increases likelihood, making Rudy the more probable selection.""}",,"{""completion_tokens"": 1158, ""prompt_tokens"": 170, ""total_tokens"": 1328, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 960, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","- Primary rule: Choose the item with the higher user-specific predicted score or any direct positive interaction (watch/rating). These signals outweigh general heuristics.
+- Otherwise, pick the title that best matches the user’s established profile across:
+  - Genre/subgenre and tone
+  - Era (favor 1990s for this user)
+  - Language (favor English over foreign/subtitled)
+  - Audience/maturity (favor adult-oriented over family/YA)
+  - Format (favor scripted over documentary)
+  - Cast/creator/franchise affinities
+  - Themes (e.g., character-driven, relationship-focused, inspirational)
+- For this user, favor:
+  - 1990s, character-driven dramas/romances
+  - Legal/courtroom dramas and political satire/black comedies
+  - Inspirational sports dramas (especially football)
+  - Select 1990s thrillers that fit the above tones
+  - Mainstream, English-language ensemble relationship films
+- Downweight/avoid:
+  - Supernatural/gory/creature horror
+  - Animated/family films and YA fantasy franchises
+  - Foreign-language/neorealist social dramas
+  - Very old classics (e.g., 1940s noir) when competing with 1990s options
+  - Documentaries when competing with scripted narratives
+  - Campy/older superhero sequels
+  - Generic action/spy thrillers when the alternative better matches known preferences
+- Tie-breakers: Use creator/cast affinity and similarity to previously liked titles when era is similar.
+- Do not default to general popularity, awards, or recency when they conflict with the user’s profile.","{""completion_tokens"": 4578, ""prompt_tokens"": 4586, ""total_tokens"": 9164, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3968, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+15,"Is user 97060 more likely to watch the movie ""Rudy (1993)"" or ""Persepolis (2007)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 335, ""prompt_tokens"": 78, ""total_tokens"": 413, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 320, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Users who favor mainstream inspirational sports dramas and English-language films are generally more likely to choose titles like Rudy over foreign-language, animated autobiographical works like Persepolis, due to closer alignment in genre, tone, and accessibility.""}",,"{""completion_tokens"": 770, ""prompt_tokens"": 169, ""total_tokens"": 939, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 640, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","- Primary rule: Choose the item with the higher user-specific predicted score or any direct positive interaction (watch/rating). These signals outweigh general heuristics.
+- Otherwise, pick the title that best matches the user’s established profile across:
+  - Genre/subgenre and tone
+  - Era (favor 1990s for this user)
+  - Language (favor English over foreign/subtitled)
+  - Audience/maturity (favor adult-oriented over family/YA)
+  - Format (favor scripted over documentary)
+  - Cast/creator/franchise affinities
+  - Themes (e.g., character-driven, relationship-focused, inspirational)
+- For this user, favor:
+  - 1990s, character-driven dramas/romances
+  - Legal/courtroom dramas and political satire/black comedies
+  - Inspirational sports dramas (especially football)
+  - Select 1990s thrillers that fit the above tones
+  - Mainstream, English-language ensemble relationship films
+- Downweight/avoid:
+  - Supernatural/gory/creature horror
+  - Animated/family films and YA fantasy franchises
+  - Foreign-language/neorealist social dramas
+  - Very old classics (e.g., 1940s noir) when competing with 1990s options
+  - Documentaries when competing with scripted narratives
+  - Campy/older superhero sequels
+  - Generic action/spy thrillers when the alternative better matches known preferences
+- Tie-breakers: Use creator/cast affinity and similarity to previously liked titles when era is similar.
+- Do not default to general popularity, awards, or recency when they conflict with the user’s profile.","{""completion_tokens"": 4578, ""prompt_tokens"": 4586, ""total_tokens"": 9164, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3968, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+16,"Is user 97060 more likely to watch the movie ""Ransom (1996)"" or ""About a Boy (2002)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 655, ""prompt_tokens"": 78, ""total_tokens"": 733, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 640, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""When deciding between two movies, select the one that best matches the user\u2019s demonstrated preferences (genre, tone, era, similar titles) and has the higher predicted probability from collaborative/content signals. Users with thriller-leaning histories are generally more likely to watch high-stakes thrillers than slice-of-life dramedies.""}",,"{""completion_tokens"": 1707, ""prompt_tokens"": 169, ""total_tokens"": 1876, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1536, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","- Primary rule: Choose the item with the higher user-specific predicted score or any direct positive interaction (watch/rating). These signals outweigh general heuristics.
+- Otherwise, pick the title that best matches the user’s established profile across:
+  - Genre/subgenre and tone
+  - Era (favor 1990s for this user)
+  - Language (favor English over foreign/subtitled)
+  - Audience/maturity (favor adult-oriented over family/YA)
+  - Format (favor scripted over documentary)
+  - Cast/creator/franchise affinities
+  - Themes (e.g., character-driven, relationship-focused, inspirational)
+- For this user, favor:
+  - 1990s, character-driven dramas/romances
+  - Legal/courtroom dramas and political satire/black comedies
+  - Inspirational sports dramas (especially football)
+  - Select 1990s thrillers that fit the above tones
+  - Mainstream, English-language ensemble relationship films
+- Downweight/avoid:
+  - Supernatural/gory/creature horror
+  - Animated/family films and YA fantasy franchises
+  - Foreign-language/neorealist social dramas
+  - Very old classics (e.g., 1940s noir) when competing with 1990s options
+  - Documentaries when competing with scripted narratives
+  - Campy/older superhero sequels
+  - Generic action/spy thrillers when the alternative better matches known preferences
+- Tie-breakers: Use creator/cast affinity and similarity to previously liked titles when era is similar.
+- Do not default to general popularity, awards, or recency when they conflict with the user’s profile.","{""completion_tokens"": 4578, ""prompt_tokens"": 4586, ""total_tokens"": 9164, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3968, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+17,"Is user 97060 more likely to watch the movie ""30 Days of Night (2007)"" or ""Babysitter, The (1995)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 271, ""prompt_tokens"": 82, ""total_tokens"": 353, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 256, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Prediction should align with established user preferences across genre, tone, era, and content intensity. When a user favors 1990s thrillers and dislikes graphic supernatural horror, a 1990s thriller is generally the more likely pick over a modern, gore-forward vampire film.""}",,"{""completion_tokens"": 1306, ""prompt_tokens"": 173, ""total_tokens"": 1479, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1152, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","- Primary rule: Choose the item with the higher user-specific predicted score or any direct positive interaction (watch/rating). These signals outweigh general heuristics.
+- Otherwise, pick the title that best matches the user’s established profile across:
+  - Genre/subgenre and tone
+  - Era (favor 1990s for this user)
+  - Language (favor English over foreign/subtitled)
+  - Audience/maturity (favor adult-oriented over family/YA)
+  - Format (favor scripted over documentary)
+  - Cast/creator/franchise affinities
+  - Themes (e.g., character-driven, relationship-focused, inspirational)
+- For this user, favor:
+  - 1990s, character-driven dramas/romances
+  - Legal/courtroom dramas and political satire/black comedies
+  - Inspirational sports dramas (especially football)
+  - Select 1990s thrillers that fit the above tones
+  - Mainstream, English-language ensemble relationship films
+- Downweight/avoid:
+  - Supernatural/gory/creature horror
+  - Animated/family films and YA fantasy franchises
+  - Foreign-language/neorealist social dramas
+  - Very old classics (e.g., 1940s noir) when competing with 1990s options
+  - Documentaries when competing with scripted narratives
+  - Campy/older superhero sequels
+  - Generic action/spy thrillers when the alternative better matches known preferences
+- Tie-breakers: Use creator/cast affinity and similarity to previously liked titles when era is similar.
+- Do not default to general popularity, awards, or recency when they conflict with the user’s profile.","{""completion_tokens"": 4578, ""prompt_tokens"": 4586, ""total_tokens"": 9164, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3968, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+18,"Is user 97060 more likely to watch the movie ""Thelma & Louise (1991)"" or ""Signs (2002)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 335, ""prompt_tokens"": 79, ""total_tokens"": 414, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 320, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""When deciding between two movies, the correct choice is the one with the higher predicted preference derived from user\u2013item interactions (e.g., collaborative filtering). Users are more likely to watch titles that align with their demonstrated genre/era/style preferences and that receive higher model scores from similar users\u2019 behaviors; thus the option with the higher predicted rating is the correct answer.""}",,"{""completion_tokens"": 1018, ""prompt_tokens"": 170, ""total_tokens"": 1188, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 832, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","- Primary rule: Choose the item with the higher user-specific predicted score or any direct positive interaction (watch/rating). These signals outweigh general heuristics.
+- Otherwise, pick the title that best matches the user’s established profile across:
+  - Genre/subgenre and tone
+  - Era (favor 1990s for this user)
+  - Language (favor English over foreign/subtitled)
+  - Audience/maturity (favor adult-oriented over family/YA)
+  - Format (favor scripted over documentary)
+  - Cast/creator/franchise affinities
+  - Themes (e.g., character-driven, relationship-focused, inspirational)
+- For this user, favor:
+  - 1990s, character-driven dramas/romances
+  - Legal/courtroom dramas and political satire/black comedies
+  - Inspirational sports dramas (especially football)
+  - Select 1990s thrillers that fit the above tones
+  - Mainstream, English-language ensemble relationship films
+- Downweight/avoid:
+  - Supernatural/gory/creature horror
+  - Animated/family films and YA fantasy franchises
+  - Foreign-language/neorealist social dramas
+  - Very old classics (e.g., 1940s noir) when competing with 1990s options
+  - Documentaries when competing with scripted narratives
+  - Campy/older superhero sequels
+  - Generic action/spy thrillers when the alternative better matches known preferences
+- Tie-breakers: Use creator/cast affinity and similarity to previously liked titles when era is similar.
+- Do not default to general popularity, awards, or recency when they conflict with the user’s profile.","{""completion_tokens"": 4578, ""prompt_tokens"": 4586, ""total_tokens"": 9164, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3968, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+19,"Is user 97060 more likely to watch the movie ""It (2017)"" or ""Story of Us, The (1999)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 335, ""prompt_tokens"": 79, ""total_tokens"": 414, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 320, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""In pairwise recommendations, the better match is the item whose genre, tone, and release period align with the user\u2019s historical preferences. Users who consistently like romance/drama and avoid horror are predicted\u2014via collaborative filtering or similar models\u2014to choose the relationship\u2011drama over the horror option, especially when temporal preferences also match.""}",,"{""completion_tokens"": 1058, ""prompt_tokens"": 170, ""total_tokens"": 1228, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 896, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","- Primary rule: Choose the item with the higher user-specific predicted score or any direct positive interaction (watch/rating). These signals outweigh general heuristics.
+- Otherwise, pick the title that best matches the user’s established profile across:
+  - Genre/subgenre and tone
+  - Era (favor 1990s for this user)
+  - Language (favor English over foreign/subtitled)
+  - Audience/maturity (favor adult-oriented over family/YA)
+  - Format (favor scripted over documentary)
+  - Cast/creator/franchise affinities
+  - Themes (e.g., character-driven, relationship-focused, inspirational)
+- For this user, favor:
+  - 1990s, character-driven dramas/romances
+  - Legal/courtroom dramas and political satire/black comedies
+  - Inspirational sports dramas (especially football)
+  - Select 1990s thrillers that fit the above tones
+  - Mainstream, English-language ensemble relationship films
+- Downweight/avoid:
+  - Supernatural/gory/creature horror
+  - Animated/family films and YA fantasy franchises
+  - Foreign-language/neorealist social dramas
+  - Very old classics (e.g., 1940s noir) when competing with 1990s options
+  - Documentaries when competing with scripted narratives
+  - Campy/older superhero sequels
+  - Generic action/spy thrillers when the alternative better matches known preferences
+- Tie-breakers: Use creator/cast affinity and similarity to previously liked titles when era is similar.
+- Do not default to general popularity, awards, or recency when they conflict with the user’s profile.","{""completion_tokens"": 4578, ""prompt_tokens"": 4586, ""total_tokens"": 9164, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3968, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+20,"Is user 97060 more likely to watch the movie ""Thomas Crown Affair, The (1999)"" or ""Philadelphia (1993)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 527, ""prompt_tokens"": 79, ""total_tokens"": 606, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 512, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""When deciding between two movies, users are more likely to choose the one that matches their established preferences (genre, tone, era, and favored actors/directors). Viewers who prefer socially conscious, critically acclaimed dramas will generally select those over glossy caper remakes, making the drama the more probable choice.""}",,"{""completion_tokens"": 985, ""prompt_tokens"": 170, ""total_tokens"": 1155, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 832, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","- Primary rule: Choose the item with the higher user-specific predicted score or any direct positive interaction (watch/rating). These signals outweigh general heuristics.
+- Otherwise, pick the title that best matches the user’s established profile across:
+  - Genre/subgenre and tone
+  - Era (favor 1990s for this user)
+  - Language (favor English over foreign/subtitled)
+  - Audience/maturity (favor adult-oriented over family/YA)
+  - Format (favor scripted over documentary)
+  - Cast/creator/franchise affinities
+  - Themes (e.g., character-driven, relationship-focused, inspirational)
+- For this user, favor:
+  - 1990s, character-driven dramas/romances
+  - Legal/courtroom dramas and political satire/black comedies
+  - Inspirational sports dramas (especially football)
+  - Select 1990s thrillers that fit the above tones
+  - Mainstream, English-language ensemble relationship films
+- Downweight/avoid:
+  - Supernatural/gory/creature horror
+  - Animated/family films and YA fantasy franchises
+  - Foreign-language/neorealist social dramas
+  - Very old classics (e.g., 1940s noir) when competing with 1990s options
+  - Documentaries when competing with scripted narratives
+  - Campy/older superhero sequels
+  - Generic action/spy thrillers when the alternative better matches known preferences
+- Tie-breakers: Use creator/cast affinity and similarity to previously liked titles when era is similar.
+- Do not default to general popularity, awards, or recency when they conflict with the user’s profile.","{""completion_tokens"": 4578, ""prompt_tokens"": 4586, ""total_tokens"": 9164, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3968, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+21,"Is user 97060 more likely to watch the movie ""Girl, Interrupted (1999)"" or ""Commitments, The (1991)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 655, ""prompt_tokens"": 80, ""total_tokens"": 735, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 640, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""In pairwise comparisons, the movie more likely to be watched is the one with the higher predicted rating from the user's preference model. Collaborative filtering favors items whose genre, tone, and era align with the user's historical tastes and with similar users' ratings, making that option the better choice over an out-of-profile alternative.""}",,"{""completion_tokens"": 1393, ""prompt_tokens"": 171, ""total_tokens"": 1564, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1216, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","- Primary rule: Choose the item with the higher user-specific predicted score or any direct positive interaction (watch/rating). These signals outweigh general heuristics.
+- Otherwise, pick the title that best matches the user’s established profile across:
+  - Genre/subgenre and tone
+  - Era (favor 1990s for this user)
+  - Language (favor English over foreign/subtitled)
+  - Audience/maturity (favor adult-oriented over family/YA)
+  - Format (favor scripted over documentary)
+  - Cast/creator/franchise affinities
+  - Themes (e.g., character-driven, relationship-focused, inspirational)
+- For this user, favor:
+  - 1990s, character-driven dramas/romances
+  - Legal/courtroom dramas and political satire/black comedies
+  - Inspirational sports dramas (especially football)
+  - Select 1990s thrillers that fit the above tones
+  - Mainstream, English-language ensemble relationship films
+- Downweight/avoid:
+  - Supernatural/gory/creature horror
+  - Animated/family films and YA fantasy franchises
+  - Foreign-language/neorealist social dramas
+  - Very old classics (e.g., 1940s noir) when competing with 1990s options
+  - Documentaries when competing with scripted narratives
+  - Campy/older superhero sequels
+  - Generic action/spy thrillers when the alternative better matches known preferences
+- Tie-breakers: Use creator/cast affinity and similarity to previously liked titles when era is similar.
+- Do not default to general popularity, awards, or recency when they conflict with the user’s profile.","{""completion_tokens"": 4578, ""prompt_tokens"": 4586, ""total_tokens"": 9164, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3968, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+22,"Is user 97060 more likely to watch the movie ""Men of Honor (2000)"" or ""Superman III (1983)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 463, ""prompt_tokens"": 79, ""total_tokens"": 542, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 448, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Recommendation models generally favor items that match a user\u2019s historical genre/era preferences and broader quality signals; contemporary, well-regarded biographical dramas are more likely to be selected than poorly reviewed sequels from earlier decades.""}",,"{""completion_tokens"": 1044, ""prompt_tokens"": 170, ""total_tokens"": 1214, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 896, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","- Primary rule: Choose the item with the higher user-specific predicted score or any direct positive interaction (watch/rating). These signals outweigh general heuristics.
+- Otherwise, pick the title that best matches the user’s established profile across:
+  - Genre/subgenre and tone
+  - Era (favor 1990s for this user)
+  - Language (favor English over foreign/subtitled)
+  - Audience/maturity (favor adult-oriented over family/YA)
+  - Format (favor scripted over documentary)
+  - Cast/creator/franchise affinities
+  - Themes (e.g., character-driven, relationship-focused, inspirational)
+- For this user, favor:
+  - 1990s, character-driven dramas/romances
+  - Legal/courtroom dramas and political satire/black comedies
+  - Inspirational sports dramas (especially football)
+  - Select 1990s thrillers that fit the above tones
+  - Mainstream, English-language ensemble relationship films
+- Downweight/avoid:
+  - Supernatural/gory/creature horror
+  - Animated/family films and YA fantasy franchises
+  - Foreign-language/neorealist social dramas
+  - Very old classics (e.g., 1940s noir) when competing with 1990s options
+  - Documentaries when competing with scripted narratives
+  - Campy/older superhero sequels
+  - Generic action/spy thrillers when the alternative better matches known preferences
+- Tie-breakers: Use creator/cast affinity and similarity to previously liked titles when era is similar.
+- Do not default to general popularity, awards, or recency when they conflict with the user’s profile.","{""completion_tokens"": 4578, ""prompt_tokens"": 4586, ""total_tokens"": 9164, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3968, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+23,"Is user 97060 more likely to watch the movie ""Conspiracy Theory (1997)"" or ""Wag the Dog (1997)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 847, ""prompt_tokens"": 80, ""total_tokens"": 927, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 832, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""In general, recommendations favor items aligned with a user\u2019s demonstrated genre and creator preferences, as learned via collaborative filtering and content features. When two choices are from the same era, users who prefer political satire and media/industry send-ups are more likely to favor Wag the Dog over an action-thriller like Conspiracy Theory, making choice 1 the correct selection.""}",,"{""completion_tokens"": 1651, ""prompt_tokens"": 171, ""total_tokens"": 1822, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1472, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","- Primary rule: Choose the item with the higher user-specific predicted score or any direct positive interaction (watch/rating). These signals outweigh general heuristics.
+- Otherwise, pick the title that best matches the user’s established profile across:
+  - Genre/subgenre and tone
+  - Era (favor 1990s for this user)
+  - Language (favor English over foreign/subtitled)
+  - Audience/maturity (favor adult-oriented over family/YA)
+  - Format (favor scripted over documentary)
+  - Cast/creator/franchise affinities
+  - Themes (e.g., character-driven, relationship-focused, inspirational)
+- For this user, favor:
+  - 1990s, character-driven dramas/romances
+  - Legal/courtroom dramas and political satire/black comedies
+  - Inspirational sports dramas (especially football)
+  - Select 1990s thrillers that fit the above tones
+  - Mainstream, English-language ensemble relationship films
+- Downweight/avoid:
+  - Supernatural/gory/creature horror
+  - Animated/family films and YA fantasy franchises
+  - Foreign-language/neorealist social dramas
+  - Very old classics (e.g., 1940s noir) when competing with 1990s options
+  - Documentaries when competing with scripted narratives
+  - Campy/older superhero sequels
+  - Generic action/spy thrillers when the alternative better matches known preferences
+- Tie-breakers: Use creator/cast affinity and similarity to previously liked titles when era is similar.
+- Do not default to general popularity, awards, or recency when they conflict with the user’s profile.","{""completion_tokens"": 4578, ""prompt_tokens"": 4586, ""total_tokens"": 9164, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3968, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+24,"Is user 97060 more likely to watch the movie ""In the Line of Fire (1993)"" or ""Time to Kill, A (1996)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 719, ""prompt_tokens"": 83, ""total_tokens"": 802, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 704, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""When a user\u2019s past behavior indicates a preference for specific subgenres, themes, or creatives, recommendation models (both collaborative filtering and content-based) predict higher likelihood for titles matching those signals. Legal dramas and Grisham adaptations attract users who have favored similar films, making A Time to Kill generally more likely than a political thriller like In the Line of Fire for such profiles.""}",,"{""completion_tokens"": 1296, ""prompt_tokens"": 174, ""total_tokens"": 1470, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1088, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","- Primary rule: Choose the item with the higher user-specific predicted score or any direct positive interaction (watch/rating). These signals outweigh general heuristics.
+- Otherwise, pick the title that best matches the user’s established profile across:
+  - Genre/subgenre and tone
+  - Era (favor 1990s for this user)
+  - Language (favor English over foreign/subtitled)
+  - Audience/maturity (favor adult-oriented over family/YA)
+  - Format (favor scripted over documentary)
+  - Cast/creator/franchise affinities
+  - Themes (e.g., character-driven, relationship-focused, inspirational)
+- For this user, favor:
+  - 1990s, character-driven dramas/romances
+  - Legal/courtroom dramas and political satire/black comedies
+  - Inspirational sports dramas (especially football)
+  - Select 1990s thrillers that fit the above tones
+  - Mainstream, English-language ensemble relationship films
+- Downweight/avoid:
+  - Supernatural/gory/creature horror
+  - Animated/family films and YA fantasy franchises
+  - Foreign-language/neorealist social dramas
+  - Very old classics (e.g., 1940s noir) when competing with 1990s options
+  - Documentaries when competing with scripted narratives
+  - Campy/older superhero sequels
+  - Generic action/spy thrillers when the alternative better matches known preferences
+- Tie-breakers: Use creator/cast affinity and similarity to previously liked titles when era is similar.
+- Do not default to general popularity, awards, or recency when they conflict with the user’s profile.","{""completion_tokens"": 4578, ""prompt_tokens"": 4586, ""total_tokens"": 9164, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3968, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"

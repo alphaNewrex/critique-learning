@@ -1,0 +1,626 @@
+,prompt,y_true,y_pred,responses,thinking_responses,usage,reflections,thinking_reflections,usage_reflections,summary,usage_summary
+0,"Is user 9276 more likely to watch the movie ""Dangerous Beauty (1998)"" or ""Play it to the Bone (1999)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 719, ""prompt_tokens"": 81, ""total_tokens"": 800, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 704, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": 0, ""reason"": ""Users are more likely to watch items that align with their established genre, theme, and tone preferences and with patterns learned from similar users. Historical romance/drama titles tend to attract viewers who favor those categories, while sports/boxing films generally appeal to a different audience profile.""}",,"{""completion_tokens"": 1302, ""prompt_tokens"": 172, ""total_tokens"": 1474, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1152, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for making the pairwise choice
+
+- Map your decision to the label correctly:
+  - 0 = choose the first title; 1 = choose the second title.
+  - After deciding, do a final sanity check: confirm the title you argued for matches the numeric choice you output.
+
+- Keep reasoning and output aligned:
+  - If you state “the first item has a higher score/is more likely,” your answer must be 0 (and vice versa for the second item).
+  - When you reference a provided gold/model preference, your label must reflect it.
+
+- Evaluate overall fit, not a single attribute:
+  - Score each title on combined signals: genre and tone, target audience, era and language, themes/keywords, cast/crew/director affinity, franchise/series continuity, critical acclaim, and popularity/prior engagement of similar users.
+  - Prefer the option with stronger aggregate fit rather than focusing on one factor.
+
+- Avoid rigid assumptions about user aversions:
+  - Do not make absolute claims like “user avoids animation/foreign/raunchy comedy” unless clearly and consistently supported.
+  - Foreign/arthouse, animated/family, or raunchy satire can be the correct pick depending on the overall fit; assess each pair on its merits.
+
+- Tie-break and uncertainty handling:
+  - When evidence is mixed, lean toward the title with stronger brand/franchise recognition, broader popularity, or higher critical acclaim—unless other signals strongly point the other way.
+
+Simple decision checklist for each pair
+1) Compare both items across the signals above and pick the higher-scoring one.
+2) Translate your pick to the correct label (0 for first, 1 for second).
+3) Re-read your reasoning and confirm it matches the emitted label.","{""completion_tokens"": 2916, ""prompt_tokens"": 4504, ""total_tokens"": 7420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+1,"Is user 9276 more likely to watch the movie ""Casino Royale (2006)"" or ""Gone with the Wind (1939)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 271, ""prompt_tokens"": 79, ""total_tokens"": 350, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 256, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Predictions of this kind typically hinge on features like genre and era preference, franchise familiarity, and recency bias. Compared to a classic historical romance like Gone with the Wind (1939), a modern action/spy film such as Casino Royale (2006) is more often selected by users who favor contemporary action, recognizable franchises, and recent releases; models leverage these signals (e.g., past interactions, genre similarity, and release-year affinity) to make the correct choice.""}",,"{""completion_tokens"": 1314, ""prompt_tokens"": 170, ""total_tokens"": 1484, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1152, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for making the pairwise choice
+
+- Map your decision to the label correctly:
+  - 0 = choose the first title; 1 = choose the second title.
+  - After deciding, do a final sanity check: confirm the title you argued for matches the numeric choice you output.
+
+- Keep reasoning and output aligned:
+  - If you state “the first item has a higher score/is more likely,” your answer must be 0 (and vice versa for the second item).
+  - When you reference a provided gold/model preference, your label must reflect it.
+
+- Evaluate overall fit, not a single attribute:
+  - Score each title on combined signals: genre and tone, target audience, era and language, themes/keywords, cast/crew/director affinity, franchise/series continuity, critical acclaim, and popularity/prior engagement of similar users.
+  - Prefer the option with stronger aggregate fit rather than focusing on one factor.
+
+- Avoid rigid assumptions about user aversions:
+  - Do not make absolute claims like “user avoids animation/foreign/raunchy comedy” unless clearly and consistently supported.
+  - Foreign/arthouse, animated/family, or raunchy satire can be the correct pick depending on the overall fit; assess each pair on its merits.
+
+- Tie-break and uncertainty handling:
+  - When evidence is mixed, lean toward the title with stronger brand/franchise recognition, broader popularity, or higher critical acclaim—unless other signals strongly point the other way.
+
+Simple decision checklist for each pair
+1) Compare both items across the signals above and pick the higher-scoring one.
+2) Translate your pick to the correct label (0 for first, 1 for second).
+3) Re-read your reasoning and confirm it matches the emitted label.","{""completion_tokens"": 2916, ""prompt_tokens"": 4504, ""total_tokens"": 7420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+2,"Is user 9276 more likely to watch the movie ""Separation, A (Jodaeiye Nader az Simin) (2011)"" or ""Alive (1993)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 655, ""prompt_tokens"": 89, ""total_tokens"": 744, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 640, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": 1, ""reason"": ""Recommendation models (collaborative filtering and content-based) favor items whose genres, themes, language, and release period match a user\u2019s historical preferences and those of similar users. If a user tends to watch English-language survival/true-story films and rarely chooses subtitled arthouse dramas, the model will predict a higher likelihood for Alive than for A Separation.""}",,"{""completion_tokens"": 1386, ""prompt_tokens"": 180, ""total_tokens"": 1566, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1216, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for making the pairwise choice
+
+- Map your decision to the label correctly:
+  - 0 = choose the first title; 1 = choose the second title.
+  - After deciding, do a final sanity check: confirm the title you argued for matches the numeric choice you output.
+
+- Keep reasoning and output aligned:
+  - If you state “the first item has a higher score/is more likely,” your answer must be 0 (and vice versa for the second item).
+  - When you reference a provided gold/model preference, your label must reflect it.
+
+- Evaluate overall fit, not a single attribute:
+  - Score each title on combined signals: genre and tone, target audience, era and language, themes/keywords, cast/crew/director affinity, franchise/series continuity, critical acclaim, and popularity/prior engagement of similar users.
+  - Prefer the option with stronger aggregate fit rather than focusing on one factor.
+
+- Avoid rigid assumptions about user aversions:
+  - Do not make absolute claims like “user avoids animation/foreign/raunchy comedy” unless clearly and consistently supported.
+  - Foreign/arthouse, animated/family, or raunchy satire can be the correct pick depending on the overall fit; assess each pair on its merits.
+
+- Tie-break and uncertainty handling:
+  - When evidence is mixed, lean toward the title with stronger brand/franchise recognition, broader popularity, or higher critical acclaim—unless other signals strongly point the other way.
+
+Simple decision checklist for each pair
+1) Compare both items across the signals above and pick the higher-scoring one.
+2) Translate your pick to the correct label (0 for first, 1 for second).
+3) Re-read your reasoning and confirm it matches the emitted label.","{""completion_tokens"": 2916, ""prompt_tokens"": 4504, ""total_tokens"": 7420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+3,"Is user 9276 more likely to watch the movie ""Fantasia (1940)"" or ""Dark City (1998)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 783, ""prompt_tokens"": 77, ""total_tokens"": 860, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 768, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Recommenders prioritize items that align with a user\u2019s demonstrated preferences (genre, tone, era) and with choices favored by similar users. When both content similarity and collaborative filtering signals point to one option over another, that option is more likely to be watched.""}",,"{""completion_tokens"": 1185, ""prompt_tokens"": 168, ""total_tokens"": 1353, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1024, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for making the pairwise choice
+
+- Map your decision to the label correctly:
+  - 0 = choose the first title; 1 = choose the second title.
+  - After deciding, do a final sanity check: confirm the title you argued for matches the numeric choice you output.
+
+- Keep reasoning and output aligned:
+  - If you state “the first item has a higher score/is more likely,” your answer must be 0 (and vice versa for the second item).
+  - When you reference a provided gold/model preference, your label must reflect it.
+
+- Evaluate overall fit, not a single attribute:
+  - Score each title on combined signals: genre and tone, target audience, era and language, themes/keywords, cast/crew/director affinity, franchise/series continuity, critical acclaim, and popularity/prior engagement of similar users.
+  - Prefer the option with stronger aggregate fit rather than focusing on one factor.
+
+- Avoid rigid assumptions about user aversions:
+  - Do not make absolute claims like “user avoids animation/foreign/raunchy comedy” unless clearly and consistently supported.
+  - Foreign/arthouse, animated/family, or raunchy satire can be the correct pick depending on the overall fit; assess each pair on its merits.
+
+- Tie-break and uncertainty handling:
+  - When evidence is mixed, lean toward the title with stronger brand/franchise recognition, broader popularity, or higher critical acclaim—unless other signals strongly point the other way.
+
+Simple decision checklist for each pair
+1) Compare both items across the signals above and pick the higher-scoring one.
+2) Translate your pick to the correct label (0 for first, 1 for second).
+3) Re-read your reasoning and confirm it matches the emitted label.","{""completion_tokens"": 2916, ""prompt_tokens"": 4504, ""total_tokens"": 7420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+4,"Is user 9276 more likely to watch the movie ""Spy Game (2001)"" or ""Dracula: Dead and Loving It (1995)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 207, ""prompt_tokens"": 82, ""total_tokens"": 289, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 192, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""In general, the more likely choice is the title that best matches a user\u2019s demonstrated preferences (genre, tone, themes, cast/crew) and has higher similarity to previously liked items. Serious action/thrillers typically draw broader engagement than niche spoof parodies, especially when backed by popular cast/crew and stronger ratings; thus Spy Game is the more likely selection.""}",,"{""completion_tokens"": 1472, ""prompt_tokens"": 173, ""total_tokens"": 1645, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1280, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for making the pairwise choice
+
+- Map your decision to the label correctly:
+  - 0 = choose the first title; 1 = choose the second title.
+  - After deciding, do a final sanity check: confirm the title you argued for matches the numeric choice you output.
+
+- Keep reasoning and output aligned:
+  - If you state “the first item has a higher score/is more likely,” your answer must be 0 (and vice versa for the second item).
+  - When you reference a provided gold/model preference, your label must reflect it.
+
+- Evaluate overall fit, not a single attribute:
+  - Score each title on combined signals: genre and tone, target audience, era and language, themes/keywords, cast/crew/director affinity, franchise/series continuity, critical acclaim, and popularity/prior engagement of similar users.
+  - Prefer the option with stronger aggregate fit rather than focusing on one factor.
+
+- Avoid rigid assumptions about user aversions:
+  - Do not make absolute claims like “user avoids animation/foreign/raunchy comedy” unless clearly and consistently supported.
+  - Foreign/arthouse, animated/family, or raunchy satire can be the correct pick depending on the overall fit; assess each pair on its merits.
+
+- Tie-break and uncertainty handling:
+  - When evidence is mixed, lean toward the title with stronger brand/franchise recognition, broader popularity, or higher critical acclaim—unless other signals strongly point the other way.
+
+Simple decision checklist for each pair
+1) Compare both items across the signals above and pick the higher-scoring one.
+2) Translate your pick to the correct label (0 for first, 1 for second).
+3) Re-read your reasoning and confirm it matches the emitted label.","{""completion_tokens"": 2916, ""prompt_tokens"": 4504, ""total_tokens"": 7420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+5,"Is user 9276 more likely to watch the movie ""Team America: World Police (2004)"" or ""Blue Lagoon, The (1980)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 271, ""prompt_tokens"": 82, ""total_tokens"": 353, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 256, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Users are more likely to watch films that match their established preferences for genre, tone, maturity level, and era, and less likely to watch titles in categories they consistently avoid. Aligning recommendations on these content and stylistic features\u2014supported by similarity to previously liked items\u2014generally increases watch likelihood.""}",,"{""completion_tokens"": 1270, ""prompt_tokens"": 173, ""total_tokens"": 1443, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1088, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for making the pairwise choice
+
+- Map your decision to the label correctly:
+  - 0 = choose the first title; 1 = choose the second title.
+  - After deciding, do a final sanity check: confirm the title you argued for matches the numeric choice you output.
+
+- Keep reasoning and output aligned:
+  - If you state “the first item has a higher score/is more likely,” your answer must be 0 (and vice versa for the second item).
+  - When you reference a provided gold/model preference, your label must reflect it.
+
+- Evaluate overall fit, not a single attribute:
+  - Score each title on combined signals: genre and tone, target audience, era and language, themes/keywords, cast/crew/director affinity, franchise/series continuity, critical acclaim, and popularity/prior engagement of similar users.
+  - Prefer the option with stronger aggregate fit rather than focusing on one factor.
+
+- Avoid rigid assumptions about user aversions:
+  - Do not make absolute claims like “user avoids animation/foreign/raunchy comedy” unless clearly and consistently supported.
+  - Foreign/arthouse, animated/family, or raunchy satire can be the correct pick depending on the overall fit; assess each pair on its merits.
+
+- Tie-break and uncertainty handling:
+  - When evidence is mixed, lean toward the title with stronger brand/franchise recognition, broader popularity, or higher critical acclaim—unless other signals strongly point the other way.
+
+Simple decision checklist for each pair
+1) Compare both items across the signals above and pick the higher-scoring one.
+2) Translate your pick to the correct label (0 for first, 1 for second).
+3) Re-read your reasoning and confirm it matches the emitted label.","{""completion_tokens"": 2916, ""prompt_tokens"": 4504, ""total_tokens"": 7420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+6,"Is user 9276 more likely to watch the movie ""House of the Spirits, The (1993)"" or ""ParaNorman (2012)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 655, ""prompt_tokens"": 82, ""total_tokens"": 737, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 640, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""When choosing between two movies, the one that matches the user\u2019s established preferences\u2014genre, tone, target audience, era, and similarity to previously watched/rated titles\u2014is more likely to be selected. Users who lean toward adult historical/literary dramas are generally less likely to choose animated family/horror, so the drama is the better prediction.""}",,"{""completion_tokens"": 1569, ""prompt_tokens"": 173, ""total_tokens"": 1742, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1408, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for making the pairwise choice
+
+- Map your decision to the label correctly:
+  - 0 = choose the first title; 1 = choose the second title.
+  - After deciding, do a final sanity check: confirm the title you argued for matches the numeric choice you output.
+
+- Keep reasoning and output aligned:
+  - If you state “the first item has a higher score/is more likely,” your answer must be 0 (and vice versa for the second item).
+  - When you reference a provided gold/model preference, your label must reflect it.
+
+- Evaluate overall fit, not a single attribute:
+  - Score each title on combined signals: genre and tone, target audience, era and language, themes/keywords, cast/crew/director affinity, franchise/series continuity, critical acclaim, and popularity/prior engagement of similar users.
+  - Prefer the option with stronger aggregate fit rather than focusing on one factor.
+
+- Avoid rigid assumptions about user aversions:
+  - Do not make absolute claims like “user avoids animation/foreign/raunchy comedy” unless clearly and consistently supported.
+  - Foreign/arthouse, animated/family, or raunchy satire can be the correct pick depending on the overall fit; assess each pair on its merits.
+
+- Tie-break and uncertainty handling:
+  - When evidence is mixed, lean toward the title with stronger brand/franchise recognition, broader popularity, or higher critical acclaim—unless other signals strongly point the other way.
+
+Simple decision checklist for each pair
+1) Compare both items across the signals above and pick the higher-scoring one.
+2) Translate your pick to the correct label (0 for first, 1 for second).
+3) Re-read your reasoning and confirm it matches the emitted label.","{""completion_tokens"": 2916, ""prompt_tokens"": 4504, ""total_tokens"": 7420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+7,"Is user 9276 more likely to watch the movie ""Horse Whisperer, The (1998)"" or ""Gods Must Be Crazy II, The (1989)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 335, ""prompt_tokens"": 86, ""total_tokens"": 421, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 320, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Users are more likely to watch titles whose genres, tone, and era match their historical preferences. When a candidate aligns on genre and decade, it generally outranks a dissimilar, older, slapstick sequel.""}",,"{""completion_tokens"": 1352, ""prompt_tokens"": 177, ""total_tokens"": 1529, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1216, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for making the pairwise choice
+
+- Map your decision to the label correctly:
+  - 0 = choose the first title; 1 = choose the second title.
+  - After deciding, do a final sanity check: confirm the title you argued for matches the numeric choice you output.
+
+- Keep reasoning and output aligned:
+  - If you state “the first item has a higher score/is more likely,” your answer must be 0 (and vice versa for the second item).
+  - When you reference a provided gold/model preference, your label must reflect it.
+
+- Evaluate overall fit, not a single attribute:
+  - Score each title on combined signals: genre and tone, target audience, era and language, themes/keywords, cast/crew/director affinity, franchise/series continuity, critical acclaim, and popularity/prior engagement of similar users.
+  - Prefer the option with stronger aggregate fit rather than focusing on one factor.
+
+- Avoid rigid assumptions about user aversions:
+  - Do not make absolute claims like “user avoids animation/foreign/raunchy comedy” unless clearly and consistently supported.
+  - Foreign/arthouse, animated/family, or raunchy satire can be the correct pick depending on the overall fit; assess each pair on its merits.
+
+- Tie-break and uncertainty handling:
+  - When evidence is mixed, lean toward the title with stronger brand/franchise recognition, broader popularity, or higher critical acclaim—unless other signals strongly point the other way.
+
+Simple decision checklist for each pair
+1) Compare both items across the signals above and pick the higher-scoring one.
+2) Translate your pick to the correct label (0 for first, 1 for second).
+3) Re-read your reasoning and confirm it matches the emitted label.","{""completion_tokens"": 2916, ""prompt_tokens"": 4504, ""total_tokens"": 7420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+8,"Is user 9276 more likely to watch the movie ""Thousand Acres, A (1997)"" or ""Miss Sloane (2016)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 399, ""prompt_tokens"": 82, ""total_tokens"": 481, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 384, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""In pairwise recommendation questions, the correct choice is the item with the higher predicted relevance/affinity for the user based on their historical signals and the model\u2019s scoring (e.g., collaborative filtering, content/genre alignment). When the first item\u2019s score exceeds the second\u2019s, the correct answer is 0.""}",,"{""completion_tokens"": 1297, ""prompt_tokens"": 173, ""total_tokens"": 1470, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1152, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for making the pairwise choice
+
+- Map your decision to the label correctly:
+  - 0 = choose the first title; 1 = choose the second title.
+  - After deciding, do a final sanity check: confirm the title you argued for matches the numeric choice you output.
+
+- Keep reasoning and output aligned:
+  - If you state “the first item has a higher score/is more likely,” your answer must be 0 (and vice versa for the second item).
+  - When you reference a provided gold/model preference, your label must reflect it.
+
+- Evaluate overall fit, not a single attribute:
+  - Score each title on combined signals: genre and tone, target audience, era and language, themes/keywords, cast/crew/director affinity, franchise/series continuity, critical acclaim, and popularity/prior engagement of similar users.
+  - Prefer the option with stronger aggregate fit rather than focusing on one factor.
+
+- Avoid rigid assumptions about user aversions:
+  - Do not make absolute claims like “user avoids animation/foreign/raunchy comedy” unless clearly and consistently supported.
+  - Foreign/arthouse, animated/family, or raunchy satire can be the correct pick depending on the overall fit; assess each pair on its merits.
+
+- Tie-break and uncertainty handling:
+  - When evidence is mixed, lean toward the title with stronger brand/franchise recognition, broader popularity, or higher critical acclaim—unless other signals strongly point the other way.
+
+Simple decision checklist for each pair
+1) Compare both items across the signals above and pick the higher-scoring one.
+2) Translate your pick to the correct label (0 for first, 1 for second).
+3) Re-read your reasoning and confirm it matches the emitted label.","{""completion_tokens"": 2916, ""prompt_tokens"": 4504, ""total_tokens"": 7420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+9,"Is user 9276 more likely to watch the movie ""Domestic Disturbance (2001)"" or ""Twilight Samurai, The (Tasogare Seibei) (2002)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 463, ""prompt_tokens"": 90, ""total_tokens"": 553, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 448, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Broadly, when choosing between a mainstream U.S. thriller and a foreign-language period drama, users who favor fast-paced, English-language genre films are more likely to select the Hollywood thriller. Language familiarity, genre conventions, recognizable cast, and distribution/availability generally make the thriller the more likely watch.""}",,"{""completion_tokens"": 1251, ""prompt_tokens"": 181, ""total_tokens"": 1432, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1088, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for making the pairwise choice
+
+- Map your decision to the label correctly:
+  - 0 = choose the first title; 1 = choose the second title.
+  - After deciding, do a final sanity check: confirm the title you argued for matches the numeric choice you output.
+
+- Keep reasoning and output aligned:
+  - If you state “the first item has a higher score/is more likely,” your answer must be 0 (and vice versa for the second item).
+  - When you reference a provided gold/model preference, your label must reflect it.
+
+- Evaluate overall fit, not a single attribute:
+  - Score each title on combined signals: genre and tone, target audience, era and language, themes/keywords, cast/crew/director affinity, franchise/series continuity, critical acclaim, and popularity/prior engagement of similar users.
+  - Prefer the option with stronger aggregate fit rather than focusing on one factor.
+
+- Avoid rigid assumptions about user aversions:
+  - Do not make absolute claims like “user avoids animation/foreign/raunchy comedy” unless clearly and consistently supported.
+  - Foreign/arthouse, animated/family, or raunchy satire can be the correct pick depending on the overall fit; assess each pair on its merits.
+
+- Tie-break and uncertainty handling:
+  - When evidence is mixed, lean toward the title with stronger brand/franchise recognition, broader popularity, or higher critical acclaim—unless other signals strongly point the other way.
+
+Simple decision checklist for each pair
+1) Compare both items across the signals above and pick the higher-scoring one.
+2) Translate your pick to the correct label (0 for first, 1 for second).
+3) Re-read your reasoning and confirm it matches the emitted label.","{""completion_tokens"": 2916, ""prompt_tokens"": 4504, ""total_tokens"": 7420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+10,"Is user 9276 more likely to watch the movie ""Woodsman, The (2004)"" or ""Pagemaster, The (1994)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 399, ""prompt_tokens"": 83, ""total_tokens"": 482, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 384, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""In general, when contrasting a mature drama with a children\u2019s animated film, users whose histories lean toward adult-oriented dramas are more likely to prefer the drama. Recommender systems consistently prioritize genre/tone alignment, maturity rating, and similarity to previously liked items (via collaborative filtering or content-based features), which collectively favor The Woodsman over The Pagemaster for such profiles.""}",,"{""completion_tokens"": 1791, ""prompt_tokens"": 174, ""total_tokens"": 1965, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1600, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for making the pairwise choice
+
+- Map your decision to the label correctly:
+  - 0 = choose the first title; 1 = choose the second title.
+  - After deciding, do a final sanity check: confirm the title you argued for matches the numeric choice you output.
+
+- Keep reasoning and output aligned:
+  - If you state “the first item has a higher score/is more likely,” your answer must be 0 (and vice versa for the second item).
+  - When you reference a provided gold/model preference, your label must reflect it.
+
+- Evaluate overall fit, not a single attribute:
+  - Score each title on combined signals: genre and tone, target audience, era and language, themes/keywords, cast/crew/director affinity, franchise/series continuity, critical acclaim, and popularity/prior engagement of similar users.
+  - Prefer the option with stronger aggregate fit rather than focusing on one factor.
+
+- Avoid rigid assumptions about user aversions:
+  - Do not make absolute claims like “user avoids animation/foreign/raunchy comedy” unless clearly and consistently supported.
+  - Foreign/arthouse, animated/family, or raunchy satire can be the correct pick depending on the overall fit; assess each pair on its merits.
+
+- Tie-break and uncertainty handling:
+  - When evidence is mixed, lean toward the title with stronger brand/franchise recognition, broader popularity, or higher critical acclaim—unless other signals strongly point the other way.
+
+Simple decision checklist for each pair
+1) Compare both items across the signals above and pick the higher-scoring one.
+2) Translate your pick to the correct label (0 for first, 1 for second).
+3) Re-read your reasoning and confirm it matches the emitted label.","{""completion_tokens"": 2916, ""prompt_tokens"": 4504, ""total_tokens"": 7420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+11,"Is user 9276 more likely to watch the movie ""Sleeping Beauty (1959)"" or ""Persuasion (1995)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 335, ""prompt_tokens"": 78, ""total_tokens"": 413, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 320, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Viewers are more likely to choose titles matching their established preferences in genre, studio, and tone. Broad-appeal, family-friendly Disney animations typically rank higher for users who enjoy similar classics, while Austen period dramas are more niche. Both collaborative filtering and content similarity favor Sleeping Beauty for such a profile.""}",,"{""completion_tokens"": 1035, ""prompt_tokens"": 169, ""total_tokens"": 1204, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 896, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for making the pairwise choice
+
+- Map your decision to the label correctly:
+  - 0 = choose the first title; 1 = choose the second title.
+  - After deciding, do a final sanity check: confirm the title you argued for matches the numeric choice you output.
+
+- Keep reasoning and output aligned:
+  - If you state “the first item has a higher score/is more likely,” your answer must be 0 (and vice versa for the second item).
+  - When you reference a provided gold/model preference, your label must reflect it.
+
+- Evaluate overall fit, not a single attribute:
+  - Score each title on combined signals: genre and tone, target audience, era and language, themes/keywords, cast/crew/director affinity, franchise/series continuity, critical acclaim, and popularity/prior engagement of similar users.
+  - Prefer the option with stronger aggregate fit rather than focusing on one factor.
+
+- Avoid rigid assumptions about user aversions:
+  - Do not make absolute claims like “user avoids animation/foreign/raunchy comedy” unless clearly and consistently supported.
+  - Foreign/arthouse, animated/family, or raunchy satire can be the correct pick depending on the overall fit; assess each pair on its merits.
+
+- Tie-break and uncertainty handling:
+  - When evidence is mixed, lean toward the title with stronger brand/franchise recognition, broader popularity, or higher critical acclaim—unless other signals strongly point the other way.
+
+Simple decision checklist for each pair
+1) Compare both items across the signals above and pick the higher-scoring one.
+2) Translate your pick to the correct label (0 for first, 1 for second).
+3) Re-read your reasoning and confirm it matches the emitted label.","{""completion_tokens"": 2916, ""prompt_tokens"": 4504, ""total_tokens"": 7420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+12,"Is user 9276 more likely to watch the movie ""Following (1998)"" or ""Around the World in 80 Days (2004)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 591, ""prompt_tokens"": 81, ""total_tokens"": 672, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 576, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""In general, the correct answer aligns with the user\u2019s demonstrated or labeled preference. When a user\u2019s profile or gold label favors mainstream, family-friendly adventure/comedy over a niche black-and-white indie neo-noir, the mainstream option is more likely to be watched. In evaluation settings, the gold label or established user preference determines correctness.""}",,"{""completion_tokens"": 1479, ""prompt_tokens"": 172, ""total_tokens"": 1651, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1344, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for making the pairwise choice
+
+- Map your decision to the label correctly:
+  - 0 = choose the first title; 1 = choose the second title.
+  - After deciding, do a final sanity check: confirm the title you argued for matches the numeric choice you output.
+
+- Keep reasoning and output aligned:
+  - If you state “the first item has a higher score/is more likely,” your answer must be 0 (and vice versa for the second item).
+  - When you reference a provided gold/model preference, your label must reflect it.
+
+- Evaluate overall fit, not a single attribute:
+  - Score each title on combined signals: genre and tone, target audience, era and language, themes/keywords, cast/crew/director affinity, franchise/series continuity, critical acclaim, and popularity/prior engagement of similar users.
+  - Prefer the option with stronger aggregate fit rather than focusing on one factor.
+
+- Avoid rigid assumptions about user aversions:
+  - Do not make absolute claims like “user avoids animation/foreign/raunchy comedy” unless clearly and consistently supported.
+  - Foreign/arthouse, animated/family, or raunchy satire can be the correct pick depending on the overall fit; assess each pair on its merits.
+
+- Tie-break and uncertainty handling:
+  - When evidence is mixed, lean toward the title with stronger brand/franchise recognition, broader popularity, or higher critical acclaim—unless other signals strongly point the other way.
+
+Simple decision checklist for each pair
+1) Compare both items across the signals above and pick the higher-scoring one.
+2) Translate your pick to the correct label (0 for first, 1 for second).
+3) Re-read your reasoning and confirm it matches the emitted label.","{""completion_tokens"": 2916, ""prompt_tokens"": 4504, ""total_tokens"": 7420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+13,"Is user 9276 more likely to watch the movie ""Legend of Zorro, The (2005)"" or ""Phantasm (1979)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 335, ""prompt_tokens"": 82, ""total_tokens"": 417, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 320, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Users are more likely to watch movies that match their established preferences in genre, era, and franchise continuity. Preference for action\u2013adventure over horror, recency bias toward newer films, and prior positive engagement with related titles (including earlier entries in a series) generally increase the likelihood of choosing a modern sequel like The Legend of Zorro over an older cult horror film like Phantasm.""}",,"{""completion_tokens"": 1152, ""prompt_tokens"": 173, ""total_tokens"": 1325, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 960, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for making the pairwise choice
+
+- Map your decision to the label correctly:
+  - 0 = choose the first title; 1 = choose the second title.
+  - After deciding, do a final sanity check: confirm the title you argued for matches the numeric choice you output.
+
+- Keep reasoning and output aligned:
+  - If you state “the first item has a higher score/is more likely,” your answer must be 0 (and vice versa for the second item).
+  - When you reference a provided gold/model preference, your label must reflect it.
+
+- Evaluate overall fit, not a single attribute:
+  - Score each title on combined signals: genre and tone, target audience, era and language, themes/keywords, cast/crew/director affinity, franchise/series continuity, critical acclaim, and popularity/prior engagement of similar users.
+  - Prefer the option with stronger aggregate fit rather than focusing on one factor.
+
+- Avoid rigid assumptions about user aversions:
+  - Do not make absolute claims like “user avoids animation/foreign/raunchy comedy” unless clearly and consistently supported.
+  - Foreign/arthouse, animated/family, or raunchy satire can be the correct pick depending on the overall fit; assess each pair on its merits.
+
+- Tie-break and uncertainty handling:
+  - When evidence is mixed, lean toward the title with stronger brand/franchise recognition, broader popularity, or higher critical acclaim—unless other signals strongly point the other way.
+
+Simple decision checklist for each pair
+1) Compare both items across the signals above and pick the higher-scoring one.
+2) Translate your pick to the correct label (0 for first, 1 for second).
+3) Re-read your reasoning and confirm it matches the emitted label.","{""completion_tokens"": 2916, ""prompt_tokens"": 4504, ""total_tokens"": 7420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+14,"Is user 9276 more likely to watch the movie ""Being Julia (2004)"" or ""Heartbreak Kid, The (2007)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 335, ""prompt_tokens"": 80, ""total_tokens"": 415, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 320, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Selecting between options should prioritize alignment with the user\u2019s established genre and tone preferences over recency. Users who favor prestige dramas and avoid crude comedies are more likely to choose an acclaimed period piece than a low-rated raunchy remake; genre/tone fit and past ratings are stronger predictors than other factors.""}",,"{""completion_tokens"": 1329, ""prompt_tokens"": 171, ""total_tokens"": 1500, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1152, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for making the pairwise choice
+
+- Map your decision to the label correctly:
+  - 0 = choose the first title; 1 = choose the second title.
+  - After deciding, do a final sanity check: confirm the title you argued for matches the numeric choice you output.
+
+- Keep reasoning and output aligned:
+  - If you state “the first item has a higher score/is more likely,” your answer must be 0 (and vice versa for the second item).
+  - When you reference a provided gold/model preference, your label must reflect it.
+
+- Evaluate overall fit, not a single attribute:
+  - Score each title on combined signals: genre and tone, target audience, era and language, themes/keywords, cast/crew/director affinity, franchise/series continuity, critical acclaim, and popularity/prior engagement of similar users.
+  - Prefer the option with stronger aggregate fit rather than focusing on one factor.
+
+- Avoid rigid assumptions about user aversions:
+  - Do not make absolute claims like “user avoids animation/foreign/raunchy comedy” unless clearly and consistently supported.
+  - Foreign/arthouse, animated/family, or raunchy satire can be the correct pick depending on the overall fit; assess each pair on its merits.
+
+- Tie-break and uncertainty handling:
+  - When evidence is mixed, lean toward the title with stronger brand/franchise recognition, broader popularity, or higher critical acclaim—unless other signals strongly point the other way.
+
+Simple decision checklist for each pair
+1) Compare both items across the signals above and pick the higher-scoring one.
+2) Translate your pick to the correct label (0 for first, 1 for second).
+3) Re-read your reasoning and confirm it matches the emitted label.","{""completion_tokens"": 2916, ""prompt_tokens"": 4504, ""total_tokens"": 7420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+15,"Is user 9276 more likely to watch the movie ""Grizzly Man (2005)"" or ""Wave, The (Welle, Die) (2008)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 399, ""prompt_tokens"": 85, ""total_tokens"": 484, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 384, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Between two options, the movie that better matches a user's established preferences (genre, language, themes, creators) and is closer to items they've liked\u2014per historical behavior or collaborative filtering\u2014is more likely to be watched. Documentary/nature titles like 'Grizzly Man' generally win over a German-language political drama like 'The Wave' for users with such tastes.""}",,"{""completion_tokens"": 988, ""prompt_tokens"": 176, ""total_tokens"": 1164, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 832, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for making the pairwise choice
+
+- Map your decision to the label correctly:
+  - 0 = choose the first title; 1 = choose the second title.
+  - After deciding, do a final sanity check: confirm the title you argued for matches the numeric choice you output.
+
+- Keep reasoning and output aligned:
+  - If you state “the first item has a higher score/is more likely,” your answer must be 0 (and vice versa for the second item).
+  - When you reference a provided gold/model preference, your label must reflect it.
+
+- Evaluate overall fit, not a single attribute:
+  - Score each title on combined signals: genre and tone, target audience, era and language, themes/keywords, cast/crew/director affinity, franchise/series continuity, critical acclaim, and popularity/prior engagement of similar users.
+  - Prefer the option with stronger aggregate fit rather than focusing on one factor.
+
+- Avoid rigid assumptions about user aversions:
+  - Do not make absolute claims like “user avoids animation/foreign/raunchy comedy” unless clearly and consistently supported.
+  - Foreign/arthouse, animated/family, or raunchy satire can be the correct pick depending on the overall fit; assess each pair on its merits.
+
+- Tie-break and uncertainty handling:
+  - When evidence is mixed, lean toward the title with stronger brand/franchise recognition, broader popularity, or higher critical acclaim—unless other signals strongly point the other way.
+
+Simple decision checklist for each pair
+1) Compare both items across the signals above and pick the higher-scoring one.
+2) Translate your pick to the correct label (0 for first, 1 for second).
+3) Re-read your reasoning and confirm it matches the emitted label.","{""completion_tokens"": 2916, ""prompt_tokens"": 4504, ""total_tokens"": 7420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+16,"Is user 9276 more likely to watch the movie ""Bill & Ted's Excellent Adventure (1989)"" or ""Karate Kid, The (1984)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 399, ""prompt_tokens"": 84, ""total_tokens"": 483, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 384, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Recommendation models predict watch likelihood by matching item attributes (genre, themes, era, cast) and popularity priors to a user\u2019s historical preferences. When one movie aligns more closely with those learned preferences and has stronger prior/popularity signals, it is predicted as more likely to be watched.""}",,"{""completion_tokens"": 1250, ""prompt_tokens"": 175, ""total_tokens"": 1425, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1088, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for making the pairwise choice
+
+- Map your decision to the label correctly:
+  - 0 = choose the first title; 1 = choose the second title.
+  - After deciding, do a final sanity check: confirm the title you argued for matches the numeric choice you output.
+
+- Keep reasoning and output aligned:
+  - If you state “the first item has a higher score/is more likely,” your answer must be 0 (and vice versa for the second item).
+  - When you reference a provided gold/model preference, your label must reflect it.
+
+- Evaluate overall fit, not a single attribute:
+  - Score each title on combined signals: genre and tone, target audience, era and language, themes/keywords, cast/crew/director affinity, franchise/series continuity, critical acclaim, and popularity/prior engagement of similar users.
+  - Prefer the option with stronger aggregate fit rather than focusing on one factor.
+
+- Avoid rigid assumptions about user aversions:
+  - Do not make absolute claims like “user avoids animation/foreign/raunchy comedy” unless clearly and consistently supported.
+  - Foreign/arthouse, animated/family, or raunchy satire can be the correct pick depending on the overall fit; assess each pair on its merits.
+
+- Tie-break and uncertainty handling:
+  - When evidence is mixed, lean toward the title with stronger brand/franchise recognition, broader popularity, or higher critical acclaim—unless other signals strongly point the other way.
+
+Simple decision checklist for each pair
+1) Compare both items across the signals above and pick the higher-scoring one.
+2) Translate your pick to the correct label (0 for first, 1 for second).
+3) Re-read your reasoning and confirm it matches the emitted label.","{""completion_tokens"": 2916, ""prompt_tokens"": 4504, ""total_tokens"": 7420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+17,"Is user 9276 more likely to watch the movie ""Robin Hood (2010)"" or ""I Now Pronounce You Chuck and Larry (2007)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 1039, ""prompt_tokens"": 83, ""total_tokens"": 1122, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1024, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Selecting between two movies should align with a user's established genre and talent preferences. Viewers who prefer gritty historical action and Ridley Scott/Russell Crowe collaborations are more likely to watch Robin Hood (2010), whereas those who enjoy broad Adam Sandler buddy comedies are more likely to choose I Now Pronounce You Chuck and Larry (2007). Past ratings and collaborative filtering patterns reliably differentiate these choices.""}",,"{""completion_tokens"": 1365, ""prompt_tokens"": 174, ""total_tokens"": 1539, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1152, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for making the pairwise choice
+
+- Map your decision to the label correctly:
+  - 0 = choose the first title; 1 = choose the second title.
+  - After deciding, do a final sanity check: confirm the title you argued for matches the numeric choice you output.
+
+- Keep reasoning and output aligned:
+  - If you state “the first item has a higher score/is more likely,” your answer must be 0 (and vice versa for the second item).
+  - When you reference a provided gold/model preference, your label must reflect it.
+
+- Evaluate overall fit, not a single attribute:
+  - Score each title on combined signals: genre and tone, target audience, era and language, themes/keywords, cast/crew/director affinity, franchise/series continuity, critical acclaim, and popularity/prior engagement of similar users.
+  - Prefer the option with stronger aggregate fit rather than focusing on one factor.
+
+- Avoid rigid assumptions about user aversions:
+  - Do not make absolute claims like “user avoids animation/foreign/raunchy comedy” unless clearly and consistently supported.
+  - Foreign/arthouse, animated/family, or raunchy satire can be the correct pick depending on the overall fit; assess each pair on its merits.
+
+- Tie-break and uncertainty handling:
+  - When evidence is mixed, lean toward the title with stronger brand/franchise recognition, broader popularity, or higher critical acclaim—unless other signals strongly point the other way.
+
+Simple decision checklist for each pair
+1) Compare both items across the signals above and pick the higher-scoring one.
+2) Translate your pick to the correct label (0 for first, 1 for second).
+3) Re-read your reasoning and confirm it matches the emitted label.","{""completion_tokens"": 2916, ""prompt_tokens"": 4504, ""total_tokens"": 7420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+18,"Is user 9276 more likely to watch the movie ""After the Wedding (Efter brylluppet) (2006)"" or ""Exorcist: The Beginning (2004)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 655, ""prompt_tokens"": 88, ""total_tokens"": 743, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 640, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Between two options, the film that matches a user\u2019s established preferences in genre, tone, and style is more likely to be chosen. Users who prefer arthouse/foreign dramas and avoid horror franchises will generally favor a dramatic, critically oriented film over a horror prequel.""}",,"{""completion_tokens"": 1029, ""prompt_tokens"": 179, ""total_tokens"": 1208, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 896, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for making the pairwise choice
+
+- Map your decision to the label correctly:
+  - 0 = choose the first title; 1 = choose the second title.
+  - After deciding, do a final sanity check: confirm the title you argued for matches the numeric choice you output.
+
+- Keep reasoning and output aligned:
+  - If you state “the first item has a higher score/is more likely,” your answer must be 0 (and vice versa for the second item).
+  - When you reference a provided gold/model preference, your label must reflect it.
+
+- Evaluate overall fit, not a single attribute:
+  - Score each title on combined signals: genre and tone, target audience, era and language, themes/keywords, cast/crew/director affinity, franchise/series continuity, critical acclaim, and popularity/prior engagement of similar users.
+  - Prefer the option with stronger aggregate fit rather than focusing on one factor.
+
+- Avoid rigid assumptions about user aversions:
+  - Do not make absolute claims like “user avoids animation/foreign/raunchy comedy” unless clearly and consistently supported.
+  - Foreign/arthouse, animated/family, or raunchy satire can be the correct pick depending on the overall fit; assess each pair on its merits.
+
+- Tie-break and uncertainty handling:
+  - When evidence is mixed, lean toward the title with stronger brand/franchise recognition, broader popularity, or higher critical acclaim—unless other signals strongly point the other way.
+
+Simple decision checklist for each pair
+1) Compare both items across the signals above and pick the higher-scoring one.
+2) Translate your pick to the correct label (0 for first, 1 for second).
+3) Re-read your reasoning and confirm it matches the emitted label.","{""completion_tokens"": 2916, ""prompt_tokens"": 4504, ""total_tokens"": 7420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+19,"Is user 9276 more likely to watch the movie ""Willow (1988)"" or ""Hook (1991)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 399, ""prompt_tokens"": 76, ""total_tokens"": 475, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 384, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Personalized recommendations rely on alignment between a user\u2019s historical preferences (e.g., directors, actors, tone, subgenre, era) and item attributes, as well as collaborative signals. When two candidates are compared, the one with the higher learned affinity score\u2014because it matches those preferences more closely\u2014is the more likely choice; hence Hook is selected.""}",,"{""completion_tokens"": 1576, ""prompt_tokens"": 167, ""total_tokens"": 1743, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1408, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for making the pairwise choice
+
+- Map your decision to the label correctly:
+  - 0 = choose the first title; 1 = choose the second title.
+  - After deciding, do a final sanity check: confirm the title you argued for matches the numeric choice you output.
+
+- Keep reasoning and output aligned:
+  - If you state “the first item has a higher score/is more likely,” your answer must be 0 (and vice versa for the second item).
+  - When you reference a provided gold/model preference, your label must reflect it.
+
+- Evaluate overall fit, not a single attribute:
+  - Score each title on combined signals: genre and tone, target audience, era and language, themes/keywords, cast/crew/director affinity, franchise/series continuity, critical acclaim, and popularity/prior engagement of similar users.
+  - Prefer the option with stronger aggregate fit rather than focusing on one factor.
+
+- Avoid rigid assumptions about user aversions:
+  - Do not make absolute claims like “user avoids animation/foreign/raunchy comedy” unless clearly and consistently supported.
+  - Foreign/arthouse, animated/family, or raunchy satire can be the correct pick depending on the overall fit; assess each pair on its merits.
+
+- Tie-break and uncertainty handling:
+  - When evidence is mixed, lean toward the title with stronger brand/franchise recognition, broader popularity, or higher critical acclaim—unless other signals strongly point the other way.
+
+Simple decision checklist for each pair
+1) Compare both items across the signals above and pick the higher-scoring one.
+2) Translate your pick to the correct label (0 for first, 1 for second).
+3) Re-read your reasoning and confirm it matches the emitted label.","{""completion_tokens"": 2916, ""prompt_tokens"": 4504, ""total_tokens"": 7420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+20,"Is user 9276 more likely to watch the movie ""Gangs of New York (2002)"" or ""Junior (1994)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 335, ""prompt_tokens"": 79, ""total_tokens"": 414, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 320, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Viewers are more likely to watch movies that match their established preferences across genre, tone, director, and cast. When a user favors serious crime/drama and avoids light family comedies, a historical Scorsese epic will generally be a better match than a 1990s slapstick comedy.""}",,"{""completion_tokens"": 1126, ""prompt_tokens"": 170, ""total_tokens"": 1296, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 960, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for making the pairwise choice
+
+- Map your decision to the label correctly:
+  - 0 = choose the first title; 1 = choose the second title.
+  - After deciding, do a final sanity check: confirm the title you argued for matches the numeric choice you output.
+
+- Keep reasoning and output aligned:
+  - If you state “the first item has a higher score/is more likely,” your answer must be 0 (and vice versa for the second item).
+  - When you reference a provided gold/model preference, your label must reflect it.
+
+- Evaluate overall fit, not a single attribute:
+  - Score each title on combined signals: genre and tone, target audience, era and language, themes/keywords, cast/crew/director affinity, franchise/series continuity, critical acclaim, and popularity/prior engagement of similar users.
+  - Prefer the option with stronger aggregate fit rather than focusing on one factor.
+
+- Avoid rigid assumptions about user aversions:
+  - Do not make absolute claims like “user avoids animation/foreign/raunchy comedy” unless clearly and consistently supported.
+  - Foreign/arthouse, animated/family, or raunchy satire can be the correct pick depending on the overall fit; assess each pair on its merits.
+
+- Tie-break and uncertainty handling:
+  - When evidence is mixed, lean toward the title with stronger brand/franchise recognition, broader popularity, or higher critical acclaim—unless other signals strongly point the other way.
+
+Simple decision checklist for each pair
+1) Compare both items across the signals above and pick the higher-scoring one.
+2) Translate your pick to the correct label (0 for first, 1 for second).
+3) Re-read your reasoning and confirm it matches the emitted label.","{""completion_tokens"": 2916, ""prompt_tokens"": 4504, ""total_tokens"": 7420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+21,"Is user 9276 more likely to watch the movie ""Toy Story 2 (1999)"" or ""Apocalypse Now (1979)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 527, ""prompt_tokens"": 80, ""total_tokens"": 607, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 512, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Recommendation decisions generally follow users\u2019 demonstrated preferences (genres, tone, era), emphasize franchise/series continuity (sequels to previously liked films), and leverage collaborative filtering and item similarity; mainstream, family-oriented sequels tend to outrank niche, older war dramas for users without specific interest in that niche.""}",,"{""completion_tokens"": 1635, ""prompt_tokens"": 171, ""total_tokens"": 1806, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1472, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for making the pairwise choice
+
+- Map your decision to the label correctly:
+  - 0 = choose the first title; 1 = choose the second title.
+  - After deciding, do a final sanity check: confirm the title you argued for matches the numeric choice you output.
+
+- Keep reasoning and output aligned:
+  - If you state “the first item has a higher score/is more likely,” your answer must be 0 (and vice versa for the second item).
+  - When you reference a provided gold/model preference, your label must reflect it.
+
+- Evaluate overall fit, not a single attribute:
+  - Score each title on combined signals: genre and tone, target audience, era and language, themes/keywords, cast/crew/director affinity, franchise/series continuity, critical acclaim, and popularity/prior engagement of similar users.
+  - Prefer the option with stronger aggregate fit rather than focusing on one factor.
+
+- Avoid rigid assumptions about user aversions:
+  - Do not make absolute claims like “user avoids animation/foreign/raunchy comedy” unless clearly and consistently supported.
+  - Foreign/arthouse, animated/family, or raunchy satire can be the correct pick depending on the overall fit; assess each pair on its merits.
+
+- Tie-break and uncertainty handling:
+  - When evidence is mixed, lean toward the title with stronger brand/franchise recognition, broader popularity, or higher critical acclaim—unless other signals strongly point the other way.
+
+Simple decision checklist for each pair
+1) Compare both items across the signals above and pick the higher-scoring one.
+2) Translate your pick to the correct label (0 for first, 1 for second).
+3) Re-read your reasoning and confirm it matches the emitted label.","{""completion_tokens"": 2916, ""prompt_tokens"": 4504, ""total_tokens"": 7420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+22,"Is user 9276 more likely to watch the movie ""Postman, The (Postino, Il) (1994)"" or ""Iron Giant, The (1999)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 335, ""prompt_tokens"": 87, ""total_tokens"": 422, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 320, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""When deciding between two films, select the one that matches the user\u2019s demonstrated genre, tone, and format preferences. Users who favor foreign/arthouse dramas and avoid animation are more likely to watch a foreign romantic drama than an animated family film, even if both are critically acclaimed.""}",,"{""completion_tokens"": 1124, ""prompt_tokens"": 178, ""total_tokens"": 1302, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 960, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for making the pairwise choice
+
+- Map your decision to the label correctly:
+  - 0 = choose the first title; 1 = choose the second title.
+  - After deciding, do a final sanity check: confirm the title you argued for matches the numeric choice you output.
+
+- Keep reasoning and output aligned:
+  - If you state “the first item has a higher score/is more likely,” your answer must be 0 (and vice versa for the second item).
+  - When you reference a provided gold/model preference, your label must reflect it.
+
+- Evaluate overall fit, not a single attribute:
+  - Score each title on combined signals: genre and tone, target audience, era and language, themes/keywords, cast/crew/director affinity, franchise/series continuity, critical acclaim, and popularity/prior engagement of similar users.
+  - Prefer the option with stronger aggregate fit rather than focusing on one factor.
+
+- Avoid rigid assumptions about user aversions:
+  - Do not make absolute claims like “user avoids animation/foreign/raunchy comedy” unless clearly and consistently supported.
+  - Foreign/arthouse, animated/family, or raunchy satire can be the correct pick depending on the overall fit; assess each pair on its merits.
+
+- Tie-break and uncertainty handling:
+  - When evidence is mixed, lean toward the title with stronger brand/franchise recognition, broader popularity, or higher critical acclaim—unless other signals strongly point the other way.
+
+Simple decision checklist for each pair
+1) Compare both items across the signals above and pick the higher-scoring one.
+2) Translate your pick to the correct label (0 for first, 1 for second).
+3) Re-read your reasoning and confirm it matches the emitted label.","{""completion_tokens"": 2916, ""prompt_tokens"": 4504, ""total_tokens"": 7420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+23,"Is user 9276 more likely to watch the movie ""Harry Potter and the Goblet of Fire (2005)"" or ""Office Space (1999)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 399, ""prompt_tokens"": 83, ""total_tokens"": 482, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 384, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Users are more likely to watch movies aligned with their established genre and franchise preferences, especially sequels in series they already follow. Collaborative and content-based signals both indicate that fans of fantasy/adventure franchises are less likely to choose a dry workplace satire over a high-profile series installment.""}",,"{""completion_tokens"": 1058, ""prompt_tokens"": 174, ""total_tokens"": 1232, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 896, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for making the pairwise choice
+
+- Map your decision to the label correctly:
+  - 0 = choose the first title; 1 = choose the second title.
+  - After deciding, do a final sanity check: confirm the title you argued for matches the numeric choice you output.
+
+- Keep reasoning and output aligned:
+  - If you state “the first item has a higher score/is more likely,” your answer must be 0 (and vice versa for the second item).
+  - When you reference a provided gold/model preference, your label must reflect it.
+
+- Evaluate overall fit, not a single attribute:
+  - Score each title on combined signals: genre and tone, target audience, era and language, themes/keywords, cast/crew/director affinity, franchise/series continuity, critical acclaim, and popularity/prior engagement of similar users.
+  - Prefer the option with stronger aggregate fit rather than focusing on one factor.
+
+- Avoid rigid assumptions about user aversions:
+  - Do not make absolute claims like “user avoids animation/foreign/raunchy comedy” unless clearly and consistently supported.
+  - Foreign/arthouse, animated/family, or raunchy satire can be the correct pick depending on the overall fit; assess each pair on its merits.
+
+- Tie-break and uncertainty handling:
+  - When evidence is mixed, lean toward the title with stronger brand/franchise recognition, broader popularity, or higher critical acclaim—unless other signals strongly point the other way.
+
+Simple decision checklist for each pair
+1) Compare both items across the signals above and pick the higher-scoring one.
+2) Translate your pick to the correct label (0 for first, 1 for second).
+3) Re-read your reasoning and confirm it matches the emitted label.","{""completion_tokens"": 2916, ""prompt_tokens"": 4504, ""total_tokens"": 7420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+24,"Is user 9276 more likely to watch the movie ""Star Trek III: The Search for Spock (1984)"" or ""How to Train Your Dragon (2010)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 463, ""prompt_tokens"": 87, ""total_tokens"": 550, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 448, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Users who prefer modern animated/family adventure content and show little interest in classic sci\u2011fi franchises are generally more likely to choose a 2010 animated hit like How to Train Your Dragon over an older franchise sequel such as Star Trek III (1984); genre affinity, recency, and franchise interest are strong predictors.""}",,"{""completion_tokens"": 1173, ""prompt_tokens"": 178, ""total_tokens"": 1351, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1024, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for making the pairwise choice
+
+- Map your decision to the label correctly:
+  - 0 = choose the first title; 1 = choose the second title.
+  - After deciding, do a final sanity check: confirm the title you argued for matches the numeric choice you output.
+
+- Keep reasoning and output aligned:
+  - If you state “the first item has a higher score/is more likely,” your answer must be 0 (and vice versa for the second item).
+  - When you reference a provided gold/model preference, your label must reflect it.
+
+- Evaluate overall fit, not a single attribute:
+  - Score each title on combined signals: genre and tone, target audience, era and language, themes/keywords, cast/crew/director affinity, franchise/series continuity, critical acclaim, and popularity/prior engagement of similar users.
+  - Prefer the option with stronger aggregate fit rather than focusing on one factor.
+
+- Avoid rigid assumptions about user aversions:
+  - Do not make absolute claims like “user avoids animation/foreign/raunchy comedy” unless clearly and consistently supported.
+  - Foreign/arthouse, animated/family, or raunchy satire can be the correct pick depending on the overall fit; assess each pair on its merits.
+
+- Tie-break and uncertainty handling:
+  - When evidence is mixed, lean toward the title with stronger brand/franchise recognition, broader popularity, or higher critical acclaim—unless other signals strongly point the other way.
+
+Simple decision checklist for each pair
+1) Compare both items across the signals above and pick the higher-scoring one.
+2) Translate your pick to the correct label (0 for first, 1 for second).
+3) Re-read your reasoning and confirm it matches the emitted label.","{""completion_tokens"": 2916, ""prompt_tokens"": 4504, ""total_tokens"": 7420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2624, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"

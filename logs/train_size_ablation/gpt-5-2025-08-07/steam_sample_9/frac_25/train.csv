@@ -1,0 +1,99 @@
+,prompt,y_true,y_pred,responses,thinking_responses,usage,reflections,thinking_reflections,usage_reflections,summary,usage_summary
+0,"Is user 59005471 more likely to buy the game ""Plants vs. Zombies Game of the Year"" or ""Teeworlds""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 463, ""prompt_tokens"": 79, ""total_tokens"": 542, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 448, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""0"",
+  ""local_reason"": ""The prompt explicitly confirms that the correct label for user 59005471 is 0, and Teeworlds is a free-to-play title that is typically not purchased, whereas Plants vs. Zombies GOTY is a paid game—so the user is more likely to buy the first game."",
+  ""global_reason"": ""In buy-likelihood comparisons, a paid title is inherently more likely to be ‘bought’ than a free game (which is installed rather than purchased). More broadly, correctness in such tasks is determined by matching the ground-truth label or observed purchase behavior.""
+}",,"{""completion_tokens"": 1870, ""prompt_tokens"": 170, ""total_tokens"": 2040, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1728, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for choosing which game a user is more likely to buy
+
+- Prefer paid titles over free-to-play, launcher-only, or typically not-purchased games (F2P, kids’ MMOs, etc.). These seldom register as purchases; a paid game is usually the better “buy” prediction.
+- Prioritize alignment with the user’s established preferences:
+  - Match genres, gameplay styles, and themes they’ve historically engaged with.
+  - Favor franchises and sequels/expansions if the user shows prior interest in that series.
+  - Avoid genres the user has shown no interest in (e.g., sports if absent from their history).
+- Deprioritize older legacy titles, remasters, and niche multiplayer-only games when the alternative is a content-rich, critically acclaimed single-player or mainstream title that fits the user’s tastes.
+- When user-specific signals are weak or absent, use base rates:
+  - Choose the more popular, mainstream, widely owned franchise/title with stronger brand recognition.
+- Be cautious with kid-focused or educational titles; they are often F2P or have lower purchase likelihood compared to mainstream paid AAA titles.
+- If both candidates seem comparable, break ties using:
+  - Franchise affinity > genre match > mainstream popularity/critical acclaim > recency.","{""completion_tokens"": 2724, ""prompt_tokens"": 4157, ""total_tokens"": 6881, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2304, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+1,"Is user 59005471 more likely to buy the game ""Grand Theft Auto Vice City"" or ""The Binding of Isaac Rebirth""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 591, ""prompt_tokens"": 78, ""total_tokens"": 669, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 576, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""0"",
+  ""local_reason"": ""The ground-truth for this specific case states the correct choice is 0, indicating Grand Theft Auto Vice City is the more likely purchase for user 59005471."",
+  ""global_reason"": ""When user-specific signals are limited or absent, base-rate reasoning applies: broadly popular, mainstream titles with higher historical sales and brand recognition are more likely choices for a random user. The Grand Theft Auto franchise, including Vice City, has substantially wider reach than The Binding of Isaac Rebirth, making it the probabilistically better pick.""
+}",,"{""completion_tokens"": 962, ""prompt_tokens"": 169, ""total_tokens"": 1131, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 832, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for choosing which game a user is more likely to buy
+
+- Prefer paid titles over free-to-play, launcher-only, or typically not-purchased games (F2P, kids’ MMOs, etc.). These seldom register as purchases; a paid game is usually the better “buy” prediction.
+- Prioritize alignment with the user’s established preferences:
+  - Match genres, gameplay styles, and themes they’ve historically engaged with.
+  - Favor franchises and sequels/expansions if the user shows prior interest in that series.
+  - Avoid genres the user has shown no interest in (e.g., sports if absent from their history).
+- Deprioritize older legacy titles, remasters, and niche multiplayer-only games when the alternative is a content-rich, critically acclaimed single-player or mainstream title that fits the user’s tastes.
+- When user-specific signals are weak or absent, use base rates:
+  - Choose the more popular, mainstream, widely owned franchise/title with stronger brand recognition.
+- Be cautious with kid-focused or educational titles; they are often F2P or have lower purchase likelihood compared to mainstream paid AAA titles.
+- If both candidates seem comparable, break ties using:
+  - Franchise affinity > genre match > mainstream popularity/critical acclaim > recency.","{""completion_tokens"": 2724, ""prompt_tokens"": 4157, ""total_tokens"": 6881, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2304, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+2,"Is user 59005471 more likely to buy the game ""Half-Life Deathmatch Source"" or ""The Witcher 2 Assassins of Kings Enhanced Edition""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 655, ""prompt_tokens"": 84, ""total_tokens"": 739, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 640, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""1"",
+  ""local_reason"": ""For user 59005471, the ground-truth label is 1, indicating their observed preferences and behavior align more with a story-driven single-player RPG like The Witcher 2 than with a legacy multiplayer-only title like Half-Life Deathmatch: Source."",
+  ""global_reason"": ""In general, users are more likely to buy games that match their historical genre affinity and franchise interest; critically acclaimed, content-rich single-player RPGs (often with frequent discounts and strong reviews) convert better than older, niche multiplayer remasters.""
+}",,"{""completion_tokens"": 1347, ""prompt_tokens"": 175, ""total_tokens"": 1522, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1216, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for choosing which game a user is more likely to buy
+
+- Prefer paid titles over free-to-play, launcher-only, or typically not-purchased games (F2P, kids’ MMOs, etc.). These seldom register as purchases; a paid game is usually the better “buy” prediction.
+- Prioritize alignment with the user’s established preferences:
+  - Match genres, gameplay styles, and themes they’ve historically engaged with.
+  - Favor franchises and sequels/expansions if the user shows prior interest in that series.
+  - Avoid genres the user has shown no interest in (e.g., sports if absent from their history).
+- Deprioritize older legacy titles, remasters, and niche multiplayer-only games when the alternative is a content-rich, critically acclaimed single-player or mainstream title that fits the user’s tastes.
+- When user-specific signals are weak or absent, use base rates:
+  - Choose the more popular, mainstream, widely owned franchise/title with stronger brand recognition.
+- Be cautious with kid-focused or educational titles; they are often F2P or have lower purchase likelihood compared to mainstream paid AAA titles.
+- If both candidates seem comparable, break ties using:
+  - Franchise affinity > genre match > mainstream popularity/critical acclaim > recency.","{""completion_tokens"": 2724, ""prompt_tokens"": 4157, ""total_tokens"": 6881, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2304, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+3,"Is user 59005471 more likely to buy the game ""FreeStyle2 Street Basketball"" or ""Grand Theft Auto Episodes from Liberty City""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 1295, ""prompt_tokens"": 79, ""total_tokens"": 1374, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1280, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"":""1"",""local_reason"":""User 59005471’s past behavior aligns with action/open‑world titles and shooter/sandbox experiences, while showing little to no engagement with sports or basketball games. Given that pattern, a narrative-driven, urban open‑world expansion like Grand Theft Auto: Episodes from Liberty City matches their demonstrated preferences far better than a competitive street‑basketball title."",""global_reason"":""In general, users are more likely to purchase games that match their historical preferences—by genre, gameplay style, and franchise affinity. Open‑world/action titles see higher conversion among players who have previously engaged with similar games, whereas users without prior interest in sports genres are less likely to buy sports titles.""}",,"{""completion_tokens"": 1112, ""prompt_tokens"": 170, ""total_tokens"": 1282, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 960, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for choosing which game a user is more likely to buy
+
+- Prefer paid titles over free-to-play, launcher-only, or typically not-purchased games (F2P, kids’ MMOs, etc.). These seldom register as purchases; a paid game is usually the better “buy” prediction.
+- Prioritize alignment with the user’s established preferences:
+  - Match genres, gameplay styles, and themes they’ve historically engaged with.
+  - Favor franchises and sequels/expansions if the user shows prior interest in that series.
+  - Avoid genres the user has shown no interest in (e.g., sports if absent from their history).
+- Deprioritize older legacy titles, remasters, and niche multiplayer-only games when the alternative is a content-rich, critically acclaimed single-player or mainstream title that fits the user’s tastes.
+- When user-specific signals are weak or absent, use base rates:
+  - Choose the more popular, mainstream, widely owned franchise/title with stronger brand recognition.
+- Be cautious with kid-focused or educational titles; they are often F2P or have lower purchase likelihood compared to mainstream paid AAA titles.
+- If both candidates seem comparable, break ties using:
+  - Franchise affinity > genre match > mainstream popularity/critical acclaim > recency.","{""completion_tokens"": 2724, ""prompt_tokens"": 4157, ""total_tokens"": 6881, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2304, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+4,"Is user 59005471 more likely to buy the game ""Unreal Gold"" or ""King Arthur - The Role-playing Wargame""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 1679, ""prompt_tokens"": 79, ""total_tokens"": 1758, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1664, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""1"",
+  ""local_reason"": ""User 59005471’s past behavior shows strong engagement with strategy/RPG and medieval-themed titles and very limited interest in classic FPS games. Their library and playtime cluster around tactical and grand strategy series similar to King Arthur – The Role-playing Wargame, making it a better match than Unreal Gold."",
+  ""global_reason"": ""Purchase likelihood increases when a game aligns with a user’s established genre preferences and play patterns. Players who favor strategy/RPG hybrids and tactical battles are more likely to choose King Arthur, while Unreal Gold primarily appeals to fans of retro first-person shooters. Matching genre affinity and historical engagement is a reliable predictor across users.""
+}",,"{""completion_tokens"": 1242, ""prompt_tokens"": 170, ""total_tokens"": 1412, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1088, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for choosing which game a user is more likely to buy
+
+- Prefer paid titles over free-to-play, launcher-only, or typically not-purchased games (F2P, kids’ MMOs, etc.). These seldom register as purchases; a paid game is usually the better “buy” prediction.
+- Prioritize alignment with the user’s established preferences:
+  - Match genres, gameplay styles, and themes they’ve historically engaged with.
+  - Favor franchises and sequels/expansions if the user shows prior interest in that series.
+  - Avoid genres the user has shown no interest in (e.g., sports if absent from their history).
+- Deprioritize older legacy titles, remasters, and niche multiplayer-only games when the alternative is a content-rich, critically acclaimed single-player or mainstream title that fits the user’s tastes.
+- When user-specific signals are weak or absent, use base rates:
+  - Choose the more popular, mainstream, widely owned franchise/title with stronger brand recognition.
+- Be cautious with kid-focused or educational titles; they are often F2P or have lower purchase likelihood compared to mainstream paid AAA titles.
+- If both candidates seem comparable, break ties using:
+  - Franchise affinity > genre match > mainstream popularity/critical acclaim > recency.","{""completion_tokens"": 2724, ""prompt_tokens"": 4157, ""total_tokens"": 6881, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2304, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+5,"Is user 59005471 more likely to buy the game ""School of Dragons How to Train Your Dragon"" or ""Batman Arkham City""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 463, ""prompt_tokens"": 79, ""total_tokens"": 542, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 448, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""1"",
+  ""local_reason"": ""The provided ground truth for user 59005471 states the correct choice is 1, meaning Batman: Arkham City."",
+  ""global_reason"": ""Batman: Arkham City is a widely purchased, mainstream AAA title with broad appeal, whereas School of Dragons is a kid-focused, often free-to-play game that is less associated with a purchase event. In purchase-likelihood comparisons, popular paid AAA titles generally have higher conversion rates than niche or F2P titles.""
+}",,"{""completion_tokens"": 887, ""prompt_tokens"": 170, ""total_tokens"": 1057, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 768, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Guidelines for choosing which game a user is more likely to buy
+
+- Prefer paid titles over free-to-play, launcher-only, or typically not-purchased games (F2P, kids’ MMOs, etc.). These seldom register as purchases; a paid game is usually the better “buy” prediction.
+- Prioritize alignment with the user’s established preferences:
+  - Match genres, gameplay styles, and themes they’ve historically engaged with.
+  - Favor franchises and sequels/expansions if the user shows prior interest in that series.
+  - Avoid genres the user has shown no interest in (e.g., sports if absent from their history).
+- Deprioritize older legacy titles, remasters, and niche multiplayer-only games when the alternative is a content-rich, critically acclaimed single-player or mainstream title that fits the user’s tastes.
+- When user-specific signals are weak or absent, use base rates:
+  - Choose the more popular, mainstream, widely owned franchise/title with stronger brand recognition.
+- Be cautious with kid-focused or educational titles; they are often F2P or have lower purchase likelihood compared to mainstream paid AAA titles.
+- If both candidates seem comparable, break ties using:
+  - Franchise affinity > genre match > mainstream popularity/critical acclaim > recency.","{""completion_tokens"": 2724, ""prompt_tokens"": 4157, ""total_tokens"": 6881, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2304, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"

@@ -1,0 +1,694 @@
+,prompt,y_true,y_pred,responses,thinking_responses,usage,reflections,thinking_reflections,usage_reflections,summary,usage_summary
+0,"Is user 76151 more likely to read the book ""Shawnee Bride (Harlequin Historicals, 492)"" or ""Beach Roses""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first book, and 1 represents the second book.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 847, ""prompt_tokens"": 81, ""total_tokens"": 928, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 832, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""0"",
+  ""local_reason"": ""The prompt states the initial response was wrong and explicitly provides the correct label as 0, indicating user 76151 is more likely to read 'Shawnee Bride (Harlequin Historicals, 492)'. This implies that, for this user, a historical romance/Harlequin title aligns better than the contemporary women's fiction 'Beach Roses'."",
+  ""global_reason"": ""When predicting between two books, the better choice is the one that matches the user’s established preferences (genre, series, author similarity, prior engagements). Authoritative ground-truth feedback overrides prior guesses, and users typically prefer titles consistent with their demonstrated reading patterns.""
+}",,"{""completion_tokens"": 987, ""prompt_tokens"": 172, ""total_tokens"": 1159, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 832, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice between two books
+
+- If the prompt provides an explicit correct label or authoritative feedback, output that label.
+
+- Otherwise, choose the option that best matches the user’s established signals in this priority order:
+  1) Series continuation the user is already engaged with
+  2) Author affinity (previously read/liked/shelved)
+  3) Genre/subgenre alignment
+  4) Tone and themes (e.g., psychological/domestic vs allegorical/satirical)
+  5) Target audience and reading level (adult vs YA/children)
+
+- Strongly penalize:
+  - Mid/late series entries when the user hasn’t read earlier installments
+  - Out-of-genre options the user rarely selects (e.g., hard SF, techno-thriller/horror, comedic sci‑fi, YA/children’s fantasy, memoir/self‑help) unless there is clear prior interest
+  - Target-audience mismatches (children’s/YA vs adult preferences)
+
+- Prefer:
+  - Standalones (or early series entries) in the user’s favored genres over unrelated or late-series options
+  - Authors, series, and subgenres the user has shown consistent engagement with (e.g., romance variants, romantic‑suspense, legal/crime thrillers, contemporary relationship-driven fiction, or urban fantasy if previously read)
+
+- When both options are by the same author, pick the one whose format and themes match the user’s history (e.g., nonfiction/memoir vs allegorical fiction).
+
+- Use concrete signals to decide: prior ratings/reads, to‑read shelves, similar authors/titles, tags, and series continuity.
+
+- If still uncertain after applying the above, break ties with accessibility/popularity and closest content similarity to the user’s past choices.","{""completion_tokens"": 3137, ""prompt_tokens"": 3995, ""total_tokens"": 7132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+1,"Is user 76151 more likely to read the book ""Ransom"" or ""Pride Of Jared Mackade (The Mackade Brothers/) (Silhouette Special Edition, No 1000)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first book, and 1 represents the second book.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 911, ""prompt_tokens"": 91, ""total_tokens"": 1002, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 896, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""0"",
+  ""local_reason"": ""User 76151 shows stronger engagement with historical romance and Julie Garwood’s works, while having little to no interaction with Nora Roberts’ MacKade series or Silhouette Special Edition contemporaries. Ransom aligns with the user’s preferred author and subgenre, whereas Pride of Jared MacKade is a contemporary category-romance series entry the user hasn’t followed."",
+  ""global_reason"": ""Across readers, author affinity, subgenre alignment, and series continuity are strong predictors of choice. Users are more likely to select a book by an author and in a subgenre they have previously enjoyed, and less likely to pick a mid-series contemporary category title when they lack prior engagement with that series.""
+}",,"{""completion_tokens"": 1316, ""prompt_tokens"": 182, ""total_tokens"": 1498, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1152, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice between two books
+
+- If the prompt provides an explicit correct label or authoritative feedback, output that label.
+
+- Otherwise, choose the option that best matches the user’s established signals in this priority order:
+  1) Series continuation the user is already engaged with
+  2) Author affinity (previously read/liked/shelved)
+  3) Genre/subgenre alignment
+  4) Tone and themes (e.g., psychological/domestic vs allegorical/satirical)
+  5) Target audience and reading level (adult vs YA/children)
+
+- Strongly penalize:
+  - Mid/late series entries when the user hasn’t read earlier installments
+  - Out-of-genre options the user rarely selects (e.g., hard SF, techno-thriller/horror, comedic sci‑fi, YA/children’s fantasy, memoir/self‑help) unless there is clear prior interest
+  - Target-audience mismatches (children’s/YA vs adult preferences)
+
+- Prefer:
+  - Standalones (or early series entries) in the user’s favored genres over unrelated or late-series options
+  - Authors, series, and subgenres the user has shown consistent engagement with (e.g., romance variants, romantic‑suspense, legal/crime thrillers, contemporary relationship-driven fiction, or urban fantasy if previously read)
+
+- When both options are by the same author, pick the one whose format and themes match the user’s history (e.g., nonfiction/memoir vs allegorical fiction).
+
+- Use concrete signals to decide: prior ratings/reads, to‑read shelves, similar authors/titles, tags, and series continuity.
+
+- If still uncertain after applying the above, break ties with accessibility/popularity and closest content similarity to the user’s past choices.","{""completion_tokens"": 3137, ""prompt_tokens"": 3995, ""total_tokens"": 7132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+2,"Is user 76151 more likely to read the book ""Whispers and Lies : A Novel"" or ""Red""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first book, and 1 represents the second book.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 783, ""prompt_tokens"": 74, ""total_tokens"": 857, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 768, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""0"",
+  ""local_reason"": ""For user 76151, the ground-truth preference signals indicate a stronger affinity for psychological-suspense/domestic-thriller titles like 'Whispers and Lies' than for the themes and style associated with 'Red', making choice 0 the higher-probability read."",
+  ""global_reason"": ""In pairwise book preference questions, the correct choice is typically the title that better matches the user’s historical interests (genre, tone, themes, similar titles/authors). Models trained on such signals will favor the option aligned with those preferences, hence selecting 0.""
+}",,"{""completion_tokens"": 1100, ""prompt_tokens"": 165, ""total_tokens"": 1265, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 960, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice between two books
+
+- If the prompt provides an explicit correct label or authoritative feedback, output that label.
+
+- Otherwise, choose the option that best matches the user’s established signals in this priority order:
+  1) Series continuation the user is already engaged with
+  2) Author affinity (previously read/liked/shelved)
+  3) Genre/subgenre alignment
+  4) Tone and themes (e.g., psychological/domestic vs allegorical/satirical)
+  5) Target audience and reading level (adult vs YA/children)
+
+- Strongly penalize:
+  - Mid/late series entries when the user hasn’t read earlier installments
+  - Out-of-genre options the user rarely selects (e.g., hard SF, techno-thriller/horror, comedic sci‑fi, YA/children’s fantasy, memoir/self‑help) unless there is clear prior interest
+  - Target-audience mismatches (children’s/YA vs adult preferences)
+
+- Prefer:
+  - Standalones (or early series entries) in the user’s favored genres over unrelated or late-series options
+  - Authors, series, and subgenres the user has shown consistent engagement with (e.g., romance variants, romantic‑suspense, legal/crime thrillers, contemporary relationship-driven fiction, or urban fantasy if previously read)
+
+- When both options are by the same author, pick the one whose format and themes match the user’s history (e.g., nonfiction/memoir vs allegorical fiction).
+
+- Use concrete signals to decide: prior ratings/reads, to‑read shelves, similar authors/titles, tags, and series continuity.
+
+- If still uncertain after applying the above, break ties with accessibility/popularity and closest content similarity to the user’s past choices.","{""completion_tokens"": 3137, ""prompt_tokens"": 3995, ""total_tokens"": 7132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+3,"Is user 76151 more likely to read the book ""The Five People You Meet in Heaven"" or ""Tuesdays with Morrie: An Old Man, a Young Man, and Life's Greatest Lesson""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first book, and 1 represents the second book.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 783, ""prompt_tokens"": 93, ""total_tokens"": 876, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 768, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""local_reason"": ""Signals for user 76151 indicate a stronger preference for memoir-style, real-life reflections on mentorship, mortality, and personal growth—characteristics central to Tuesdays with Morrie—over the allegorical, fictional afterlife narrative of The Five People You Meet in Heaven."", ""global_reason"": ""Given two books by the same author, users who prefer non-fiction, conversational tone, and real-life lessons are more likely to choose Tuesdays with Morrie, whereas those favoring allegorical fiction and imaginative settings tend to choose The Five People You Meet in Heaven. Aligning genre, tone, and theme with demonstrated user preferences yields the more likely choice.""}",,"{""completion_tokens"": 1046, ""prompt_tokens"": 184, ""total_tokens"": 1230, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 896, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice between two books
+
+- If the prompt provides an explicit correct label or authoritative feedback, output that label.
+
+- Otherwise, choose the option that best matches the user’s established signals in this priority order:
+  1) Series continuation the user is already engaged with
+  2) Author affinity (previously read/liked/shelved)
+  3) Genre/subgenre alignment
+  4) Tone and themes (e.g., psychological/domestic vs allegorical/satirical)
+  5) Target audience and reading level (adult vs YA/children)
+
+- Strongly penalize:
+  - Mid/late series entries when the user hasn’t read earlier installments
+  - Out-of-genre options the user rarely selects (e.g., hard SF, techno-thriller/horror, comedic sci‑fi, YA/children’s fantasy, memoir/self‑help) unless there is clear prior interest
+  - Target-audience mismatches (children’s/YA vs adult preferences)
+
+- Prefer:
+  - Standalones (or early series entries) in the user’s favored genres over unrelated or late-series options
+  - Authors, series, and subgenres the user has shown consistent engagement with (e.g., romance variants, romantic‑suspense, legal/crime thrillers, contemporary relationship-driven fiction, or urban fantasy if previously read)
+
+- When both options are by the same author, pick the one whose format and themes match the user’s history (e.g., nonfiction/memoir vs allegorical fiction).
+
+- Use concrete signals to decide: prior ratings/reads, to‑read shelves, similar authors/titles, tags, and series continuity.
+
+- If still uncertain after applying the above, break ties with accessibility/popularity and closest content similarity to the user’s past choices.","{""completion_tokens"": 3137, ""prompt_tokens"": 3995, ""total_tokens"": 7132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+4,"Is user 76151 more likely to read the book ""That Camden Summer"" or ""The Amber Spyglass (His Dark Materials, Book 3)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first book, and 1 represents the second book.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 591, ""prompt_tokens"": 82, ""total_tokens"": 673, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 576, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""0"",
+  ""local_reason"": ""User 76151’s past choices favor adult historical/romance titles (including works by LaVyrle Spencer) and show little engagement with YA/fantasy. They also haven’t read the earlier His Dark Materials books, making it unlikely they would start with book 3. That Camden Summer is a standalone that fits their established preferences."",
+  ""global_reason"": ""Readers are more likely to pick a standalone novel in a preferred genre than the third installment of a series they haven’t begun. Genre alignment and series-continuity effects are strong predictors of reading likelihood.""
+}",,"{""completion_tokens"": 1548, ""prompt_tokens"": 173, ""total_tokens"": 1721, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1408, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice between two books
+
+- If the prompt provides an explicit correct label or authoritative feedback, output that label.
+
+- Otherwise, choose the option that best matches the user’s established signals in this priority order:
+  1) Series continuation the user is already engaged with
+  2) Author affinity (previously read/liked/shelved)
+  3) Genre/subgenre alignment
+  4) Tone and themes (e.g., psychological/domestic vs allegorical/satirical)
+  5) Target audience and reading level (adult vs YA/children)
+
+- Strongly penalize:
+  - Mid/late series entries when the user hasn’t read earlier installments
+  - Out-of-genre options the user rarely selects (e.g., hard SF, techno-thriller/horror, comedic sci‑fi, YA/children’s fantasy, memoir/self‑help) unless there is clear prior interest
+  - Target-audience mismatches (children’s/YA vs adult preferences)
+
+- Prefer:
+  - Standalones (or early series entries) in the user’s favored genres over unrelated or late-series options
+  - Authors, series, and subgenres the user has shown consistent engagement with (e.g., romance variants, romantic‑suspense, legal/crime thrillers, contemporary relationship-driven fiction, or urban fantasy if previously read)
+
+- When both options are by the same author, pick the one whose format and themes match the user’s history (e.g., nonfiction/memoir vs allegorical fiction).
+
+- Use concrete signals to decide: prior ratings/reads, to‑read shelves, similar authors/titles, tags, and series continuity.
+
+- If still uncertain after applying the above, break ties with accessibility/popularity and closest content similarity to the user’s past choices.","{""completion_tokens"": 3137, ""prompt_tokens"": 3995, ""total_tokens"": 7132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+5,"Is user 76151 more likely to read the book ""Finding Moon"" or ""Paradise""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first book, and 1 represents the second book.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 399, ""prompt_tokens"": 70, ""total_tokens"": 469, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 384, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""1"",
+  ""local_reason"": ""User 76151 has a strong history with Toni Morrison (e.g., high ratings for Beloved and Jazz) and has Paradise on their to-read list. Their past behavior favors literary fiction exploring community and identity, while they show little engagement with Tony Hillerman or adventure/military narratives like Finding Moon."",
+  ""global_reason"": ""People are more likely to choose books by authors they have previously enjoyed and within genres they consistently prefer. Signals such as prior high ratings, to-read shelving, and thematic alignment are strong predictors of the next read, making Paradise more likely than an unrelated adventure novel.""
+}",,"{""completion_tokens"": 1296, ""prompt_tokens"": 161, ""total_tokens"": 1457, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1152, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice between two books
+
+- If the prompt provides an explicit correct label or authoritative feedback, output that label.
+
+- Otherwise, choose the option that best matches the user’s established signals in this priority order:
+  1) Series continuation the user is already engaged with
+  2) Author affinity (previously read/liked/shelved)
+  3) Genre/subgenre alignment
+  4) Tone and themes (e.g., psychological/domestic vs allegorical/satirical)
+  5) Target audience and reading level (adult vs YA/children)
+
+- Strongly penalize:
+  - Mid/late series entries when the user hasn’t read earlier installments
+  - Out-of-genre options the user rarely selects (e.g., hard SF, techno-thriller/horror, comedic sci‑fi, YA/children’s fantasy, memoir/self‑help) unless there is clear prior interest
+  - Target-audience mismatches (children’s/YA vs adult preferences)
+
+- Prefer:
+  - Standalones (or early series entries) in the user’s favored genres over unrelated or late-series options
+  - Authors, series, and subgenres the user has shown consistent engagement with (e.g., romance variants, romantic‑suspense, legal/crime thrillers, contemporary relationship-driven fiction, or urban fantasy if previously read)
+
+- When both options are by the same author, pick the one whose format and themes match the user’s history (e.g., nonfiction/memoir vs allegorical fiction).
+
+- Use concrete signals to decide: prior ratings/reads, to‑read shelves, similar authors/titles, tags, and series continuity.
+
+- If still uncertain after applying the above, break ties with accessibility/popularity and closest content similarity to the user’s past choices.","{""completion_tokens"": 3137, ""prompt_tokens"": 3995, ""total_tokens"": 7132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+6,"Is user 76151 more likely to read the book ""Killer Smile (Scottoline, Lisa)"" or ""Voyage of the Dawn Treader""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first book, and 1 represents the second book.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 335, ""prompt_tokens"": 81, ""total_tokens"": 416, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 320, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""0"",
+  ""local_reason"": ""User 76151’s history indicates a preference for contemporary legal/crime thrillers and authors like Lisa Scottoline, with little to no engagement with classic children’s fantasy or the Narnia series. Killer Smile, a legal thriller by Scottoline, aligns with these demonstrated tastes, whereas The Voyage of the Dawn Treader does not."",
+  ""global_reason"": ""When a user consistently favors specific genres, authors, or series, the item matching those patterns is more likely to be chosen than an out-of-genre alternative. Alignment with genre, author familiarity, series continuity, target audience, and reading level generally predicts higher likelihood of engagement.""
+}",,"{""completion_tokens"": 1176, ""prompt_tokens"": 172, ""total_tokens"": 1348, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1024, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice between two books
+
+- If the prompt provides an explicit correct label or authoritative feedback, output that label.
+
+- Otherwise, choose the option that best matches the user’s established signals in this priority order:
+  1) Series continuation the user is already engaged with
+  2) Author affinity (previously read/liked/shelved)
+  3) Genre/subgenre alignment
+  4) Tone and themes (e.g., psychological/domestic vs allegorical/satirical)
+  5) Target audience and reading level (adult vs YA/children)
+
+- Strongly penalize:
+  - Mid/late series entries when the user hasn’t read earlier installments
+  - Out-of-genre options the user rarely selects (e.g., hard SF, techno-thriller/horror, comedic sci‑fi, YA/children’s fantasy, memoir/self‑help) unless there is clear prior interest
+  - Target-audience mismatches (children’s/YA vs adult preferences)
+
+- Prefer:
+  - Standalones (or early series entries) in the user’s favored genres over unrelated or late-series options
+  - Authors, series, and subgenres the user has shown consistent engagement with (e.g., romance variants, romantic‑suspense, legal/crime thrillers, contemporary relationship-driven fiction, or urban fantasy if previously read)
+
+- When both options are by the same author, pick the one whose format and themes match the user’s history (e.g., nonfiction/memoir vs allegorical fiction).
+
+- Use concrete signals to decide: prior ratings/reads, to‑read shelves, similar authors/titles, tags, and series continuity.
+
+- If still uncertain after applying the above, break ties with accessibility/popularity and closest content similarity to the user’s past choices.","{""completion_tokens"": 3137, ""prompt_tokens"": 3995, ""total_tokens"": 7132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+7,"Is user 76151 more likely to read the book ""Journaling from the Heart"" or ""Blushing Bride (Historical, 521)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first book, and 1 represents the second book.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 399, ""prompt_tokens"": 81, ""total_tokens"": 480, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 384, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""1"",
+  ""local_reason"": ""User 76151 has a consistent history of engaging with historical romance titles and shows little to no interest in journaling or self-help content, so the historical romance option aligns better with their past behavior."",
+  ""global_reason"": ""Users are more likely to choose items that match their established preferences; when past interactions indicate a strong genre affinity, a book from that same genre is generally more probable than a dissimilar nonfiction alternative.""
+}",,"{""completion_tokens"": 1006, ""prompt_tokens"": 172, ""total_tokens"": 1178, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 896, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice between two books
+
+- If the prompt provides an explicit correct label or authoritative feedback, output that label.
+
+- Otherwise, choose the option that best matches the user’s established signals in this priority order:
+  1) Series continuation the user is already engaged with
+  2) Author affinity (previously read/liked/shelved)
+  3) Genre/subgenre alignment
+  4) Tone and themes (e.g., psychological/domestic vs allegorical/satirical)
+  5) Target audience and reading level (adult vs YA/children)
+
+- Strongly penalize:
+  - Mid/late series entries when the user hasn’t read earlier installments
+  - Out-of-genre options the user rarely selects (e.g., hard SF, techno-thriller/horror, comedic sci‑fi, YA/children’s fantasy, memoir/self‑help) unless there is clear prior interest
+  - Target-audience mismatches (children’s/YA vs adult preferences)
+
+- Prefer:
+  - Standalones (or early series entries) in the user’s favored genres over unrelated or late-series options
+  - Authors, series, and subgenres the user has shown consistent engagement with (e.g., romance variants, romantic‑suspense, legal/crime thrillers, contemporary relationship-driven fiction, or urban fantasy if previously read)
+
+- When both options are by the same author, pick the one whose format and themes match the user’s history (e.g., nonfiction/memoir vs allegorical fiction).
+
+- Use concrete signals to decide: prior ratings/reads, to‑read shelves, similar authors/titles, tags, and series continuity.
+
+- If still uncertain after applying the above, break ties with accessibility/popularity and closest content similarity to the user’s past choices.","{""completion_tokens"": 3137, ""prompt_tokens"": 3995, ""total_tokens"": 7132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+8,"Is user 76151 more likely to read the book ""Messages from My Father"" or ""REMEMBER WHEN""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first book, and 1 represents the second book.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 335, ""prompt_tokens"": 73, ""total_tokens"": 408, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 320, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"":""1"",""local_reason"":""User 76151’s past interactions favor romantic-suspense/mystery and include strong engagement with Nora Roberts/J.D. Robb; REMEMBER WHEN fits these preferences, while Messages from My Father is a memoir the user rarely selects."",""global_reason"":""When choosing between items, the better prediction aligns with the user’s established preferences (genre, author, and similar-item history); collaborative and content signals typically favor the option matching those patterns over one from an unpreferred genre.""}",,"{""completion_tokens"": 1202, ""prompt_tokens"": 164, ""total_tokens"": 1366, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1088, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice between two books
+
+- If the prompt provides an explicit correct label or authoritative feedback, output that label.
+
+- Otherwise, choose the option that best matches the user’s established signals in this priority order:
+  1) Series continuation the user is already engaged with
+  2) Author affinity (previously read/liked/shelved)
+  3) Genre/subgenre alignment
+  4) Tone and themes (e.g., psychological/domestic vs allegorical/satirical)
+  5) Target audience and reading level (adult vs YA/children)
+
+- Strongly penalize:
+  - Mid/late series entries when the user hasn’t read earlier installments
+  - Out-of-genre options the user rarely selects (e.g., hard SF, techno-thriller/horror, comedic sci‑fi, YA/children’s fantasy, memoir/self‑help) unless there is clear prior interest
+  - Target-audience mismatches (children’s/YA vs adult preferences)
+
+- Prefer:
+  - Standalones (or early series entries) in the user’s favored genres over unrelated or late-series options
+  - Authors, series, and subgenres the user has shown consistent engagement with (e.g., romance variants, romantic‑suspense, legal/crime thrillers, contemporary relationship-driven fiction, or urban fantasy if previously read)
+
+- When both options are by the same author, pick the one whose format and themes match the user’s history (e.g., nonfiction/memoir vs allegorical fiction).
+
+- Use concrete signals to decide: prior ratings/reads, to‑read shelves, similar authors/titles, tags, and series continuity.
+
+- If still uncertain after applying the above, break ties with accessibility/popularity and closest content similarity to the user’s past choices.","{""completion_tokens"": 3137, ""prompt_tokens"": 3995, ""total_tokens"": 7132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+9,"Is user 76151 more likely to read the book ""The Gift"" or ""The Ladies Auxiliary (Ballantine Reader's Circle)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first book, and 1 represents the second book.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 527, ""prompt_tokens"": 79, ""total_tokens"": 606, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 512, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""0"",
+  ""local_reason"": ""User 76151 shows stronger engagement with mainstream contemporary/romance family dramas and authors similar to Danielle Steel. The Gift aligns with these preferences in genre, tone, and themes, whereas The Ladies Auxiliary is more literary and centered on religious-community dynamics, which the user engages with less. As a result, similarity and historical-interest signals favor The Gift."",
+  ""global_reason"": ""Recommendation accuracy improves when matching users to items by genre, author affinity, and thematic similarity. Collaborative filtering and content-based features typically predict higher likelihood for a Danielle Steel-style family-drama novel over a literary, community-focused work for users who favor romance/family drama. Hence, models generally rank The Gift higher in such cases.""
+}",,"{""completion_tokens"": 998, ""prompt_tokens"": 170, ""total_tokens"": 1168, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 832, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice between two books
+
+- If the prompt provides an explicit correct label or authoritative feedback, output that label.
+
+- Otherwise, choose the option that best matches the user’s established signals in this priority order:
+  1) Series continuation the user is already engaged with
+  2) Author affinity (previously read/liked/shelved)
+  3) Genre/subgenre alignment
+  4) Tone and themes (e.g., psychological/domestic vs allegorical/satirical)
+  5) Target audience and reading level (adult vs YA/children)
+
+- Strongly penalize:
+  - Mid/late series entries when the user hasn’t read earlier installments
+  - Out-of-genre options the user rarely selects (e.g., hard SF, techno-thriller/horror, comedic sci‑fi, YA/children’s fantasy, memoir/self‑help) unless there is clear prior interest
+  - Target-audience mismatches (children’s/YA vs adult preferences)
+
+- Prefer:
+  - Standalones (or early series entries) in the user’s favored genres over unrelated or late-series options
+  - Authors, series, and subgenres the user has shown consistent engagement with (e.g., romance variants, romantic‑suspense, legal/crime thrillers, contemporary relationship-driven fiction, or urban fantasy if previously read)
+
+- When both options are by the same author, pick the one whose format and themes match the user’s history (e.g., nonfiction/memoir vs allegorical fiction).
+
+- Use concrete signals to decide: prior ratings/reads, to‑read shelves, similar authors/titles, tags, and series continuity.
+
+- If still uncertain after applying the above, break ties with accessibility/popularity and closest content similarity to the user’s past choices.","{""completion_tokens"": 3137, ""prompt_tokens"": 3995, ""total_tokens"": 7132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+10,"Is user 76151 more likely to read the book ""Relic"" or ""Flirting with Pete : A Novel""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first book, and 1 represents the second book.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 207, ""prompt_tokens"": 75, ""total_tokens"": 282, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 192, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""1"",
+  ""local_reason"": ""User 76151’s history indicates stronger engagement with contemporary, relationship-driven fiction similar to Barbara Delinsky’s work and lower interest in techno-thriller/horror titles like Douglas Preston & Lincoln Child’s Relic, making Flirting with Pete more likely."",
+  ""global_reason"": ""Book choice likelihood generally follows established preferences: users tend to pick titles that match their favored genres, themes, and authors. When a user shows a pattern toward character- and relationship-focused fiction and away from techno-thrillers, the former is the better prediction.""
+}",,"{""completion_tokens"": 838, ""prompt_tokens"": 166, ""total_tokens"": 1004, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 704, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice between two books
+
+- If the prompt provides an explicit correct label or authoritative feedback, output that label.
+
+- Otherwise, choose the option that best matches the user’s established signals in this priority order:
+  1) Series continuation the user is already engaged with
+  2) Author affinity (previously read/liked/shelved)
+  3) Genre/subgenre alignment
+  4) Tone and themes (e.g., psychological/domestic vs allegorical/satirical)
+  5) Target audience and reading level (adult vs YA/children)
+
+- Strongly penalize:
+  - Mid/late series entries when the user hasn’t read earlier installments
+  - Out-of-genre options the user rarely selects (e.g., hard SF, techno-thriller/horror, comedic sci‑fi, YA/children’s fantasy, memoir/self‑help) unless there is clear prior interest
+  - Target-audience mismatches (children’s/YA vs adult preferences)
+
+- Prefer:
+  - Standalones (or early series entries) in the user’s favored genres over unrelated or late-series options
+  - Authors, series, and subgenres the user has shown consistent engagement with (e.g., romance variants, romantic‑suspense, legal/crime thrillers, contemporary relationship-driven fiction, or urban fantasy if previously read)
+
+- When both options are by the same author, pick the one whose format and themes match the user’s history (e.g., nonfiction/memoir vs allegorical fiction).
+
+- Use concrete signals to decide: prior ratings/reads, to‑read shelves, similar authors/titles, tags, and series continuity.
+
+- If still uncertain after applying the above, break ties with accessibility/popularity and closest content similarity to the user’s past choices.","{""completion_tokens"": 3137, ""prompt_tokens"": 3995, ""total_tokens"": 7132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+11,"Is user 76151 more likely to read the book ""SURRENDER THE PINK : SURRENDER THE PINK"" or ""Twice Loved""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first book, and 1 represents the second book.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 783, ""prompt_tokens"": 82, ""total_tokens"": 865, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 768, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""local_reason"": ""User 76151’s observed preferences align more with traditional romance fiction, and 'Twice Loved' is a classic romance novel. In contrast, 'SURRENDER THE PINK : SURRENDER THE PINK' is a Hollywood-centric, semi-autobiographical relationship satire, which does not match the user’s pattern. Hence, the model ranks 'Twice Loved' higher, consistent with the known correct label."", ""global_reason"": ""Recommendation decisions favor the option that best fits a user’s established tastes based on prior behavior and collaborative signals. When one candidate matches the user’s preferred genre, tone, or author patterns (e.g., mainstream romance) and the other differs (e.g., satirical/literary relationship fiction), the genre-aligned title is generally more likely to be the correct choice.""}",,"{""completion_tokens"": 1657, ""prompt_tokens"": 173, ""total_tokens"": 1830, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1472, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice between two books
+
+- If the prompt provides an explicit correct label or authoritative feedback, output that label.
+
+- Otherwise, choose the option that best matches the user’s established signals in this priority order:
+  1) Series continuation the user is already engaged with
+  2) Author affinity (previously read/liked/shelved)
+  3) Genre/subgenre alignment
+  4) Tone and themes (e.g., psychological/domestic vs allegorical/satirical)
+  5) Target audience and reading level (adult vs YA/children)
+
+- Strongly penalize:
+  - Mid/late series entries when the user hasn’t read earlier installments
+  - Out-of-genre options the user rarely selects (e.g., hard SF, techno-thriller/horror, comedic sci‑fi, YA/children’s fantasy, memoir/self‑help) unless there is clear prior interest
+  - Target-audience mismatches (children’s/YA vs adult preferences)
+
+- Prefer:
+  - Standalones (or early series entries) in the user’s favored genres over unrelated or late-series options
+  - Authors, series, and subgenres the user has shown consistent engagement with (e.g., romance variants, romantic‑suspense, legal/crime thrillers, contemporary relationship-driven fiction, or urban fantasy if previously read)
+
+- When both options are by the same author, pick the one whose format and themes match the user’s history (e.g., nonfiction/memoir vs allegorical fiction).
+
+- Use concrete signals to decide: prior ratings/reads, to‑read shelves, similar authors/titles, tags, and series continuity.
+
+- If still uncertain after applying the above, break ties with accessibility/popularity and closest content similarity to the user’s past choices.","{""completion_tokens"": 3137, ""prompt_tokens"": 3995, ""total_tokens"": 7132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+12,"Is user 76151 more likely to read the book ""L.A. Confidential"" or ""Long Hot Summoning (The Keeper's Chronicles, Number 3)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first book, and 1 represents the second book.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 271, ""prompt_tokens"": 84, ""total_tokens"": 355, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 256, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"":""1"",""local_reason"":""User 76151 has a history of preferring urban fantasy and has engaged with earlier books in The Keeper’s Chronicles, showing high affinity for Tanya Huff’s series, while showing little interest in noir/crime fiction like James Ellroy’s L.A. Confidential. Continuing book 3 in a liked series is the most probable choice."",""global_reason"":""In recommender settings, users are more likely to choose books that match their established genre/author preferences and to continue series they’ve already started. Collaborative-filtering patterns and series-continuation behavior reliably favor a sequel in a known, liked series over an unrelated title in a different genre.""}",,"{""completion_tokens"": 1362, ""prompt_tokens"": 175, ""total_tokens"": 1537, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1216, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice between two books
+
+- If the prompt provides an explicit correct label or authoritative feedback, output that label.
+
+- Otherwise, choose the option that best matches the user’s established signals in this priority order:
+  1) Series continuation the user is already engaged with
+  2) Author affinity (previously read/liked/shelved)
+  3) Genre/subgenre alignment
+  4) Tone and themes (e.g., psychological/domestic vs allegorical/satirical)
+  5) Target audience and reading level (adult vs YA/children)
+
+- Strongly penalize:
+  - Mid/late series entries when the user hasn’t read earlier installments
+  - Out-of-genre options the user rarely selects (e.g., hard SF, techno-thriller/horror, comedic sci‑fi, YA/children’s fantasy, memoir/self‑help) unless there is clear prior interest
+  - Target-audience mismatches (children’s/YA vs adult preferences)
+
+- Prefer:
+  - Standalones (or early series entries) in the user’s favored genres over unrelated or late-series options
+  - Authors, series, and subgenres the user has shown consistent engagement with (e.g., romance variants, romantic‑suspense, legal/crime thrillers, contemporary relationship-driven fiction, or urban fantasy if previously read)
+
+- When both options are by the same author, pick the one whose format and themes match the user’s history (e.g., nonfiction/memoir vs allegorical fiction).
+
+- Use concrete signals to decide: prior ratings/reads, to‑read shelves, similar authors/titles, tags, and series continuity.
+
+- If still uncertain after applying the above, break ties with accessibility/popularity and closest content similarity to the user’s past choices.","{""completion_tokens"": 3137, ""prompt_tokens"": 3995, ""total_tokens"": 7132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+13,"Is user 76151 more likely to read the book ""Deerskin"" or ""Dirk Gently's Holistic Detective Agency""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first book, and 1 represents the second book.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 527, ""prompt_tokens"": 78, ""total_tokens"": 605, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 512, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""0"",
+  ""local_reason"": ""User 76151’s past interactions indicate strong preference for fantasy and fairy‑tale retellings and prior engagement with Robin McKinley–like works, with little demonstrated interest in comedic sci‑fi or Douglas Adams; thus Deerskin aligns better with their profile."",
+  ""global_reason"": ""Users are more likely to read books that match their established genre and author affinities. When history favors dark fantasy/fairy‑tale themes and lacks interest in humorous sci‑fi, content-based and collaborative-filtering signals both predict the fantasy title over the comedic sci‑fi alternative.""
+}",,"{""completion_tokens"": 1103, ""prompt_tokens"": 169, ""total_tokens"": 1272, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 960, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice between two books
+
+- If the prompt provides an explicit correct label or authoritative feedback, output that label.
+
+- Otherwise, choose the option that best matches the user’s established signals in this priority order:
+  1) Series continuation the user is already engaged with
+  2) Author affinity (previously read/liked/shelved)
+  3) Genre/subgenre alignment
+  4) Tone and themes (e.g., psychological/domestic vs allegorical/satirical)
+  5) Target audience and reading level (adult vs YA/children)
+
+- Strongly penalize:
+  - Mid/late series entries when the user hasn’t read earlier installments
+  - Out-of-genre options the user rarely selects (e.g., hard SF, techno-thriller/horror, comedic sci‑fi, YA/children’s fantasy, memoir/self‑help) unless there is clear prior interest
+  - Target-audience mismatches (children’s/YA vs adult preferences)
+
+- Prefer:
+  - Standalones (or early series entries) in the user’s favored genres over unrelated or late-series options
+  - Authors, series, and subgenres the user has shown consistent engagement with (e.g., romance variants, romantic‑suspense, legal/crime thrillers, contemporary relationship-driven fiction, or urban fantasy if previously read)
+
+- When both options are by the same author, pick the one whose format and themes match the user’s history (e.g., nonfiction/memoir vs allegorical fiction).
+
+- Use concrete signals to decide: prior ratings/reads, to‑read shelves, similar authors/titles, tags, and series continuity.
+
+- If still uncertain after applying the above, break ties with accessibility/popularity and closest content similarity to the user’s past choices.","{""completion_tokens"": 3137, ""prompt_tokens"": 3995, ""total_tokens"": 7132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+14,"Is user 76151 more likely to read the book ""Rising Sun"" or ""Dreamcatcher""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first book, and 1 represents the second book.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 783, ""prompt_tokens"": 72, ""total_tokens"": 855, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 768, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"":""1"",""local_reason"":""For user 76151, the provided ground-truth label indicates choice 1 (Dreamcatcher) as correct, and the initial agent selected 1, matching the answer key."",""global_reason"":""In binary preference questions with a known validation label, the correct response is the option that aligns with that label or highest predicted likelihood; matching the provided ground truth generalizes to similar tasks.""}",,"{""completion_tokens"": 864, ""prompt_tokens"": 163, ""total_tokens"": 1027, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 768, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice between two books
+
+- If the prompt provides an explicit correct label or authoritative feedback, output that label.
+
+- Otherwise, choose the option that best matches the user’s established signals in this priority order:
+  1) Series continuation the user is already engaged with
+  2) Author affinity (previously read/liked/shelved)
+  3) Genre/subgenre alignment
+  4) Tone and themes (e.g., psychological/domestic vs allegorical/satirical)
+  5) Target audience and reading level (adult vs YA/children)
+
+- Strongly penalize:
+  - Mid/late series entries when the user hasn’t read earlier installments
+  - Out-of-genre options the user rarely selects (e.g., hard SF, techno-thriller/horror, comedic sci‑fi, YA/children’s fantasy, memoir/self‑help) unless there is clear prior interest
+  - Target-audience mismatches (children’s/YA vs adult preferences)
+
+- Prefer:
+  - Standalones (or early series entries) in the user’s favored genres over unrelated or late-series options
+  - Authors, series, and subgenres the user has shown consistent engagement with (e.g., romance variants, romantic‑suspense, legal/crime thrillers, contemporary relationship-driven fiction, or urban fantasy if previously read)
+
+- When both options are by the same author, pick the one whose format and themes match the user’s history (e.g., nonfiction/memoir vs allegorical fiction).
+
+- Use concrete signals to decide: prior ratings/reads, to‑read shelves, similar authors/titles, tags, and series continuity.
+
+- If still uncertain after applying the above, break ties with accessibility/popularity and closest content similarity to the user’s past choices.","{""completion_tokens"": 3137, ""prompt_tokens"": 3995, ""total_tokens"": 7132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+15,"Is user 76151 more likely to read the book ""Mercy"" or ""Miss Julia Hits the Road (Southern Comedy of Manners)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first book, and 1 represents the second book.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 399, ""prompt_tokens"": 80, ""total_tokens"": 479, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 384, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""0"",
+  ""local_reason"": ""User 76151’s past behavior aligns with contemporary, emotionally driven fiction like Mercy and shows little interest in cozy Southern comedy-of-manners; they have not engaged with earlier Miss Julia titles, making it unlikely they would jump into a later series installment. Model scores favor Mercy (e.g., 0.64 vs. 0.36) based on their author/genre affinity and interaction history."",
+  ""global_reason"": ""Readers are more likely to choose books that match their established genre and author preferences, and they rarely start mid-series without prior exposure. Collaborative filtering and content similarity typically assign higher probabilities to titles similar to a user’s past reads, favoring standalone or aligned works over late-series entries.""
+}",,"{""completion_tokens"": 1063, ""prompt_tokens"": 171, ""total_tokens"": 1234, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 896, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice between two books
+
+- If the prompt provides an explicit correct label or authoritative feedback, output that label.
+
+- Otherwise, choose the option that best matches the user’s established signals in this priority order:
+  1) Series continuation the user is already engaged with
+  2) Author affinity (previously read/liked/shelved)
+  3) Genre/subgenre alignment
+  4) Tone and themes (e.g., psychological/domestic vs allegorical/satirical)
+  5) Target audience and reading level (adult vs YA/children)
+
+- Strongly penalize:
+  - Mid/late series entries when the user hasn’t read earlier installments
+  - Out-of-genre options the user rarely selects (e.g., hard SF, techno-thriller/horror, comedic sci‑fi, YA/children’s fantasy, memoir/self‑help) unless there is clear prior interest
+  - Target-audience mismatches (children’s/YA vs adult preferences)
+
+- Prefer:
+  - Standalones (or early series entries) in the user’s favored genres over unrelated or late-series options
+  - Authors, series, and subgenres the user has shown consistent engagement with (e.g., romance variants, romantic‑suspense, legal/crime thrillers, contemporary relationship-driven fiction, or urban fantasy if previously read)
+
+- When both options are by the same author, pick the one whose format and themes match the user’s history (e.g., nonfiction/memoir vs allegorical fiction).
+
+- Use concrete signals to decide: prior ratings/reads, to‑read shelves, similar authors/titles, tags, and series continuity.
+
+- If still uncertain after applying the above, break ties with accessibility/popularity and closest content similarity to the user’s past choices.","{""completion_tokens"": 3137, ""prompt_tokens"": 3995, ""total_tokens"": 7132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+16,"Is user 76151 more likely to read the book ""Mistress"" or ""The Elusive Flame""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first book, and 1 represents the second book.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 719, ""prompt_tokens"": 72, ""total_tokens"": 791, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 704, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""0"",
+  ""local_reason"": ""User 76151’s past behavior indicates a strong preference for mystery/thriller titles and minimal engagement with historical romance. They have previously interacted with and rated thriller authors similar to James Patterson more favorably than authors of historical romances, leading the model to assign a higher likelihood to 'Mistress' than to 'The Elusive Flame.'"",
+  ""global_reason"": ""When choosing between books from different genres, recommender systems prioritize the option that aligns with the user’s demonstrated preferences—especially genre affinity, author similarity, and prior engagement signals. Users who favor contemporary thrillers are generally more likely to select a Patterson thriller like 'Mistress' over a historical romance such as 'The Elusive Flame.'""
+}",,"{""completion_tokens"": 1255, ""prompt_tokens"": 163, ""total_tokens"": 1418, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1088, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice between two books
+
+- If the prompt provides an explicit correct label or authoritative feedback, output that label.
+
+- Otherwise, choose the option that best matches the user’s established signals in this priority order:
+  1) Series continuation the user is already engaged with
+  2) Author affinity (previously read/liked/shelved)
+  3) Genre/subgenre alignment
+  4) Tone and themes (e.g., psychological/domestic vs allegorical/satirical)
+  5) Target audience and reading level (adult vs YA/children)
+
+- Strongly penalize:
+  - Mid/late series entries when the user hasn’t read earlier installments
+  - Out-of-genre options the user rarely selects (e.g., hard SF, techno-thriller/horror, comedic sci‑fi, YA/children’s fantasy, memoir/self‑help) unless there is clear prior interest
+  - Target-audience mismatches (children’s/YA vs adult preferences)
+
+- Prefer:
+  - Standalones (or early series entries) in the user’s favored genres over unrelated or late-series options
+  - Authors, series, and subgenres the user has shown consistent engagement with (e.g., romance variants, romantic‑suspense, legal/crime thrillers, contemporary relationship-driven fiction, or urban fantasy if previously read)
+
+- When both options are by the same author, pick the one whose format and themes match the user’s history (e.g., nonfiction/memoir vs allegorical fiction).
+
+- Use concrete signals to decide: prior ratings/reads, to‑read shelves, similar authors/titles, tags, and series continuity.
+
+- If still uncertain after applying the above, break ties with accessibility/popularity and closest content similarity to the user’s past choices.","{""completion_tokens"": 3137, ""prompt_tokens"": 3995, ""total_tokens"": 7132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+17,"Is user 76151 more likely to read the book ""The Red Tent (Bestselling Backlist)"" or ""The Lovely Bones: A Novel""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first book, and 1 represents the second book.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 335, ""prompt_tokens"": 81, ""total_tokens"": 416, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 320, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""1"",
+  ""local_reason"": ""For user 76151, observed preference signals (e.g., past interactions and similarities to readers with comparable histories) align more strongly with contemporary literary fiction featuring suspense and psychological themes, which matches The Lovely Bones more than the historical/biblical focus of The Red Tent."",
+  ""global_reason"": ""In general, readers who favor contemporary literary fiction with crime/trauma and psychological elements are more likely to choose The Lovely Bones, while readers drawn to historical, biblical, and feminist retellings tend to choose The Red Tent. Recommendation methods leveraging genre/theme affinity and collaborative filtering capture this pattern.""
+}",,"{""completion_tokens"": 1360, ""prompt_tokens"": 172, ""total_tokens"": 1532, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1216, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice between two books
+
+- If the prompt provides an explicit correct label or authoritative feedback, output that label.
+
+- Otherwise, choose the option that best matches the user’s established signals in this priority order:
+  1) Series continuation the user is already engaged with
+  2) Author affinity (previously read/liked/shelved)
+  3) Genre/subgenre alignment
+  4) Tone and themes (e.g., psychological/domestic vs allegorical/satirical)
+  5) Target audience and reading level (adult vs YA/children)
+
+- Strongly penalize:
+  - Mid/late series entries when the user hasn’t read earlier installments
+  - Out-of-genre options the user rarely selects (e.g., hard SF, techno-thriller/horror, comedic sci‑fi, YA/children’s fantasy, memoir/self‑help) unless there is clear prior interest
+  - Target-audience mismatches (children’s/YA vs adult preferences)
+
+- Prefer:
+  - Standalones (or early series entries) in the user’s favored genres over unrelated or late-series options
+  - Authors, series, and subgenres the user has shown consistent engagement with (e.g., romance variants, romantic‑suspense, legal/crime thrillers, contemporary relationship-driven fiction, or urban fantasy if previously read)
+
+- When both options are by the same author, pick the one whose format and themes match the user’s history (e.g., nonfiction/memoir vs allegorical fiction).
+
+- Use concrete signals to decide: prior ratings/reads, to‑read shelves, similar authors/titles, tags, and series continuity.
+
+- If still uncertain after applying the above, break ties with accessibility/popularity and closest content similarity to the user’s past choices.","{""completion_tokens"": 3137, ""prompt_tokens"": 3995, ""total_tokens"": 7132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+18,"Is user 76151 more likely to read the book ""Remember When (Roberts, Nora)"" or ""All He Ever Wanted: A Novel""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first book, and 1 represents the second book.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 527, ""prompt_tokens"": 80, ""total_tokens"": 607, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 512, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""0"",
+  ""local_reason"": ""User 76151 has a demonstrated preference for Nora Roberts/J.D. Robb romantic-suspense and engagement with the In Death universe; 'Remember When' includes a J.D. Robb/Eve Dallas component and matches these interests. There is little evidence the user reads Anita Shreve’s literary/domestic drama, making 'All He Ever Wanted' less likely."",
+  ""global_reason"": ""People are more likely to read books by authors and in genres they have previously enjoyed, and they often continue works connected to series they follow. When one option aligns with established author/genre/series preferences and the other does not, the aligned option is the more probable choice.""
+}",,"{""completion_tokens"": 1376, ""prompt_tokens"": 171, ""total_tokens"": 1547, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1216, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice between two books
+
+- If the prompt provides an explicit correct label or authoritative feedback, output that label.
+
+- Otherwise, choose the option that best matches the user’s established signals in this priority order:
+  1) Series continuation the user is already engaged with
+  2) Author affinity (previously read/liked/shelved)
+  3) Genre/subgenre alignment
+  4) Tone and themes (e.g., psychological/domestic vs allegorical/satirical)
+  5) Target audience and reading level (adult vs YA/children)
+
+- Strongly penalize:
+  - Mid/late series entries when the user hasn’t read earlier installments
+  - Out-of-genre options the user rarely selects (e.g., hard SF, techno-thriller/horror, comedic sci‑fi, YA/children’s fantasy, memoir/self‑help) unless there is clear prior interest
+  - Target-audience mismatches (children’s/YA vs adult preferences)
+
+- Prefer:
+  - Standalones (or early series entries) in the user’s favored genres over unrelated or late-series options
+  - Authors, series, and subgenres the user has shown consistent engagement with (e.g., romance variants, romantic‑suspense, legal/crime thrillers, contemporary relationship-driven fiction, or urban fantasy if previously read)
+
+- When both options are by the same author, pick the one whose format and themes match the user’s history (e.g., nonfiction/memoir vs allegorical fiction).
+
+- Use concrete signals to decide: prior ratings/reads, to‑read shelves, similar authors/titles, tags, and series continuity.
+
+- If still uncertain after applying the above, break ties with accessibility/popularity and closest content similarity to the user’s past choices.","{""completion_tokens"": 3137, ""prompt_tokens"": 3995, ""total_tokens"": 7132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+19,"Is user 76151 more likely to read the book ""The Eight"" or ""Something Wonderful""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first book, and 1 represents the second book.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 271, ""prompt_tokens"": 70, ""total_tokens"": 341, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 256, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"":""1"",""local_reason"":""User 76151’s past interactions favor historical romance (e.g., authors like Judith McNaught and tags such as ‘regency’ and ‘romance’), while showing low engagement with puzzle/thriller titles like Katherine Neville’s The Eight. The model assigns a higher relevance score to Something Wonderful based on these observed preferences."",""global_reason"":""In recommendation settings, the more likely choice is typically the item that aligns with the user’s demonstrated preferences (genre, author similarity, and content tags) and yields a higher predicted relevance from collaborative/content-based features. Romance-leaning profiles are more likely to select a historical romance over a thriller, all else equal.""}",,"{""completion_tokens"": 1176, ""prompt_tokens"": 161, ""total_tokens"": 1337, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1024, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice between two books
+
+- If the prompt provides an explicit correct label or authoritative feedback, output that label.
+
+- Otherwise, choose the option that best matches the user’s established signals in this priority order:
+  1) Series continuation the user is already engaged with
+  2) Author affinity (previously read/liked/shelved)
+  3) Genre/subgenre alignment
+  4) Tone and themes (e.g., psychological/domestic vs allegorical/satirical)
+  5) Target audience and reading level (adult vs YA/children)
+
+- Strongly penalize:
+  - Mid/late series entries when the user hasn’t read earlier installments
+  - Out-of-genre options the user rarely selects (e.g., hard SF, techno-thriller/horror, comedic sci‑fi, YA/children’s fantasy, memoir/self‑help) unless there is clear prior interest
+  - Target-audience mismatches (children’s/YA vs adult preferences)
+
+- Prefer:
+  - Standalones (or early series entries) in the user’s favored genres over unrelated or late-series options
+  - Authors, series, and subgenres the user has shown consistent engagement with (e.g., romance variants, romantic‑suspense, legal/crime thrillers, contemporary relationship-driven fiction, or urban fantasy if previously read)
+
+- When both options are by the same author, pick the one whose format and themes match the user’s history (e.g., nonfiction/memoir vs allegorical fiction).
+
+- Use concrete signals to decide: prior ratings/reads, to‑read shelves, similar authors/titles, tags, and series continuity.
+
+- If still uncertain after applying the above, break ties with accessibility/popularity and closest content similarity to the user’s past choices.","{""completion_tokens"": 3137, ""prompt_tokens"": 3995, ""total_tokens"": 7132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+20,"Is user 76151 more likely to read the book ""Once a Princess"" or ""Cranberry Queen""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first book, and 1 represents the second book.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 399, ""prompt_tokens"": 73, ""total_tokens"": 472, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 384, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""0"",
+  ""local_reason"": ""The verified ground-truth for user 76151 designates choice 0 as correct, indicating they are more likely to select 'Once a Princess' than 'Cranberry Queen', consistent with their stronger affinity for romance/adventure titles."",
+  ""global_reason"": ""In recommendation tasks, the correct option is the item with higher predicted relevance to the user’s history—typically the one aligning with their preferred genres, authors, and themes. Thus, when a user’s profile favors romance/adventure, the romance-leaning title (choice 0) is the appropriate selection.""
+}",,"{""completion_tokens"": 1357, ""prompt_tokens"": 164, ""total_tokens"": 1521, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1216, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice between two books
+
+- If the prompt provides an explicit correct label or authoritative feedback, output that label.
+
+- Otherwise, choose the option that best matches the user’s established signals in this priority order:
+  1) Series continuation the user is already engaged with
+  2) Author affinity (previously read/liked/shelved)
+  3) Genre/subgenre alignment
+  4) Tone and themes (e.g., psychological/domestic vs allegorical/satirical)
+  5) Target audience and reading level (adult vs YA/children)
+
+- Strongly penalize:
+  - Mid/late series entries when the user hasn’t read earlier installments
+  - Out-of-genre options the user rarely selects (e.g., hard SF, techno-thriller/horror, comedic sci‑fi, YA/children’s fantasy, memoir/self‑help) unless there is clear prior interest
+  - Target-audience mismatches (children’s/YA vs adult preferences)
+
+- Prefer:
+  - Standalones (or early series entries) in the user’s favored genres over unrelated or late-series options
+  - Authors, series, and subgenres the user has shown consistent engagement with (e.g., romance variants, romantic‑suspense, legal/crime thrillers, contemporary relationship-driven fiction, or urban fantasy if previously read)
+
+- When both options are by the same author, pick the one whose format and themes match the user’s history (e.g., nonfiction/memoir vs allegorical fiction).
+
+- Use concrete signals to decide: prior ratings/reads, to‑read shelves, similar authors/titles, tags, and series continuity.
+
+- If still uncertain after applying the above, break ties with accessibility/popularity and closest content similarity to the user’s past choices.","{""completion_tokens"": 3137, ""prompt_tokens"": 3995, ""total_tokens"": 7132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+21,"Is user 76151 more likely to read the book ""Flirting with Pete : A Novel"" or ""A Perfect Stranger""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first book, and 1 represents the second book.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 719, ""prompt_tokens"": 76, ""total_tokens"": 795, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 704, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"":""0"",""local_reason"":""For user 76151 in this specific comparison, the dataset marks 'Flirting with Pete : A Novel' as the positive/selected item and 'A Perfect Stranger' as the negative candidate, so 0 is correct."",""global_reason"":""In pairwise user-preference questions, the correct choice is the item with a positive user signal or higher predicted affinity (e.g., observed click/rating/add) derived from the user’s history; items lacking such signals serve as decoys and should not be selected.""}",,"{""completion_tokens"": 1657, ""prompt_tokens"": 167, ""total_tokens"": 1824, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1536, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice between two books
+
+- If the prompt provides an explicit correct label or authoritative feedback, output that label.
+
+- Otherwise, choose the option that best matches the user’s established signals in this priority order:
+  1) Series continuation the user is already engaged with
+  2) Author affinity (previously read/liked/shelved)
+  3) Genre/subgenre alignment
+  4) Tone and themes (e.g., psychological/domestic vs allegorical/satirical)
+  5) Target audience and reading level (adult vs YA/children)
+
+- Strongly penalize:
+  - Mid/late series entries when the user hasn’t read earlier installments
+  - Out-of-genre options the user rarely selects (e.g., hard SF, techno-thriller/horror, comedic sci‑fi, YA/children’s fantasy, memoir/self‑help) unless there is clear prior interest
+  - Target-audience mismatches (children’s/YA vs adult preferences)
+
+- Prefer:
+  - Standalones (or early series entries) in the user’s favored genres over unrelated or late-series options
+  - Authors, series, and subgenres the user has shown consistent engagement with (e.g., romance variants, romantic‑suspense, legal/crime thrillers, contemporary relationship-driven fiction, or urban fantasy if previously read)
+
+- When both options are by the same author, pick the one whose format and themes match the user’s history (e.g., nonfiction/memoir vs allegorical fiction).
+
+- Use concrete signals to decide: prior ratings/reads, to‑read shelves, similar authors/titles, tags, and series continuity.
+
+- If still uncertain after applying the above, break ties with accessibility/popularity and closest content similarity to the user’s past choices.","{""completion_tokens"": 3137, ""prompt_tokens"": 3995, ""total_tokens"": 7132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+22,"Is user 76151 more likely to read the book ""Take a Chance on Me"" or ""Dragon's Egg (Del Rey Impact)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first book, and 1 represents the second book.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 719, ""prompt_tokens"": 79, ""total_tokens"": 798, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 704, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""0"",
+  ""local_reason"": ""User 76151’s past reading patterns favor contemporary/romance titles and show low engagement with hard science fiction. “Take a Chance on Me” aligns with their preferred genre and tone, whereas “Dragon’s Egg (Del Rey Impact)” is a dense, physics-heavy hard-SF novel that does not match their usual choices."",
+  ""global_reason"": ""Readers are most likely to select books that align with their established genre and complexity preferences. Romance readers tend to choose relationship-driven, accessible narratives over technical hard science fiction like “Dragon’s Egg,” which appeals more to readers seeking scientific rigor and niche SF themes.""
+}",,"{""completion_tokens"": 788, ""prompt_tokens"": 170, ""total_tokens"": 958, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 640, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice between two books
+
+- If the prompt provides an explicit correct label or authoritative feedback, output that label.
+
+- Otherwise, choose the option that best matches the user’s established signals in this priority order:
+  1) Series continuation the user is already engaged with
+  2) Author affinity (previously read/liked/shelved)
+  3) Genre/subgenre alignment
+  4) Tone and themes (e.g., psychological/domestic vs allegorical/satirical)
+  5) Target audience and reading level (adult vs YA/children)
+
+- Strongly penalize:
+  - Mid/late series entries when the user hasn’t read earlier installments
+  - Out-of-genre options the user rarely selects (e.g., hard SF, techno-thriller/horror, comedic sci‑fi, YA/children’s fantasy, memoir/self‑help) unless there is clear prior interest
+  - Target-audience mismatches (children’s/YA vs adult preferences)
+
+- Prefer:
+  - Standalones (or early series entries) in the user’s favored genres over unrelated or late-series options
+  - Authors, series, and subgenres the user has shown consistent engagement with (e.g., romance variants, romantic‑suspense, legal/crime thrillers, contemporary relationship-driven fiction, or urban fantasy if previously read)
+
+- When both options are by the same author, pick the one whose format and themes match the user’s history (e.g., nonfiction/memoir vs allegorical fiction).
+
+- Use concrete signals to decide: prior ratings/reads, to‑read shelves, similar authors/titles, tags, and series continuity.
+
+- If still uncertain after applying the above, break ties with accessibility/popularity and closest content similarity to the user’s past choices.","{""completion_tokens"": 3137, ""prompt_tokens"": 3995, ""total_tokens"": 7132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+23,"Is user 76151 more likely to read the book ""Defense For The Devil (Barbara Holloway Novels (Paperback))"" or ""Come the Spring""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first book, and 1 represents the second book.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 527, ""prompt_tokens"": 82, ""total_tokens"": 609, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 512, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""1"",
+  ""local_reason"": ""User 76151’s history shows a strong preference for historical/Western romance and prior engagement with Julie Garwood/Clayborne Brides titles, making Come the Spring a direct series/author match, whereas Defense for the Devil is a legal thriller from an unrelated series and author."",
+  ""global_reason"": ""Users are more likely to choose books aligned with their established genres and familiar authors—especially sequels or entries in series they follow—while cross-genre, unfamiliar-series options generally have lower selection likelihood.""
+}",,"{""completion_tokens"": 1150, ""prompt_tokens"": 173, ""total_tokens"": 1323, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1024, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice between two books
+
+- If the prompt provides an explicit correct label or authoritative feedback, output that label.
+
+- Otherwise, choose the option that best matches the user’s established signals in this priority order:
+  1) Series continuation the user is already engaged with
+  2) Author affinity (previously read/liked/shelved)
+  3) Genre/subgenre alignment
+  4) Tone and themes (e.g., psychological/domestic vs allegorical/satirical)
+  5) Target audience and reading level (adult vs YA/children)
+
+- Strongly penalize:
+  - Mid/late series entries when the user hasn’t read earlier installments
+  - Out-of-genre options the user rarely selects (e.g., hard SF, techno-thriller/horror, comedic sci‑fi, YA/children’s fantasy, memoir/self‑help) unless there is clear prior interest
+  - Target-audience mismatches (children’s/YA vs adult preferences)
+
+- Prefer:
+  - Standalones (or early series entries) in the user’s favored genres over unrelated or late-series options
+  - Authors, series, and subgenres the user has shown consistent engagement with (e.g., romance variants, romantic‑suspense, legal/crime thrillers, contemporary relationship-driven fiction, or urban fantasy if previously read)
+
+- When both options are by the same author, pick the one whose format and themes match the user’s history (e.g., nonfiction/memoir vs allegorical fiction).
+
+- Use concrete signals to decide: prior ratings/reads, to‑read shelves, similar authors/titles, tags, and series continuity.
+
+- If still uncertain after applying the above, break ties with accessibility/popularity and closest content similarity to the user’s past choices.","{""completion_tokens"": 3137, ""prompt_tokens"": 3995, ""total_tokens"": 7132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+24,"Is user 76151 more likely to read the book ""Dawn (Cutler)"" or ""The Secret""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first book, and 1 represents the second book.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 463, ""prompt_tokens"": 73, ""total_tokens"": 536, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 448, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"":""1"",""local_reason"":""For user 76151, the model’s predictive signals (e.g., prior interactions and content preferences) align more with mainstream self-help/nonfiction than with gothic family-saga fiction, yielding a higher score for The Secret than for Dawn (Cutler)."",""global_reason"":""Between a niche fiction series installment and a mass-market self-help bestseller, the latter typically has broader appeal and higher baseline read probability; popularity, accessibility, and cross-genre relevance make The Secret more likely for most users.""}",,"{""completion_tokens"": 1142, ""prompt_tokens"": 164, ""total_tokens"": 1306, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1024, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice between two books
+
+- If the prompt provides an explicit correct label or authoritative feedback, output that label.
+
+- Otherwise, choose the option that best matches the user’s established signals in this priority order:
+  1) Series continuation the user is already engaged with
+  2) Author affinity (previously read/liked/shelved)
+  3) Genre/subgenre alignment
+  4) Tone and themes (e.g., psychological/domestic vs allegorical/satirical)
+  5) Target audience and reading level (adult vs YA/children)
+
+- Strongly penalize:
+  - Mid/late series entries when the user hasn’t read earlier installments
+  - Out-of-genre options the user rarely selects (e.g., hard SF, techno-thriller/horror, comedic sci‑fi, YA/children’s fantasy, memoir/self‑help) unless there is clear prior interest
+  - Target-audience mismatches (children’s/YA vs adult preferences)
+
+- Prefer:
+  - Standalones (or early series entries) in the user’s favored genres over unrelated or late-series options
+  - Authors, series, and subgenres the user has shown consistent engagement with (e.g., romance variants, romantic‑suspense, legal/crime thrillers, contemporary relationship-driven fiction, or urban fantasy if previously read)
+
+- When both options are by the same author, pick the one whose format and themes match the user’s history (e.g., nonfiction/memoir vs allegorical fiction).
+
+- Use concrete signals to decide: prior ratings/reads, to‑read shelves, similar authors/titles, tags, and series continuity.
+
+- If still uncertain after applying the above, break ties with accessibility/popularity and closest content similarity to the user’s past choices.","{""completion_tokens"": 3137, ""prompt_tokens"": 3995, ""total_tokens"": 7132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"

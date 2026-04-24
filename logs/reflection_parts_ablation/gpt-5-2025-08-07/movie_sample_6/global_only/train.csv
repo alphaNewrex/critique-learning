@@ -1,0 +1,701 @@
+,prompt,y_true,y_pred,responses,thinking_responses,usage,reflections,thinking_reflections,usage_reflections,summary,usage_summary
+0,"Is user 974 more likely to watch the movie ""Conquest of the Planet of the Apes (1972)"" or ""Husbands and Wives (1992)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 783, ""prompt_tokens"": 87, ""total_tokens"": 870, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 768, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Users are more likely to watch films that match their established genre and franchise affinities; sequels or related entries in a series they\u2019ve engaged with have higher selection likelihood. In general, content similarity (genre, tone, themes) and franchise continuity are stronger predictors of viewing than auteur-driven relationship dramas for users with sci-fi/action preferences.""}",,"{""completion_tokens"": 1253, ""prompt_tokens"": 178, ""total_tokens"": 1431, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1088, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions to improve pairwise choices for this user
+
+- Prioritize proven signals
+  - If you have observed interactions or a higher collaborative/predicted score for one item, pick it.
+  - Otherwise, select the title with the strongest match to the user’s established preferences below.
+
+- Strong positive matches (in descending strength)
+  - Classic Hollywood/Disney family musicals from the 1930s–1960s (e.g., Astaire/Rogers, Snow White, The Sound of Music, Aladdin).
+  - Holiday/family-friendly comedies (e.g., Christmas Vacation).
+  - 1970s–1980s mainstream action/disaster/thrillers (e.g., F/X, The Perfect Storm, Concorde: Airport ’79).
+  - Sci‑fi franchises the user engages with (Planet of the Apes, Star Wars); defer to family-musical favorites if in direct conflict.
+
+- Strong negatives (down-rank when competing with the above)
+  - Gritty/bleak arthouse or social-realist dramas; foreign-language titles; older foreign-language comedies.
+  - R‑rated adult character/political/historical dramas and Woody Allen–style relationship dramas when up against the user’s favored categories.
+  - Raunchy/buddy-comedy sequels.
+  - Slasher/supernatural horror from the 1990s–2000s when competing with preferred neo‑noir/crime or classic family picks. Exception: 1980s Stephen King–style horror (e.g., Firestarter) is acceptable.
+
+- Tie-breakers when signals are close
+  - Tone and rating: favor light/optimistic G/PG over bleak R‑rated.
+  - Language: favor English over non‑English.
+  - Era: prefer mid‑century classics or 1970s–1980s mainstream over 1990s–2010s outliers.
+  - Known talent: favor Astaire/Rogers musicals and Coen Brothers neo‑noir over mismatched alternatives.
+
+- Process discipline
+  - Don’t over‑weight recency or general popularity; align with this user’s genre/tone/era patterns and similar users’ behavior.
+  - If one option is in a liked franchise, prefer it unless the other is a top‑tier family/musical fit.
+  - Before returning the answer, double‑check that the index you output matches the movie you selected.","{""completion_tokens"": 3774, ""prompt_tokens"": 4278, ""total_tokens"": 8052, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3392, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+1,"Is user 974 more likely to watch the movie ""Sound of Music, The (1965)"" or ""Hotel Rwanda (2004)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 527, ""prompt_tokens"": 79, ""total_tokens"": 606, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 512, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""In general, recommendations are more accurate when they match a user\u2019s established preferences (genre, tone, era) and the behavior of similar users. Classic, broadly appealing musicals like The Sound of Music have a higher baseline watch likelihood for users who like musicals, while intense historical dramas like Hotel Rwanda are less likely to be chosen by users who avoid that tone.""}",,"{""completion_tokens"": 1540, ""prompt_tokens"": 170, ""total_tokens"": 1710, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1344, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions to improve pairwise choices for this user
+
+- Prioritize proven signals
+  - If you have observed interactions or a higher collaborative/predicted score for one item, pick it.
+  - Otherwise, select the title with the strongest match to the user’s established preferences below.
+
+- Strong positive matches (in descending strength)
+  - Classic Hollywood/Disney family musicals from the 1930s–1960s (e.g., Astaire/Rogers, Snow White, The Sound of Music, Aladdin).
+  - Holiday/family-friendly comedies (e.g., Christmas Vacation).
+  - 1970s–1980s mainstream action/disaster/thrillers (e.g., F/X, The Perfect Storm, Concorde: Airport ’79).
+  - Sci‑fi franchises the user engages with (Planet of the Apes, Star Wars); defer to family-musical favorites if in direct conflict.
+
+- Strong negatives (down-rank when competing with the above)
+  - Gritty/bleak arthouse or social-realist dramas; foreign-language titles; older foreign-language comedies.
+  - R‑rated adult character/political/historical dramas and Woody Allen–style relationship dramas when up against the user’s favored categories.
+  - Raunchy/buddy-comedy sequels.
+  - Slasher/supernatural horror from the 1990s–2000s when competing with preferred neo‑noir/crime or classic family picks. Exception: 1980s Stephen King–style horror (e.g., Firestarter) is acceptable.
+
+- Tie-breakers when signals are close
+  - Tone and rating: favor light/optimistic G/PG over bleak R‑rated.
+  - Language: favor English over non‑English.
+  - Era: prefer mid‑century classics or 1970s–1980s mainstream over 1990s–2010s outliers.
+  - Known talent: favor Astaire/Rogers musicals and Coen Brothers neo‑noir over mismatched alternatives.
+
+- Process discipline
+  - Don’t over‑weight recency or general popularity; align with this user’s genre/tone/era patterns and similar users’ behavior.
+  - If one option is in a liked franchise, prefer it unless the other is a top‑tier family/musical fit.
+  - Before returning the answer, double‑check that the index you output matches the movie you selected.","{""completion_tokens"": 3774, ""prompt_tokens"": 4278, ""total_tokens"": 8052, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3392, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+2,"Is user 974 more likely to watch the movie ""Of Mice and Men (1939)"" or ""Babes in Toyland (1961)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 847, ""prompt_tokens"": 82, ""total_tokens"": 929, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 832, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""When deciding between two movies, choose the one that better matches the user\u2019s historical preferences (genre, tone, era) and the preferences of similar users. Blending content features with collaborative filtering generally predicts that a 1960s Disney musical will be preferred over a 1930s dramatic adaptation by users with family-musical tendencies.""}",,"{""completion_tokens"": 1252, ""prompt_tokens"": 173, ""total_tokens"": 1425, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1088, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions to improve pairwise choices for this user
+
+- Prioritize proven signals
+  - If you have observed interactions or a higher collaborative/predicted score for one item, pick it.
+  - Otherwise, select the title with the strongest match to the user’s established preferences below.
+
+- Strong positive matches (in descending strength)
+  - Classic Hollywood/Disney family musicals from the 1930s–1960s (e.g., Astaire/Rogers, Snow White, The Sound of Music, Aladdin).
+  - Holiday/family-friendly comedies (e.g., Christmas Vacation).
+  - 1970s–1980s mainstream action/disaster/thrillers (e.g., F/X, The Perfect Storm, Concorde: Airport ’79).
+  - Sci‑fi franchises the user engages with (Planet of the Apes, Star Wars); defer to family-musical favorites if in direct conflict.
+
+- Strong negatives (down-rank when competing with the above)
+  - Gritty/bleak arthouse or social-realist dramas; foreign-language titles; older foreign-language comedies.
+  - R‑rated adult character/political/historical dramas and Woody Allen–style relationship dramas when up against the user’s favored categories.
+  - Raunchy/buddy-comedy sequels.
+  - Slasher/supernatural horror from the 1990s–2000s when competing with preferred neo‑noir/crime or classic family picks. Exception: 1980s Stephen King–style horror (e.g., Firestarter) is acceptable.
+
+- Tie-breakers when signals are close
+  - Tone and rating: favor light/optimistic G/PG over bleak R‑rated.
+  - Language: favor English over non‑English.
+  - Era: prefer mid‑century classics or 1970s–1980s mainstream over 1990s–2010s outliers.
+  - Known talent: favor Astaire/Rogers musicals and Coen Brothers neo‑noir over mismatched alternatives.
+
+- Process discipline
+  - Don’t over‑weight recency or general popularity; align with this user’s genre/tone/era patterns and similar users’ behavior.
+  - If one option is in a liked franchise, prefer it unless the other is a top‑tier family/musical fit.
+  - Before returning the answer, double‑check that the index you output matches the movie you selected.","{""completion_tokens"": 3774, ""prompt_tokens"": 4278, ""total_tokens"": 8052, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3392, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+3,"Is user 974 more likely to watch the movie ""Out of Towners, The (1970)"" or ""The Slipper and the Rose: The Story of Cinderella (1976)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 399, ""prompt_tokens"": 89, ""total_tokens"": 488, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 384, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Predictions should favor the option whose genres, themes, and tone best match the user\u2019s demonstrated preferences and past behavior. Users who prefer musicals/romance are more likely to choose a musical fairy\u2011tale over a non\u2011musical comedy; genre and tone similarity, along with historical affinity, are stronger indicators of watch likelihood than general popularity or release year.""}",,"{""completion_tokens"": 2033, ""prompt_tokens"": 180, ""total_tokens"": 2213, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1856, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions to improve pairwise choices for this user
+
+- Prioritize proven signals
+  - If you have observed interactions or a higher collaborative/predicted score for one item, pick it.
+  - Otherwise, select the title with the strongest match to the user’s established preferences below.
+
+- Strong positive matches (in descending strength)
+  - Classic Hollywood/Disney family musicals from the 1930s–1960s (e.g., Astaire/Rogers, Snow White, The Sound of Music, Aladdin).
+  - Holiday/family-friendly comedies (e.g., Christmas Vacation).
+  - 1970s–1980s mainstream action/disaster/thrillers (e.g., F/X, The Perfect Storm, Concorde: Airport ’79).
+  - Sci‑fi franchises the user engages with (Planet of the Apes, Star Wars); defer to family-musical favorites if in direct conflict.
+
+- Strong negatives (down-rank when competing with the above)
+  - Gritty/bleak arthouse or social-realist dramas; foreign-language titles; older foreign-language comedies.
+  - R‑rated adult character/political/historical dramas and Woody Allen–style relationship dramas when up against the user’s favored categories.
+  - Raunchy/buddy-comedy sequels.
+  - Slasher/supernatural horror from the 1990s–2000s when competing with preferred neo‑noir/crime or classic family picks. Exception: 1980s Stephen King–style horror (e.g., Firestarter) is acceptable.
+
+- Tie-breakers when signals are close
+  - Tone and rating: favor light/optimistic G/PG over bleak R‑rated.
+  - Language: favor English over non‑English.
+  - Era: prefer mid‑century classics or 1970s–1980s mainstream over 1990s–2010s outliers.
+  - Known talent: favor Astaire/Rogers musicals and Coen Brothers neo‑noir over mismatched alternatives.
+
+- Process discipline
+  - Don’t over‑weight recency or general popularity; align with this user’s genre/tone/era patterns and similar users’ behavior.
+  - If one option is in a liked franchise, prefer it unless the other is a top‑tier family/musical fit.
+  - Before returning the answer, double‑check that the index you output matches the movie you selected.","{""completion_tokens"": 3774, ""prompt_tokens"": 4278, ""total_tokens"": 8052, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3392, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+4,"Is user 974 more likely to watch the movie ""Perfect Storm, The (2000)"" or ""Little Women (1994)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 463, ""prompt_tokens"": 78, ""total_tokens"": 541, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 448, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": 0, ""reason"": ""In recommendation tasks, alignment with a user\u2019s established genre, tone, and similarity-to-liked-items is a strong predictor of choice. Viewers who prefer contemporary, high-intensity disaster dramas are generally more likely to select The Perfect Storm over a period family drama like Little Women.""}",,"{""completion_tokens"": 1352, ""prompt_tokens"": 169, ""total_tokens"": 1521, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1216, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions to improve pairwise choices for this user
+
+- Prioritize proven signals
+  - If you have observed interactions or a higher collaborative/predicted score for one item, pick it.
+  - Otherwise, select the title with the strongest match to the user’s established preferences below.
+
+- Strong positive matches (in descending strength)
+  - Classic Hollywood/Disney family musicals from the 1930s–1960s (e.g., Astaire/Rogers, Snow White, The Sound of Music, Aladdin).
+  - Holiday/family-friendly comedies (e.g., Christmas Vacation).
+  - 1970s–1980s mainstream action/disaster/thrillers (e.g., F/X, The Perfect Storm, Concorde: Airport ’79).
+  - Sci‑fi franchises the user engages with (Planet of the Apes, Star Wars); defer to family-musical favorites if in direct conflict.
+
+- Strong negatives (down-rank when competing with the above)
+  - Gritty/bleak arthouse or social-realist dramas; foreign-language titles; older foreign-language comedies.
+  - R‑rated adult character/political/historical dramas and Woody Allen–style relationship dramas when up against the user’s favored categories.
+  - Raunchy/buddy-comedy sequels.
+  - Slasher/supernatural horror from the 1990s–2000s when competing with preferred neo‑noir/crime or classic family picks. Exception: 1980s Stephen King–style horror (e.g., Firestarter) is acceptable.
+
+- Tie-breakers when signals are close
+  - Tone and rating: favor light/optimistic G/PG over bleak R‑rated.
+  - Language: favor English over non‑English.
+  - Era: prefer mid‑century classics or 1970s–1980s mainstream over 1990s–2010s outliers.
+  - Known talent: favor Astaire/Rogers musicals and Coen Brothers neo‑noir over mismatched alternatives.
+
+- Process discipline
+  - Don’t over‑weight recency or general popularity; align with this user’s genre/tone/era patterns and similar users’ behavior.
+  - If one option is in a liked franchise, prefer it unless the other is a top‑tier family/musical fit.
+  - Before returning the answer, double‑check that the index you output matches the movie you selected.","{""completion_tokens"": 3774, ""prompt_tokens"": 4278, ""total_tokens"": 8052, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3392, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+5,"Is user 974 more likely to watch the movie ""Breaker Morant (1980)"" or ""Bird on a Wire (1990)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 271, ""prompt_tokens"": 79, ""total_tokens"": 350, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 256, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Generally, recommender systems favor mainstream, high-overlap genres (like action-comedy with well-known stars) over niche historical dramas. Collaborative filtering and content similarity both tend to yield higher watch probabilities for broadly popular, genre-aligned titles.""}",,"{""completion_tokens"": 1032, ""prompt_tokens"": 170, ""total_tokens"": 1202, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 896, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions to improve pairwise choices for this user
+
+- Prioritize proven signals
+  - If you have observed interactions or a higher collaborative/predicted score for one item, pick it.
+  - Otherwise, select the title with the strongest match to the user’s established preferences below.
+
+- Strong positive matches (in descending strength)
+  - Classic Hollywood/Disney family musicals from the 1930s–1960s (e.g., Astaire/Rogers, Snow White, The Sound of Music, Aladdin).
+  - Holiday/family-friendly comedies (e.g., Christmas Vacation).
+  - 1970s–1980s mainstream action/disaster/thrillers (e.g., F/X, The Perfect Storm, Concorde: Airport ’79).
+  - Sci‑fi franchises the user engages with (Planet of the Apes, Star Wars); defer to family-musical favorites if in direct conflict.
+
+- Strong negatives (down-rank when competing with the above)
+  - Gritty/bleak arthouse or social-realist dramas; foreign-language titles; older foreign-language comedies.
+  - R‑rated adult character/political/historical dramas and Woody Allen–style relationship dramas when up against the user’s favored categories.
+  - Raunchy/buddy-comedy sequels.
+  - Slasher/supernatural horror from the 1990s–2000s when competing with preferred neo‑noir/crime or classic family picks. Exception: 1980s Stephen King–style horror (e.g., Firestarter) is acceptable.
+
+- Tie-breakers when signals are close
+  - Tone and rating: favor light/optimistic G/PG over bleak R‑rated.
+  - Language: favor English over non‑English.
+  - Era: prefer mid‑century classics or 1970s–1980s mainstream over 1990s–2010s outliers.
+  - Known talent: favor Astaire/Rogers musicals and Coen Brothers neo‑noir over mismatched alternatives.
+
+- Process discipline
+  - Don’t over‑weight recency or general popularity; align with this user’s genre/tone/era patterns and similar users’ behavior.
+  - If one option is in a liked franchise, prefer it unless the other is a top‑tier family/musical fit.
+  - Before returning the answer, double‑check that the index you output matches the movie you selected.","{""completion_tokens"": 3774, ""prompt_tokens"": 4278, ""total_tokens"": 8052, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3392, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+6,"Is user 974 more likely to watch the movie ""F/X (1986)"" or ""Dead Zone, The (1983)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 527, ""prompt_tokens"": 78, ""total_tokens"": 605, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 512, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""When choosing between two movies for a specific user, the correct choice is the one that better aligns with the user\u2019s historical preferences and higher predicted relevance (e.g., by genre/subgenre, tone, pacing, era, and prior interactions). Models should prioritize the option whose attributes and learned relevance score more closely match the user\u2019s established viewing pattern.""}",,"{""completion_tokens"": 1205, ""prompt_tokens"": 169, ""total_tokens"": 1374, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1024, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions to improve pairwise choices for this user
+
+- Prioritize proven signals
+  - If you have observed interactions or a higher collaborative/predicted score for one item, pick it.
+  - Otherwise, select the title with the strongest match to the user’s established preferences below.
+
+- Strong positive matches (in descending strength)
+  - Classic Hollywood/Disney family musicals from the 1930s–1960s (e.g., Astaire/Rogers, Snow White, The Sound of Music, Aladdin).
+  - Holiday/family-friendly comedies (e.g., Christmas Vacation).
+  - 1970s–1980s mainstream action/disaster/thrillers (e.g., F/X, The Perfect Storm, Concorde: Airport ’79).
+  - Sci‑fi franchises the user engages with (Planet of the Apes, Star Wars); defer to family-musical favorites if in direct conflict.
+
+- Strong negatives (down-rank when competing with the above)
+  - Gritty/bleak arthouse or social-realist dramas; foreign-language titles; older foreign-language comedies.
+  - R‑rated adult character/political/historical dramas and Woody Allen–style relationship dramas when up against the user’s favored categories.
+  - Raunchy/buddy-comedy sequels.
+  - Slasher/supernatural horror from the 1990s–2000s when competing with preferred neo‑noir/crime or classic family picks. Exception: 1980s Stephen King–style horror (e.g., Firestarter) is acceptable.
+
+- Tie-breakers when signals are close
+  - Tone and rating: favor light/optimistic G/PG over bleak R‑rated.
+  - Language: favor English over non‑English.
+  - Era: prefer mid‑century classics or 1970s–1980s mainstream over 1990s–2010s outliers.
+  - Known talent: favor Astaire/Rogers musicals and Coen Brothers neo‑noir over mismatched alternatives.
+
+- Process discipline
+  - Don’t over‑weight recency or general popularity; align with this user’s genre/tone/era patterns and similar users’ behavior.
+  - If one option is in a liked franchise, prefer it unless the other is a top‑tier family/musical fit.
+  - Before returning the answer, double‑check that the index you output matches the movie you selected.","{""completion_tokens"": 3774, ""prompt_tokens"": 4278, ""total_tokens"": 8052, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3392, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+7,"Is user 974 more likely to watch the movie ""Princess Diaries 2: Royal Engagement, The (2004)"" or ""Doctor Dolittle (1967)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 463, ""prompt_tokens"": 84, ""total_tokens"": 547, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 448, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""In pairwise recommendation evaluations, the correct choice is the item with observed user engagement (watch, click, or higher rating) in the dataset. Empirical interactions take precedence over guesses based on genre, era, or popularity, ensuring the selection reflects demonstrated user preference.""}",,"{""completion_tokens"": 1038, ""prompt_tokens"": 175, ""total_tokens"": 1213, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 896, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions to improve pairwise choices for this user
+
+- Prioritize proven signals
+  - If you have observed interactions or a higher collaborative/predicted score for one item, pick it.
+  - Otherwise, select the title with the strongest match to the user’s established preferences below.
+
+- Strong positive matches (in descending strength)
+  - Classic Hollywood/Disney family musicals from the 1930s–1960s (e.g., Astaire/Rogers, Snow White, The Sound of Music, Aladdin).
+  - Holiday/family-friendly comedies (e.g., Christmas Vacation).
+  - 1970s–1980s mainstream action/disaster/thrillers (e.g., F/X, The Perfect Storm, Concorde: Airport ’79).
+  - Sci‑fi franchises the user engages with (Planet of the Apes, Star Wars); defer to family-musical favorites if in direct conflict.
+
+- Strong negatives (down-rank when competing with the above)
+  - Gritty/bleak arthouse or social-realist dramas; foreign-language titles; older foreign-language comedies.
+  - R‑rated adult character/political/historical dramas and Woody Allen–style relationship dramas when up against the user’s favored categories.
+  - Raunchy/buddy-comedy sequels.
+  - Slasher/supernatural horror from the 1990s–2000s when competing with preferred neo‑noir/crime or classic family picks. Exception: 1980s Stephen King–style horror (e.g., Firestarter) is acceptable.
+
+- Tie-breakers when signals are close
+  - Tone and rating: favor light/optimistic G/PG over bleak R‑rated.
+  - Language: favor English over non‑English.
+  - Era: prefer mid‑century classics or 1970s–1980s mainstream over 1990s–2010s outliers.
+  - Known talent: favor Astaire/Rogers musicals and Coen Brothers neo‑noir over mismatched alternatives.
+
+- Process discipline
+  - Don’t over‑weight recency or general popularity; align with this user’s genre/tone/era patterns and similar users’ behavior.
+  - If one option is in a liked franchise, prefer it unless the other is a top‑tier family/musical fit.
+  - Before returning the answer, double‑check that the index you output matches the movie you selected.","{""completion_tokens"": 3774, ""prompt_tokens"": 4278, ""total_tokens"": 8052, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3392, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+8,"Is user 974 more likely to watch the movie ""Pete's Dragon (1977)"" or ""Rise of the Planet of the Apes (2011)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 335, ""prompt_tokens"": 83, ""total_tokens"": 418, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 320, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": 0, ""reason"": ""A user is more likely to watch the option that matches their established preferences in genre, tone, and era. When a profile favors older family films, a family-oriented classic will generally be chosen over a contemporary sci-fi reboot.""}",,"{""completion_tokens"": 1549, ""prompt_tokens"": 174, ""total_tokens"": 1723, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1408, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions to improve pairwise choices for this user
+
+- Prioritize proven signals
+  - If you have observed interactions or a higher collaborative/predicted score for one item, pick it.
+  - Otherwise, select the title with the strongest match to the user’s established preferences below.
+
+- Strong positive matches (in descending strength)
+  - Classic Hollywood/Disney family musicals from the 1930s–1960s (e.g., Astaire/Rogers, Snow White, The Sound of Music, Aladdin).
+  - Holiday/family-friendly comedies (e.g., Christmas Vacation).
+  - 1970s–1980s mainstream action/disaster/thrillers (e.g., F/X, The Perfect Storm, Concorde: Airport ’79).
+  - Sci‑fi franchises the user engages with (Planet of the Apes, Star Wars); defer to family-musical favorites if in direct conflict.
+
+- Strong negatives (down-rank when competing with the above)
+  - Gritty/bleak arthouse or social-realist dramas; foreign-language titles; older foreign-language comedies.
+  - R‑rated adult character/political/historical dramas and Woody Allen–style relationship dramas when up against the user’s favored categories.
+  - Raunchy/buddy-comedy sequels.
+  - Slasher/supernatural horror from the 1990s–2000s when competing with preferred neo‑noir/crime or classic family picks. Exception: 1980s Stephen King–style horror (e.g., Firestarter) is acceptable.
+
+- Tie-breakers when signals are close
+  - Tone and rating: favor light/optimistic G/PG over bleak R‑rated.
+  - Language: favor English over non‑English.
+  - Era: prefer mid‑century classics or 1970s–1980s mainstream over 1990s–2010s outliers.
+  - Known talent: favor Astaire/Rogers musicals and Coen Brothers neo‑noir over mismatched alternatives.
+
+- Process discipline
+  - Don’t over‑weight recency or general popularity; align with this user’s genre/tone/era patterns and similar users’ behavior.
+  - If one option is in a liked franchise, prefer it unless the other is a top‑tier family/musical fit.
+  - Before returning the answer, double‑check that the index you output matches the movie you selected.","{""completion_tokens"": 3774, ""prompt_tokens"": 4278, ""total_tokens"": 8052, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3392, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+9,"Is user 974 more likely to watch the movie ""Shall We Dance (1937)"" or ""Naked (1993)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 399, ""prompt_tokens"": 78, ""total_tokens"": 477, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 384, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Users are more likely to watch movies that match their established preferences (genre, era, tone, cast). Recommender principles (content similarity and collaborative filtering) predict higher likelihood for items similar to past positives and lower for mismatched outliers; thus a classic musical aligned with prior likes is preferred over a grim arthouse drama.""}",,"{""completion_tokens"": 1378, ""prompt_tokens"": 169, ""total_tokens"": 1547, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1216, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions to improve pairwise choices for this user
+
+- Prioritize proven signals
+  - If you have observed interactions or a higher collaborative/predicted score for one item, pick it.
+  - Otherwise, select the title with the strongest match to the user’s established preferences below.
+
+- Strong positive matches (in descending strength)
+  - Classic Hollywood/Disney family musicals from the 1930s–1960s (e.g., Astaire/Rogers, Snow White, The Sound of Music, Aladdin).
+  - Holiday/family-friendly comedies (e.g., Christmas Vacation).
+  - 1970s–1980s mainstream action/disaster/thrillers (e.g., F/X, The Perfect Storm, Concorde: Airport ’79).
+  - Sci‑fi franchises the user engages with (Planet of the Apes, Star Wars); defer to family-musical favorites if in direct conflict.
+
+- Strong negatives (down-rank when competing with the above)
+  - Gritty/bleak arthouse or social-realist dramas; foreign-language titles; older foreign-language comedies.
+  - R‑rated adult character/political/historical dramas and Woody Allen–style relationship dramas when up against the user’s favored categories.
+  - Raunchy/buddy-comedy sequels.
+  - Slasher/supernatural horror from the 1990s–2000s when competing with preferred neo‑noir/crime or classic family picks. Exception: 1980s Stephen King–style horror (e.g., Firestarter) is acceptable.
+
+- Tie-breakers when signals are close
+  - Tone and rating: favor light/optimistic G/PG over bleak R‑rated.
+  - Language: favor English over non‑English.
+  - Era: prefer mid‑century classics or 1970s–1980s mainstream over 1990s–2010s outliers.
+  - Known talent: favor Astaire/Rogers musicals and Coen Brothers neo‑noir over mismatched alternatives.
+
+- Process discipline
+  - Don’t over‑weight recency or general popularity; align with this user’s genre/tone/era patterns and similar users’ behavior.
+  - If one option is in a liked franchise, prefer it unless the other is a top‑tier family/musical fit.
+  - Before returning the answer, double‑check that the index you output matches the movie you selected.","{""completion_tokens"": 3774, ""prompt_tokens"": 4278, ""total_tokens"": 8052, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3392, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+10,"Is user 974 more likely to watch the movie ""Sound of Music, The (1965)"" or ""First Knight (1995)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 335, ""prompt_tokens"": 79, ""total_tokens"": 414, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 320, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Recommendations prioritize titles that match a user\u2019s demonstrated genre/era preferences and those liked by similar users. When collaborative filtering shows stronger similarity and higher expected rating for one option, that option is more likely to be chosen over a less-aligned alternative.""}",,"{""completion_tokens"": 1171, ""prompt_tokens"": 170, ""total_tokens"": 1341, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1024, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions to improve pairwise choices for this user
+
+- Prioritize proven signals
+  - If you have observed interactions or a higher collaborative/predicted score for one item, pick it.
+  - Otherwise, select the title with the strongest match to the user’s established preferences below.
+
+- Strong positive matches (in descending strength)
+  - Classic Hollywood/Disney family musicals from the 1930s–1960s (e.g., Astaire/Rogers, Snow White, The Sound of Music, Aladdin).
+  - Holiday/family-friendly comedies (e.g., Christmas Vacation).
+  - 1970s–1980s mainstream action/disaster/thrillers (e.g., F/X, The Perfect Storm, Concorde: Airport ’79).
+  - Sci‑fi franchises the user engages with (Planet of the Apes, Star Wars); defer to family-musical favorites if in direct conflict.
+
+- Strong negatives (down-rank when competing with the above)
+  - Gritty/bleak arthouse or social-realist dramas; foreign-language titles; older foreign-language comedies.
+  - R‑rated adult character/political/historical dramas and Woody Allen–style relationship dramas when up against the user’s favored categories.
+  - Raunchy/buddy-comedy sequels.
+  - Slasher/supernatural horror from the 1990s–2000s when competing with preferred neo‑noir/crime or classic family picks. Exception: 1980s Stephen King–style horror (e.g., Firestarter) is acceptable.
+
+- Tie-breakers when signals are close
+  - Tone and rating: favor light/optimistic G/PG over bleak R‑rated.
+  - Language: favor English over non‑English.
+  - Era: prefer mid‑century classics or 1970s–1980s mainstream over 1990s–2010s outliers.
+  - Known talent: favor Astaire/Rogers musicals and Coen Brothers neo‑noir over mismatched alternatives.
+
+- Process discipline
+  - Don’t over‑weight recency or general popularity; align with this user’s genre/tone/era patterns and similar users’ behavior.
+  - If one option is in a liked franchise, prefer it unless the other is a top‑tier family/musical fit.
+  - Before returning the answer, double‑check that the index you output matches the movie you selected.","{""completion_tokens"": 3774, ""prompt_tokens"": 4278, ""total_tokens"": 8052, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3392, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+11,"Is user 974 more likely to watch the movie ""Star Trek V: The Final Frontier (1989)"" or ""Christmas Vacation (National Lampoon's Christmas Vacation) (1989)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 399, ""prompt_tokens"": 89, ""total_tokens"": 488, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 384, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Users are more likely to watch movies that align with their demonstrated genre and franchise preferences and with patterns from similar users. Widely liked, rewatchable holiday comedies tend to be chosen by comedy\u2011leaning users, whereas a weaker\u2011received sci\u2011fi sequel like Star Trek V is less likely for them.""}",,"{""completion_tokens"": 1042, ""prompt_tokens"": 180, ""total_tokens"": 1222, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 896, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions to improve pairwise choices for this user
+
+- Prioritize proven signals
+  - If you have observed interactions or a higher collaborative/predicted score for one item, pick it.
+  - Otherwise, select the title with the strongest match to the user’s established preferences below.
+
+- Strong positive matches (in descending strength)
+  - Classic Hollywood/Disney family musicals from the 1930s–1960s (e.g., Astaire/Rogers, Snow White, The Sound of Music, Aladdin).
+  - Holiday/family-friendly comedies (e.g., Christmas Vacation).
+  - 1970s–1980s mainstream action/disaster/thrillers (e.g., F/X, The Perfect Storm, Concorde: Airport ’79).
+  - Sci‑fi franchises the user engages with (Planet of the Apes, Star Wars); defer to family-musical favorites if in direct conflict.
+
+- Strong negatives (down-rank when competing with the above)
+  - Gritty/bleak arthouse or social-realist dramas; foreign-language titles; older foreign-language comedies.
+  - R‑rated adult character/political/historical dramas and Woody Allen–style relationship dramas when up against the user’s favored categories.
+  - Raunchy/buddy-comedy sequels.
+  - Slasher/supernatural horror from the 1990s–2000s when competing with preferred neo‑noir/crime or classic family picks. Exception: 1980s Stephen King–style horror (e.g., Firestarter) is acceptable.
+
+- Tie-breakers when signals are close
+  - Tone and rating: favor light/optimistic G/PG over bleak R‑rated.
+  - Language: favor English over non‑English.
+  - Era: prefer mid‑century classics or 1970s–1980s mainstream over 1990s–2010s outliers.
+  - Known talent: favor Astaire/Rogers musicals and Coen Brothers neo‑noir over mismatched alternatives.
+
+- Process discipline
+  - Don’t over‑weight recency or general popularity; align with this user’s genre/tone/era patterns and similar users’ behavior.
+  - If one option is in a liked franchise, prefer it unless the other is a top‑tier family/musical fit.
+  - Before returning the answer, double‑check that the index you output matches the movie you selected.","{""completion_tokens"": 3774, ""prompt_tokens"": 4278, ""total_tokens"": 8052, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3392, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+12,"Is user 974 more likely to watch the movie ""Adventures of Priscilla, Queen of the Desert, The (1994)"" or ""Perfect Storm, The (2000)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 591, ""prompt_tokens"": 89, ""total_tokens"": 680, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 576, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Recommender systems select the item with the higher predicted score, which is derived from collaborative filtering and content signals (e.g., genre, tone, era). When a user\u2019s past behavior and similar users align more with one film, that film is deemed more likely to be watched.""}",,"{""completion_tokens"": 1104, ""prompt_tokens"": 180, ""total_tokens"": 1284, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 960, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions to improve pairwise choices for this user
+
+- Prioritize proven signals
+  - If you have observed interactions or a higher collaborative/predicted score for one item, pick it.
+  - Otherwise, select the title with the strongest match to the user’s established preferences below.
+
+- Strong positive matches (in descending strength)
+  - Classic Hollywood/Disney family musicals from the 1930s–1960s (e.g., Astaire/Rogers, Snow White, The Sound of Music, Aladdin).
+  - Holiday/family-friendly comedies (e.g., Christmas Vacation).
+  - 1970s–1980s mainstream action/disaster/thrillers (e.g., F/X, The Perfect Storm, Concorde: Airport ’79).
+  - Sci‑fi franchises the user engages with (Planet of the Apes, Star Wars); defer to family-musical favorites if in direct conflict.
+
+- Strong negatives (down-rank when competing with the above)
+  - Gritty/bleak arthouse or social-realist dramas; foreign-language titles; older foreign-language comedies.
+  - R‑rated adult character/political/historical dramas and Woody Allen–style relationship dramas when up against the user’s favored categories.
+  - Raunchy/buddy-comedy sequels.
+  - Slasher/supernatural horror from the 1990s–2000s when competing with preferred neo‑noir/crime or classic family picks. Exception: 1980s Stephen King–style horror (e.g., Firestarter) is acceptable.
+
+- Tie-breakers when signals are close
+  - Tone and rating: favor light/optimistic G/PG over bleak R‑rated.
+  - Language: favor English over non‑English.
+  - Era: prefer mid‑century classics or 1970s–1980s mainstream over 1990s–2010s outliers.
+  - Known talent: favor Astaire/Rogers musicals and Coen Brothers neo‑noir over mismatched alternatives.
+
+- Process discipline
+  - Don’t over‑weight recency or general popularity; align with this user’s genre/tone/era patterns and similar users’ behavior.
+  - If one option is in a liked franchise, prefer it unless the other is a top‑tier family/musical fit.
+  - Before returning the answer, double‑check that the index you output matches the movie you selected.","{""completion_tokens"": 3774, ""prompt_tokens"": 4278, ""total_tokens"": 8052, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3392, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+13,"Is user 974 more likely to watch the movie ""Clueless (1995)"" or ""Snow White and the Seven Dwarfs (1937)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 975, ""prompt_tokens"": 82, ""total_tokens"": 1057, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 960, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""When estimating which of two movies a user is more likely to watch, the better choice is the one that aligns with the user\u2019s historical preferences and similar users\u2019 behavior. Users who show affinity for classic, G-rated animated family musicals are more likely to choose Snow White over a 1990s teen comedy like Clueless; collaborative- and content-based signals both point to the former.""}",,"{""completion_tokens"": 1636, ""prompt_tokens"": 173, ""total_tokens"": 1809, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1472, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions to improve pairwise choices for this user
+
+- Prioritize proven signals
+  - If you have observed interactions or a higher collaborative/predicted score for one item, pick it.
+  - Otherwise, select the title with the strongest match to the user’s established preferences below.
+
+- Strong positive matches (in descending strength)
+  - Classic Hollywood/Disney family musicals from the 1930s–1960s (e.g., Astaire/Rogers, Snow White, The Sound of Music, Aladdin).
+  - Holiday/family-friendly comedies (e.g., Christmas Vacation).
+  - 1970s–1980s mainstream action/disaster/thrillers (e.g., F/X, The Perfect Storm, Concorde: Airport ’79).
+  - Sci‑fi franchises the user engages with (Planet of the Apes, Star Wars); defer to family-musical favorites if in direct conflict.
+
+- Strong negatives (down-rank when competing with the above)
+  - Gritty/bleak arthouse or social-realist dramas; foreign-language titles; older foreign-language comedies.
+  - R‑rated adult character/political/historical dramas and Woody Allen–style relationship dramas when up against the user’s favored categories.
+  - Raunchy/buddy-comedy sequels.
+  - Slasher/supernatural horror from the 1990s–2000s when competing with preferred neo‑noir/crime or classic family picks. Exception: 1980s Stephen King–style horror (e.g., Firestarter) is acceptable.
+
+- Tie-breakers when signals are close
+  - Tone and rating: favor light/optimistic G/PG over bleak R‑rated.
+  - Language: favor English over non‑English.
+  - Era: prefer mid‑century classics or 1970s–1980s mainstream over 1990s–2010s outliers.
+  - Known talent: favor Astaire/Rogers musicals and Coen Brothers neo‑noir over mismatched alternatives.
+
+- Process discipline
+  - Don’t over‑weight recency or general popularity; align with this user’s genre/tone/era patterns and similar users’ behavior.
+  - If one option is in a liked franchise, prefer it unless the other is a top‑tier family/musical fit.
+  - Before returning the answer, double‑check that the index you output matches the movie you selected.","{""completion_tokens"": 3774, ""prompt_tokens"": 4278, ""total_tokens"": 8052, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3392, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+14,"Is user 974 more likely to watch the movie ""Good Will Hunting (1997)"" or ""Aladdin (1992)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 975, ""prompt_tokens"": 77, ""total_tokens"": 1052, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 960, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Users are more likely to watch movies that align with their historical preferences in genre, tone, and rating. Collaborative filtering amplifies items co-watched by similar users, which strongly benefits popular Disney animations among audiences who like that category. Content-based similarity (animation, family, musical) and MPAA rating alignment generally increase watch likelihood, whereas mismatched genres (e.g., adult dramas) lower it.""}",,"{""completion_tokens"": 1036, ""prompt_tokens"": 168, ""total_tokens"": 1204, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 832, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions to improve pairwise choices for this user
+
+- Prioritize proven signals
+  - If you have observed interactions or a higher collaborative/predicted score for one item, pick it.
+  - Otherwise, select the title with the strongest match to the user’s established preferences below.
+
+- Strong positive matches (in descending strength)
+  - Classic Hollywood/Disney family musicals from the 1930s–1960s (e.g., Astaire/Rogers, Snow White, The Sound of Music, Aladdin).
+  - Holiday/family-friendly comedies (e.g., Christmas Vacation).
+  - 1970s–1980s mainstream action/disaster/thrillers (e.g., F/X, The Perfect Storm, Concorde: Airport ’79).
+  - Sci‑fi franchises the user engages with (Planet of the Apes, Star Wars); defer to family-musical favorites if in direct conflict.
+
+- Strong negatives (down-rank when competing with the above)
+  - Gritty/bleak arthouse or social-realist dramas; foreign-language titles; older foreign-language comedies.
+  - R‑rated adult character/political/historical dramas and Woody Allen–style relationship dramas when up against the user’s favored categories.
+  - Raunchy/buddy-comedy sequels.
+  - Slasher/supernatural horror from the 1990s–2000s when competing with preferred neo‑noir/crime or classic family picks. Exception: 1980s Stephen King–style horror (e.g., Firestarter) is acceptable.
+
+- Tie-breakers when signals are close
+  - Tone and rating: favor light/optimistic G/PG over bleak R‑rated.
+  - Language: favor English over non‑English.
+  - Era: prefer mid‑century classics or 1970s–1980s mainstream over 1990s–2010s outliers.
+  - Known talent: favor Astaire/Rogers musicals and Coen Brothers neo‑noir over mismatched alternatives.
+
+- Process discipline
+  - Don’t over‑weight recency or general popularity; align with this user’s genre/tone/era patterns and similar users’ behavior.
+  - If one option is in a liked franchise, prefer it unless the other is a top‑tier family/musical fit.
+  - Before returning the answer, double‑check that the index you output matches the movie you selected.","{""completion_tokens"": 3774, ""prompt_tokens"": 4278, ""total_tokens"": 8052, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3392, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+15,"Is user 974 more likely to watch the movie ""Rocky Horror Picture Show, The (1975)"" or ""Limitless (2011)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 655, ""prompt_tokens"": 81, ""total_tokens"": 736, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 640, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Users tend to choose items that match their established tastes (genre, tone, and era) and what similar users enjoy. In recommendation settings, both content similarity and collaborative filtering prioritize titles that align with a user\u2019s historical preferences over less-aligned alternatives, regardless of newer release dates.""}",,"{""completion_tokens"": 1494, ""prompt_tokens"": 172, ""total_tokens"": 1666, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1344, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions to improve pairwise choices for this user
+
+- Prioritize proven signals
+  - If you have observed interactions or a higher collaborative/predicted score for one item, pick it.
+  - Otherwise, select the title with the strongest match to the user’s established preferences below.
+
+- Strong positive matches (in descending strength)
+  - Classic Hollywood/Disney family musicals from the 1930s–1960s (e.g., Astaire/Rogers, Snow White, The Sound of Music, Aladdin).
+  - Holiday/family-friendly comedies (e.g., Christmas Vacation).
+  - 1970s–1980s mainstream action/disaster/thrillers (e.g., F/X, The Perfect Storm, Concorde: Airport ’79).
+  - Sci‑fi franchises the user engages with (Planet of the Apes, Star Wars); defer to family-musical favorites if in direct conflict.
+
+- Strong negatives (down-rank when competing with the above)
+  - Gritty/bleak arthouse or social-realist dramas; foreign-language titles; older foreign-language comedies.
+  - R‑rated adult character/political/historical dramas and Woody Allen–style relationship dramas when up against the user’s favored categories.
+  - Raunchy/buddy-comedy sequels.
+  - Slasher/supernatural horror from the 1990s–2000s when competing with preferred neo‑noir/crime or classic family picks. Exception: 1980s Stephen King–style horror (e.g., Firestarter) is acceptable.
+
+- Tie-breakers when signals are close
+  - Tone and rating: favor light/optimistic G/PG over bleak R‑rated.
+  - Language: favor English over non‑English.
+  - Era: prefer mid‑century classics or 1970s–1980s mainstream over 1990s–2010s outliers.
+  - Known talent: favor Astaire/Rogers musicals and Coen Brothers neo‑noir over mismatched alternatives.
+
+- Process discipline
+  - Don’t over‑weight recency or general popularity; align with this user’s genre/tone/era patterns and similar users’ behavior.
+  - If one option is in a liked franchise, prefer it unless the other is a top‑tier family/musical fit.
+  - Before returning the answer, double‑check that the index you output matches the movie you selected.","{""completion_tokens"": 3774, ""prompt_tokens"": 4278, ""total_tokens"": 8052, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3392, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+16,"Is user 974 more likely to watch the movie ""Star Wars: Episode I - The Phantom Menace (1999)"" or ""Schindler's List (1993)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 463, ""prompt_tokens"": 87, ""total_tokens"": 550, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 448, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Users who show preferences for sci\u2011fi/action and established franchises are generally more likely to watch blockbuster franchise entries than heavy historical dramas; models that leverage genre affinity, franchise effects, and popularity typically rank such franchise titles higher in watch likelihood.""}",,"{""completion_tokens"": 1141, ""prompt_tokens"": 178, ""total_tokens"": 1319, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1024, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions to improve pairwise choices for this user
+
+- Prioritize proven signals
+  - If you have observed interactions or a higher collaborative/predicted score for one item, pick it.
+  - Otherwise, select the title with the strongest match to the user’s established preferences below.
+
+- Strong positive matches (in descending strength)
+  - Classic Hollywood/Disney family musicals from the 1930s–1960s (e.g., Astaire/Rogers, Snow White, The Sound of Music, Aladdin).
+  - Holiday/family-friendly comedies (e.g., Christmas Vacation).
+  - 1970s–1980s mainstream action/disaster/thrillers (e.g., F/X, The Perfect Storm, Concorde: Airport ’79).
+  - Sci‑fi franchises the user engages with (Planet of the Apes, Star Wars); defer to family-musical favorites if in direct conflict.
+
+- Strong negatives (down-rank when competing with the above)
+  - Gritty/bleak arthouse or social-realist dramas; foreign-language titles; older foreign-language comedies.
+  - R‑rated adult character/political/historical dramas and Woody Allen–style relationship dramas when up against the user’s favored categories.
+  - Raunchy/buddy-comedy sequels.
+  - Slasher/supernatural horror from the 1990s–2000s when competing with preferred neo‑noir/crime or classic family picks. Exception: 1980s Stephen King–style horror (e.g., Firestarter) is acceptable.
+
+- Tie-breakers when signals are close
+  - Tone and rating: favor light/optimistic G/PG over bleak R‑rated.
+  - Language: favor English over non‑English.
+  - Era: prefer mid‑century classics or 1970s–1980s mainstream over 1990s–2010s outliers.
+  - Known talent: favor Astaire/Rogers musicals and Coen Brothers neo‑noir over mismatched alternatives.
+
+- Process discipline
+  - Don’t over‑weight recency or general popularity; align with this user’s genre/tone/era patterns and similar users’ behavior.
+  - If one option is in a liked franchise, prefer it unless the other is a top‑tier family/musical fit.
+  - Before returning the answer, double‑check that the index you output matches the movie you selected.","{""completion_tokens"": 3774, ""prompt_tokens"": 4278, ""total_tokens"": 8052, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3392, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+17,"Is user 974 more likely to watch the movie ""Holiday Inn (1942)"" or ""Murder by Numbers (2002)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 399, ""prompt_tokens"": 78, ""total_tokens"": 477, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 384, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""In recommender settings, the item that aligns with a user\u2019s demonstrated preferences (genre, era, tone, cast/style) is more likely to be chosen than a dissimilar option. Both collaborative filtering and content-based signals prioritize matches to established taste over recency, so the classic film is the more probable choice when the user prefers classics.""}",,"{""completion_tokens"": 1378, ""prompt_tokens"": 169, ""total_tokens"": 1547, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1216, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions to improve pairwise choices for this user
+
+- Prioritize proven signals
+  - If you have observed interactions or a higher collaborative/predicted score for one item, pick it.
+  - Otherwise, select the title with the strongest match to the user’s established preferences below.
+
+- Strong positive matches (in descending strength)
+  - Classic Hollywood/Disney family musicals from the 1930s–1960s (e.g., Astaire/Rogers, Snow White, The Sound of Music, Aladdin).
+  - Holiday/family-friendly comedies (e.g., Christmas Vacation).
+  - 1970s–1980s mainstream action/disaster/thrillers (e.g., F/X, The Perfect Storm, Concorde: Airport ’79).
+  - Sci‑fi franchises the user engages with (Planet of the Apes, Star Wars); defer to family-musical favorites if in direct conflict.
+
+- Strong negatives (down-rank when competing with the above)
+  - Gritty/bleak arthouse or social-realist dramas; foreign-language titles; older foreign-language comedies.
+  - R‑rated adult character/political/historical dramas and Woody Allen–style relationship dramas when up against the user’s favored categories.
+  - Raunchy/buddy-comedy sequels.
+  - Slasher/supernatural horror from the 1990s–2000s when competing with preferred neo‑noir/crime or classic family picks. Exception: 1980s Stephen King–style horror (e.g., Firestarter) is acceptable.
+
+- Tie-breakers when signals are close
+  - Tone and rating: favor light/optimistic G/PG over bleak R‑rated.
+  - Language: favor English over non‑English.
+  - Era: prefer mid‑century classics or 1970s–1980s mainstream over 1990s–2010s outliers.
+  - Known talent: favor Astaire/Rogers musicals and Coen Brothers neo‑noir over mismatched alternatives.
+
+- Process discipline
+  - Don’t over‑weight recency or general popularity; align with this user’s genre/tone/era patterns and similar users’ behavior.
+  - If one option is in a liked franchise, prefer it unless the other is a top‑tier family/musical fit.
+  - Before returning the answer, double‑check that the index you output matches the movie you selected.","{""completion_tokens"": 3774, ""prompt_tokens"": 4278, ""total_tokens"": 8052, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3392, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+18,"Is user 974 more likely to watch the movie ""Corruptor, The (1999)"" or ""Firestarter (1984)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 719, ""prompt_tokens"": 79, ""total_tokens"": 798, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 704, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Predicted watch likelihood increases when a title matches a user\u2019s established patterns\u2014genre, era, themes, and source material\u2014while titles from less-favored categories rank lower. Aligning recommendations with these preference signals generally yields the correct choice.""}",,"{""completion_tokens"": 1099, ""prompt_tokens"": 170, ""total_tokens"": 1269, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 960, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions to improve pairwise choices for this user
+
+- Prioritize proven signals
+  - If you have observed interactions or a higher collaborative/predicted score for one item, pick it.
+  - Otherwise, select the title with the strongest match to the user’s established preferences below.
+
+- Strong positive matches (in descending strength)
+  - Classic Hollywood/Disney family musicals from the 1930s–1960s (e.g., Astaire/Rogers, Snow White, The Sound of Music, Aladdin).
+  - Holiday/family-friendly comedies (e.g., Christmas Vacation).
+  - 1970s–1980s mainstream action/disaster/thrillers (e.g., F/X, The Perfect Storm, Concorde: Airport ’79).
+  - Sci‑fi franchises the user engages with (Planet of the Apes, Star Wars); defer to family-musical favorites if in direct conflict.
+
+- Strong negatives (down-rank when competing with the above)
+  - Gritty/bleak arthouse or social-realist dramas; foreign-language titles; older foreign-language comedies.
+  - R‑rated adult character/political/historical dramas and Woody Allen–style relationship dramas when up against the user’s favored categories.
+  - Raunchy/buddy-comedy sequels.
+  - Slasher/supernatural horror from the 1990s–2000s when competing with preferred neo‑noir/crime or classic family picks. Exception: 1980s Stephen King–style horror (e.g., Firestarter) is acceptable.
+
+- Tie-breakers when signals are close
+  - Tone and rating: favor light/optimistic G/PG over bleak R‑rated.
+  - Language: favor English over non‑English.
+  - Era: prefer mid‑century classics or 1970s–1980s mainstream over 1990s–2010s outliers.
+  - Known talent: favor Astaire/Rogers musicals and Coen Brothers neo‑noir over mismatched alternatives.
+
+- Process discipline
+  - Don’t over‑weight recency or general popularity; align with this user’s genre/tone/era patterns and similar users’ behavior.
+  - If one option is in a liked franchise, prefer it unless the other is a top‑tier family/musical fit.
+  - Before returning the answer, double‑check that the index you output matches the movie you selected.","{""completion_tokens"": 3774, ""prompt_tokens"": 4278, ""total_tokens"": 8052, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3392, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+19,"Is user 974 more likely to watch the movie ""Bucket List, The (2007)"" or ""F/X (1986)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 655, ""prompt_tokens"": 78, ""total_tokens"": 733, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 640, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Users are more likely to watch items that match their established genre/era preferences and are similar to previously liked titles. Collaborative and content-based signals (genre = action/thriller vs. dramedy, release period affinity, similarity to past favorites) therefore favor F/X over The Bucket List.""}",,"{""completion_tokens"": 1312, ""prompt_tokens"": 169, ""total_tokens"": 1481, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1152, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions to improve pairwise choices for this user
+
+- Prioritize proven signals
+  - If you have observed interactions or a higher collaborative/predicted score for one item, pick it.
+  - Otherwise, select the title with the strongest match to the user’s established preferences below.
+
+- Strong positive matches (in descending strength)
+  - Classic Hollywood/Disney family musicals from the 1930s–1960s (e.g., Astaire/Rogers, Snow White, The Sound of Music, Aladdin).
+  - Holiday/family-friendly comedies (e.g., Christmas Vacation).
+  - 1970s–1980s mainstream action/disaster/thrillers (e.g., F/X, The Perfect Storm, Concorde: Airport ’79).
+  - Sci‑fi franchises the user engages with (Planet of the Apes, Star Wars); defer to family-musical favorites if in direct conflict.
+
+- Strong negatives (down-rank when competing with the above)
+  - Gritty/bleak arthouse or social-realist dramas; foreign-language titles; older foreign-language comedies.
+  - R‑rated adult character/political/historical dramas and Woody Allen–style relationship dramas when up against the user’s favored categories.
+  - Raunchy/buddy-comedy sequels.
+  - Slasher/supernatural horror from the 1990s–2000s when competing with preferred neo‑noir/crime or classic family picks. Exception: 1980s Stephen King–style horror (e.g., Firestarter) is acceptable.
+
+- Tie-breakers when signals are close
+  - Tone and rating: favor light/optimistic G/PG over bleak R‑rated.
+  - Language: favor English over non‑English.
+  - Era: prefer mid‑century classics or 1970s–1980s mainstream over 1990s–2010s outliers.
+  - Known talent: favor Astaire/Rogers musicals and Coen Brothers neo‑noir over mismatched alternatives.
+
+- Process discipline
+  - Don’t over‑weight recency or general popularity; align with this user’s genre/tone/era patterns and similar users’ behavior.
+  - If one option is in a liked franchise, prefer it unless the other is a top‑tier family/musical fit.
+  - Before returning the answer, double‑check that the index you output matches the movie you selected.","{""completion_tokens"": 3774, ""prompt_tokens"": 4278, ""total_tokens"": 8052, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3392, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+20,"Is user 974 more likely to watch the movie ""House on Haunted Hill (1999)"" or ""Maltese Falcon, The (a.k.a. Dangerous Female) (1931)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 463, ""prompt_tokens"": 90, ""total_tokens"": 553, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 448, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Recommenders generally prioritize titles that match a user\u2019s demonstrated genres/eras and that are more popular and accessible. Contemporary horror remakes tend to draw broader engagement than niche pre-Code classics, so absent a strong classic-cinema preference, the newer horror title is typically the more likely watch.""}",,"{""completion_tokens"": 1574, ""prompt_tokens"": 181, ""total_tokens"": 1755, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1408, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions to improve pairwise choices for this user
+
+- Prioritize proven signals
+  - If you have observed interactions or a higher collaborative/predicted score for one item, pick it.
+  - Otherwise, select the title with the strongest match to the user’s established preferences below.
+
+- Strong positive matches (in descending strength)
+  - Classic Hollywood/Disney family musicals from the 1930s–1960s (e.g., Astaire/Rogers, Snow White, The Sound of Music, Aladdin).
+  - Holiday/family-friendly comedies (e.g., Christmas Vacation).
+  - 1970s–1980s mainstream action/disaster/thrillers (e.g., F/X, The Perfect Storm, Concorde: Airport ’79).
+  - Sci‑fi franchises the user engages with (Planet of the Apes, Star Wars); defer to family-musical favorites if in direct conflict.
+
+- Strong negatives (down-rank when competing with the above)
+  - Gritty/bleak arthouse or social-realist dramas; foreign-language titles; older foreign-language comedies.
+  - R‑rated adult character/political/historical dramas and Woody Allen–style relationship dramas when up against the user’s favored categories.
+  - Raunchy/buddy-comedy sequels.
+  - Slasher/supernatural horror from the 1990s–2000s when competing with preferred neo‑noir/crime or classic family picks. Exception: 1980s Stephen King–style horror (e.g., Firestarter) is acceptable.
+
+- Tie-breakers when signals are close
+  - Tone and rating: favor light/optimistic G/PG over bleak R‑rated.
+  - Language: favor English over non‑English.
+  - Era: prefer mid‑century classics or 1970s–1980s mainstream over 1990s–2010s outliers.
+  - Known talent: favor Astaire/Rogers musicals and Coen Brothers neo‑noir over mismatched alternatives.
+
+- Process discipline
+  - Don’t over‑weight recency or general popularity; align with this user’s genre/tone/era patterns and similar users’ behavior.
+  - If one option is in a liked franchise, prefer it unless the other is a top‑tier family/musical fit.
+  - Before returning the answer, double‑check that the index you output matches the movie you selected.","{""completion_tokens"": 3774, ""prompt_tokens"": 4278, ""total_tokens"": 8052, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3392, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+21,"Is user 974 more likely to watch the movie ""Candyman (1992)"" or ""Blood Simple (1984)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 463, ""prompt_tokens"": 76, ""total_tokens"": 539, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 448, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Users are more likely to choose movies that align with their demonstrated tastes\u2014such as preferred genres, directors, tone, and era. Someone who favors neo-noir/crime and avoids horror will generally prefer Blood Simple over Candyman.""}",,"{""completion_tokens"": 1351, ""prompt_tokens"": 167, ""total_tokens"": 1518, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1216, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions to improve pairwise choices for this user
+
+- Prioritize proven signals
+  - If you have observed interactions or a higher collaborative/predicted score for one item, pick it.
+  - Otherwise, select the title with the strongest match to the user’s established preferences below.
+
+- Strong positive matches (in descending strength)
+  - Classic Hollywood/Disney family musicals from the 1930s–1960s (e.g., Astaire/Rogers, Snow White, The Sound of Music, Aladdin).
+  - Holiday/family-friendly comedies (e.g., Christmas Vacation).
+  - 1970s–1980s mainstream action/disaster/thrillers (e.g., F/X, The Perfect Storm, Concorde: Airport ’79).
+  - Sci‑fi franchises the user engages with (Planet of the Apes, Star Wars); defer to family-musical favorites if in direct conflict.
+
+- Strong negatives (down-rank when competing with the above)
+  - Gritty/bleak arthouse or social-realist dramas; foreign-language titles; older foreign-language comedies.
+  - R‑rated adult character/political/historical dramas and Woody Allen–style relationship dramas when up against the user’s favored categories.
+  - Raunchy/buddy-comedy sequels.
+  - Slasher/supernatural horror from the 1990s–2000s when competing with preferred neo‑noir/crime or classic family picks. Exception: 1980s Stephen King–style horror (e.g., Firestarter) is acceptable.
+
+- Tie-breakers when signals are close
+  - Tone and rating: favor light/optimistic G/PG over bleak R‑rated.
+  - Language: favor English over non‑English.
+  - Era: prefer mid‑century classics or 1970s–1980s mainstream over 1990s–2010s outliers.
+  - Known talent: favor Astaire/Rogers musicals and Coen Brothers neo‑noir over mismatched alternatives.
+
+- Process discipline
+  - Don’t over‑weight recency or general popularity; align with this user’s genre/tone/era patterns and similar users’ behavior.
+  - If one option is in a liked franchise, prefer it unless the other is a top‑tier family/musical fit.
+  - Before returning the answer, double‑check that the index you output matches the movie you selected.","{""completion_tokens"": 3774, ""prompt_tokens"": 4278, ""total_tokens"": 8052, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3392, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+22,"Is user 974 more likely to watch the movie ""Boys Don't Cry (1999)"" or ""22 Jump Street (2014)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 335, ""prompt_tokens"": 79, ""total_tokens"": 414, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 320, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Select the option whose genre, tone, and era align with the user\u2019s demonstrated preferences. Users who favor award-winning, issue-driven dramas are generally more likely to choose them over modern raunchy action-comedy sequels.""}",,"{""completion_tokens"": 1220, ""prompt_tokens"": 170, ""total_tokens"": 1390, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1088, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions to improve pairwise choices for this user
+
+- Prioritize proven signals
+  - If you have observed interactions or a higher collaborative/predicted score for one item, pick it.
+  - Otherwise, select the title with the strongest match to the user’s established preferences below.
+
+- Strong positive matches (in descending strength)
+  - Classic Hollywood/Disney family musicals from the 1930s–1960s (e.g., Astaire/Rogers, Snow White, The Sound of Music, Aladdin).
+  - Holiday/family-friendly comedies (e.g., Christmas Vacation).
+  - 1970s–1980s mainstream action/disaster/thrillers (e.g., F/X, The Perfect Storm, Concorde: Airport ’79).
+  - Sci‑fi franchises the user engages with (Planet of the Apes, Star Wars); defer to family-musical favorites if in direct conflict.
+
+- Strong negatives (down-rank when competing with the above)
+  - Gritty/bleak arthouse or social-realist dramas; foreign-language titles; older foreign-language comedies.
+  - R‑rated adult character/political/historical dramas and Woody Allen–style relationship dramas when up against the user’s favored categories.
+  - Raunchy/buddy-comedy sequels.
+  - Slasher/supernatural horror from the 1990s–2000s when competing with preferred neo‑noir/crime or classic family picks. Exception: 1980s Stephen King–style horror (e.g., Firestarter) is acceptable.
+
+- Tie-breakers when signals are close
+  - Tone and rating: favor light/optimistic G/PG over bleak R‑rated.
+  - Language: favor English over non‑English.
+  - Era: prefer mid‑century classics or 1970s–1980s mainstream over 1990s–2010s outliers.
+  - Known talent: favor Astaire/Rogers musicals and Coen Brothers neo‑noir over mismatched alternatives.
+
+- Process discipline
+  - Don’t over‑weight recency or general popularity; align with this user’s genre/tone/era patterns and similar users’ behavior.
+  - If one option is in a liked franchise, prefer it unless the other is a top‑tier family/musical fit.
+  - Before returning the answer, double‑check that the index you output matches the movie you selected.","{""completion_tokens"": 3774, ""prompt_tokens"": 4278, ""total_tokens"": 8052, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3392, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+23,"Is user 974 more likely to watch the movie ""Concorde: Airport '79, The (1979)"" or ""M. Hulot’s Holiday (Mr. Hulot's Holiday) (Vacances de Monsieur Hulot, Les) (1953)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 911, ""prompt_tokens"": 105, ""total_tokens"": 1016, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 896, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""In recommendation tasks, the title that aligns with a user\u2019s demonstrated preferences (genre, era, language, pacing) is more likely to be chosen than one that conflicts with them; hence an action/disaster film from the user\u2019s favored period outranks a mid-century French comedy.""}",,"{""completion_tokens"": 1298, ""prompt_tokens"": 196, ""total_tokens"": 1494, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1152, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions to improve pairwise choices for this user
+
+- Prioritize proven signals
+  - If you have observed interactions or a higher collaborative/predicted score for one item, pick it.
+  - Otherwise, select the title with the strongest match to the user’s established preferences below.
+
+- Strong positive matches (in descending strength)
+  - Classic Hollywood/Disney family musicals from the 1930s–1960s (e.g., Astaire/Rogers, Snow White, The Sound of Music, Aladdin).
+  - Holiday/family-friendly comedies (e.g., Christmas Vacation).
+  - 1970s–1980s mainstream action/disaster/thrillers (e.g., F/X, The Perfect Storm, Concorde: Airport ’79).
+  - Sci‑fi franchises the user engages with (Planet of the Apes, Star Wars); defer to family-musical favorites if in direct conflict.
+
+- Strong negatives (down-rank when competing with the above)
+  - Gritty/bleak arthouse or social-realist dramas; foreign-language titles; older foreign-language comedies.
+  - R‑rated adult character/political/historical dramas and Woody Allen–style relationship dramas when up against the user’s favored categories.
+  - Raunchy/buddy-comedy sequels.
+  - Slasher/supernatural horror from the 1990s–2000s when competing with preferred neo‑noir/crime or classic family picks. Exception: 1980s Stephen King–style horror (e.g., Firestarter) is acceptable.
+
+- Tie-breakers when signals are close
+  - Tone and rating: favor light/optimistic G/PG over bleak R‑rated.
+  - Language: favor English over non‑English.
+  - Era: prefer mid‑century classics or 1970s–1980s mainstream over 1990s–2010s outliers.
+  - Known talent: favor Astaire/Rogers musicals and Coen Brothers neo‑noir over mismatched alternatives.
+
+- Process discipline
+  - Don’t over‑weight recency or general popularity; align with this user’s genre/tone/era patterns and similar users’ behavior.
+  - If one option is in a liked franchise, prefer it unless the other is a top‑tier family/musical fit.
+  - Before returning the answer, double‑check that the index you output matches the movie you selected.","{""completion_tokens"": 3774, ""prompt_tokens"": 4278, ""total_tokens"": 8052, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3392, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+24,"Is user 974 more likely to watch the movie ""Shall We Dance (1937)"" or ""Hate (Haine, La) (1995)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 399, ""prompt_tokens"": 84, ""total_tokens"": 483, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 384, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""Recommender systems prioritize items aligned with a user\u2019s established preferences (genre, era, tone, and language). When a user consistently favors classic musicals over contemporary urban dramas, both collaborative filtering and content-based signals rank the classic musical higher, making it the more likely choice.""}",,"{""completion_tokens"": 986, ""prompt_tokens"": 175, ""total_tokens"": 1161, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 832, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions to improve pairwise choices for this user
+
+- Prioritize proven signals
+  - If you have observed interactions or a higher collaborative/predicted score for one item, pick it.
+  - Otherwise, select the title with the strongest match to the user’s established preferences below.
+
+- Strong positive matches (in descending strength)
+  - Classic Hollywood/Disney family musicals from the 1930s–1960s (e.g., Astaire/Rogers, Snow White, The Sound of Music, Aladdin).
+  - Holiday/family-friendly comedies (e.g., Christmas Vacation).
+  - 1970s–1980s mainstream action/disaster/thrillers (e.g., F/X, The Perfect Storm, Concorde: Airport ’79).
+  - Sci‑fi franchises the user engages with (Planet of the Apes, Star Wars); defer to family-musical favorites if in direct conflict.
+
+- Strong negatives (down-rank when competing with the above)
+  - Gritty/bleak arthouse or social-realist dramas; foreign-language titles; older foreign-language comedies.
+  - R‑rated adult character/political/historical dramas and Woody Allen–style relationship dramas when up against the user’s favored categories.
+  - Raunchy/buddy-comedy sequels.
+  - Slasher/supernatural horror from the 1990s–2000s when competing with preferred neo‑noir/crime or classic family picks. Exception: 1980s Stephen King–style horror (e.g., Firestarter) is acceptable.
+
+- Tie-breakers when signals are close
+  - Tone and rating: favor light/optimistic G/PG over bleak R‑rated.
+  - Language: favor English over non‑English.
+  - Era: prefer mid‑century classics or 1970s–1980s mainstream over 1990s–2010s outliers.
+  - Known talent: favor Astaire/Rogers musicals and Coen Brothers neo‑noir over mismatched alternatives.
+
+- Process discipline
+  - Don’t over‑weight recency or general popularity; align with this user’s genre/tone/era patterns and similar users’ behavior.
+  - If one option is in a liked franchise, prefer it unless the other is a top‑tier family/musical fit.
+  - Before returning the answer, double‑check that the index you output matches the movie you selected.","{""completion_tokens"": 3774, ""prompt_tokens"": 4278, ""total_tokens"": 8052, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3392, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"

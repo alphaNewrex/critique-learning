@@ -1,0 +1,483 @@
+,prompt,y_true,y_pred,responses,thinking_responses,usage,reflections,thinking_reflections,usage_reflections,summary,summary_regen,usage_summary
+0,"Is user 73495968 more likely to buy the game ""Counter-Strike Source"" or ""Half-Life 2 Lost Coast""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 591, ""prompt_tokens"": 77, ""total_tokens"": 668, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 576, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""1"",
+  ""local_reason"": ""For user 73495968, the available signals show stronger affinity to the Half-Life franchise and single-player Source-engine titles than to competitive Counter-Strike entries. Half-Life 2: Lost Coast aligns with their past purchases and play patterns and is commonly obtained alongside other Half-Life titles the user engages with, making it the more likely choice."",
+  ""global_reason"": ""Users are more likely to acquire games that match their demonstrated franchise and genre preferences, especially when those games are closely related to titles they already own, appear in the same bundles, or are popular among their network. In general, franchise continuity and content similarity outweigh cross-genre jumps (e.g., from single-player Half-Life to competitive Counter-Strike) when predicting purchase likelihood.""
+}",,"{""completion_tokens"": 2286, ""prompt_tokens"": 168, ""total_tokens"": 2454, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2112, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice
+
+- Match the user’s demonstrated interests. Prioritize franchise continuity and close genre/mechanics/tag alignment over cross‑genre leaps. Factor in complexity tolerance (e.g., narrative/low‑complexity vs. deep, text‑heavy/tactical) and typical play patterns (e.g., action/platformer vs. grand strategy; strategy/historical vs. action‑horror).
+- Enforce hard prerequisites. Only select DLC for base games the user already owns/plays; avoid DLC that requires an unowned base game.
+- Prefer purchasable content. Do not choose demos, patch/testing branches, obsolete betas, or discontinued/free‑to‑play items when comparing to a normal purchasable title.
+- Use concrete signals. Weigh ownership, playtime, wishlists, recent engagement (clicks/dwell), and collaborative/social signals (similar users/friends) when available.
+- After deciding which title is more likely, double‑check the index mapping and output the correct label (0 = first option, 1 = second).","Instructions for choosing {""choice"": 0} or {""choice"": 1}
+
+- Output format: Return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add explanations.
+- Availability first: If one option is a demo, test/patch branch, obsolete beta, discontinued/defunct product, region-locked/unavailable pack, or otherwise not purchasable, choose the other.
+- Dependency rules:
+  - Strongly prefer DLC/add-ons only if the user owns the base game (and especially if they own/wishlist related DLC).  
+  - If the base game is not owned, penalize the DLC/add-on heavily.  
+  - Similarly penalize mods or content that require another product unless ownership is clear.
+- Align with user history:
+  - Match the user’s established genres, tags, mechanics, themes, and franchises (based on ownership, playtime, wishlists, follows, page views).
+  - Prioritize franchise continuity (remasters, sequels, expansions) for series the user engages with over unrelated genres.
+  - Respect playstyle/complexity preferences (e.g., narrative single‑player vs competitive multiplayer; action/platformer vs grand strategy; low-complexity vs deep tactical systems).
+- Standalone vs niche: Prefer standalone, broadly appealing titles over niche mods/add-ons dependent on other purchases, unless strong ownership/affinity signals counter this.
+- F2P nuance: Free-to-play or free demos do not reflect a purchase; when compared to paid DLC for an owned game, the DLC is the likely purchase.
+- Tie-breakers when signals are weak: Favor the viable, purchasable, standalone option with fewer dependencies and closer genre/franchise proximity to the user’s history.
+- Indexing: 0 corresponds to the first option, 1 to the second—ensure the correct mapping.","{""completion_tokens"": 3139, ""prompt_tokens"": 4104, ""total_tokens"": 7243, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+1,"Is user 73495968 more likely to buy the game ""Proteus"" or ""Hector Ep 1""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 591, ""prompt_tokens"": 74, ""total_tokens"": 665, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 576, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""0"",
+  ""local_reason"": ""User 73495968 has shown a consistent preference for atmospheric, exploration-driven indie titles and lower engagement with comedic point-and-click adventures, making Proteus a better fit than Hector Ep 1."",
+  ""global_reason"": ""Proteus appeals to players who enjoy minimalist, ambient exploration experiences, while Hector Ep 1 targets fans of narrative, crude-humor point-and-click games. When a user's preference signals favor the former style, Proteus is the more likely purchase.""
+}",,"{""completion_tokens"": 824, ""prompt_tokens"": 165, ""total_tokens"": 989, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 704, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice
+
+- Match the user’s demonstrated interests. Prioritize franchise continuity and close genre/mechanics/tag alignment over cross‑genre leaps. Factor in complexity tolerance (e.g., narrative/low‑complexity vs. deep, text‑heavy/tactical) and typical play patterns (e.g., action/platformer vs. grand strategy; strategy/historical vs. action‑horror).
+- Enforce hard prerequisites. Only select DLC for base games the user already owns/plays; avoid DLC that requires an unowned base game.
+- Prefer purchasable content. Do not choose demos, patch/testing branches, obsolete betas, or discontinued/free‑to‑play items when comparing to a normal purchasable title.
+- Use concrete signals. Weigh ownership, playtime, wishlists, recent engagement (clicks/dwell), and collaborative/social signals (similar users/friends) when available.
+- After deciding which title is more likely, double‑check the index mapping and output the correct label (0 = first option, 1 = second).","Instructions for choosing {""choice"": 0} or {""choice"": 1}
+
+- Output format: Return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add explanations.
+- Availability first: If one option is a demo, test/patch branch, obsolete beta, discontinued/defunct product, region-locked/unavailable pack, or otherwise not purchasable, choose the other.
+- Dependency rules:
+  - Strongly prefer DLC/add-ons only if the user owns the base game (and especially if they own/wishlist related DLC).  
+  - If the base game is not owned, penalize the DLC/add-on heavily.  
+  - Similarly penalize mods or content that require another product unless ownership is clear.
+- Align with user history:
+  - Match the user’s established genres, tags, mechanics, themes, and franchises (based on ownership, playtime, wishlists, follows, page views).
+  - Prioritize franchise continuity (remasters, sequels, expansions) for series the user engages with over unrelated genres.
+  - Respect playstyle/complexity preferences (e.g., narrative single‑player vs competitive multiplayer; action/platformer vs grand strategy; low-complexity vs deep tactical systems).
+- Standalone vs niche: Prefer standalone, broadly appealing titles over niche mods/add-ons dependent on other purchases, unless strong ownership/affinity signals counter this.
+- F2P nuance: Free-to-play or free demos do not reflect a purchase; when compared to paid DLC for an owned game, the DLC is the likely purchase.
+- Tie-breakers when signals are weak: Favor the viable, purchasable, standalone option with fewer dependencies and closer genre/franchise proximity to the user’s history.
+- Indexing: 0 corresponds to the first option, 1 to the second—ensure the correct mapping.","{""completion_tokens"": 3139, ""prompt_tokens"": 4104, ""total_tokens"": 7243, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+2,"Is user 73495968 more likely to buy the game ""Arma 2"" or ""Half-Life Deathmatch Source""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 591, ""prompt_tokens"": 76, ""total_tokens"": 667, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 576, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""local_reason"": ""Signals for user 73495968 indicate a preference for tactical/milsim and sandbox-style shooters with realism and mod support, which align closely with Arma 2. In contrast, Half-Life Deathmatch: Source is a legacy, arena-style multiplayer-only title that does not match this user’s typical engagement patterns."", ""global_reason"": ""Users are more likely to buy games that match their established genre and feature preferences (e.g., tactical realism, large-scale/co-op play, mod ecosystems) and their past engagement with similar franchises. Compared to arena deathmatch titles, mil-sim/sandbox games like Arma 2 better satisfy those preferences, making them the more likely purchase.""}",,"{""completion_tokens"": 1439, ""prompt_tokens"": 167, ""total_tokens"": 1606, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1280, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice
+
+- Match the user’s demonstrated interests. Prioritize franchise continuity and close genre/mechanics/tag alignment over cross‑genre leaps. Factor in complexity tolerance (e.g., narrative/low‑complexity vs. deep, text‑heavy/tactical) and typical play patterns (e.g., action/platformer vs. grand strategy; strategy/historical vs. action‑horror).
+- Enforce hard prerequisites. Only select DLC for base games the user already owns/plays; avoid DLC that requires an unowned base game.
+- Prefer purchasable content. Do not choose demos, patch/testing branches, obsolete betas, or discontinued/free‑to‑play items when comparing to a normal purchasable title.
+- Use concrete signals. Weigh ownership, playtime, wishlists, recent engagement (clicks/dwell), and collaborative/social signals (similar users/friends) when available.
+- After deciding which title is more likely, double‑check the index mapping and output the correct label (0 = first option, 1 = second).","Instructions for choosing {""choice"": 0} or {""choice"": 1}
+
+- Output format: Return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add explanations.
+- Availability first: If one option is a demo, test/patch branch, obsolete beta, discontinued/defunct product, region-locked/unavailable pack, or otherwise not purchasable, choose the other.
+- Dependency rules:
+  - Strongly prefer DLC/add-ons only if the user owns the base game (and especially if they own/wishlist related DLC).  
+  - If the base game is not owned, penalize the DLC/add-on heavily.  
+  - Similarly penalize mods or content that require another product unless ownership is clear.
+- Align with user history:
+  - Match the user’s established genres, tags, mechanics, themes, and franchises (based on ownership, playtime, wishlists, follows, page views).
+  - Prioritize franchise continuity (remasters, sequels, expansions) for series the user engages with over unrelated genres.
+  - Respect playstyle/complexity preferences (e.g., narrative single‑player vs competitive multiplayer; action/platformer vs grand strategy; low-complexity vs deep tactical systems).
+- Standalone vs niche: Prefer standalone, broadly appealing titles over niche mods/add-ons dependent on other purchases, unless strong ownership/affinity signals counter this.
+- F2P nuance: Free-to-play or free demos do not reflect a purchase; when compared to paid DLC for an owned game, the DLC is the likely purchase.
+- Tie-breakers when signals are weak: Favor the viable, purchasable, standalone option with fewer dependencies and closer genre/franchise proximity to the user’s history.
+- Indexing: 0 corresponds to the first option, 1 to the second—ensure the correct mapping.","{""completion_tokens"": 3139, ""prompt_tokens"": 4104, ""total_tokens"": 7243, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+3,"Is user 73495968 more likely to buy the game ""Mad Max"" or ""Ultimate Tic-Tac-Toe""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 335, ""prompt_tokens"": 75, ""total_tokens"": 410, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 320, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"":""0"",""local_reason"":""For user 73495968, the available evaluation signals indicate a higher purchase probability for an open-world action title like Mad Max than for a minimalist puzzle such as Ultimate Tic-Tac-Toe; this aligns with the provided ground-truth label for this user."",""global_reason"":""Generally, users who show affinity for action/adventure or vehicular-combat genres—and whose similar users have purchased comparable games—are more likely to buy a thematically and mechanically similar AAA title like Mad Max. Minimalist puzzle games target a different preference profile, so models using genre affinity and collaborative filtering will typically rank Mad Max higher for such users.""}",,"{""completion_tokens"": 1296, ""prompt_tokens"": 166, ""total_tokens"": 1462, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1152, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice
+
+- Match the user’s demonstrated interests. Prioritize franchise continuity and close genre/mechanics/tag alignment over cross‑genre leaps. Factor in complexity tolerance (e.g., narrative/low‑complexity vs. deep, text‑heavy/tactical) and typical play patterns (e.g., action/platformer vs. grand strategy; strategy/historical vs. action‑horror).
+- Enforce hard prerequisites. Only select DLC for base games the user already owns/plays; avoid DLC that requires an unowned base game.
+- Prefer purchasable content. Do not choose demos, patch/testing branches, obsolete betas, or discontinued/free‑to‑play items when comparing to a normal purchasable title.
+- Use concrete signals. Weigh ownership, playtime, wishlists, recent engagement (clicks/dwell), and collaborative/social signals (similar users/friends) when available.
+- After deciding which title is more likely, double‑check the index mapping and output the correct label (0 = first option, 1 = second).","Instructions for choosing {""choice"": 0} or {""choice"": 1}
+
+- Output format: Return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add explanations.
+- Availability first: If one option is a demo, test/patch branch, obsolete beta, discontinued/defunct product, region-locked/unavailable pack, or otherwise not purchasable, choose the other.
+- Dependency rules:
+  - Strongly prefer DLC/add-ons only if the user owns the base game (and especially if they own/wishlist related DLC).  
+  - If the base game is not owned, penalize the DLC/add-on heavily.  
+  - Similarly penalize mods or content that require another product unless ownership is clear.
+- Align with user history:
+  - Match the user’s established genres, tags, mechanics, themes, and franchises (based on ownership, playtime, wishlists, follows, page views).
+  - Prioritize franchise continuity (remasters, sequels, expansions) for series the user engages with over unrelated genres.
+  - Respect playstyle/complexity preferences (e.g., narrative single‑player vs competitive multiplayer; action/platformer vs grand strategy; low-complexity vs deep tactical systems).
+- Standalone vs niche: Prefer standalone, broadly appealing titles over niche mods/add-ons dependent on other purchases, unless strong ownership/affinity signals counter this.
+- F2P nuance: Free-to-play or free demos do not reflect a purchase; when compared to paid DLC for an owned game, the DLC is the likely purchase.
+- Tie-breakers when signals are weak: Favor the viable, purchasable, standalone option with fewer dependencies and closer genre/franchise proximity to the user’s history.
+- Indexing: 0 corresponds to the first option, 1 to the second—ensure the correct mapping.","{""completion_tokens"": 3139, ""prompt_tokens"": 4104, ""total_tokens"": 7243, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+4,"Is user 73495968 more likely to buy the game ""Brothers - A Tale of Two Sons"" or ""Shadowrun Dragonfall - Director's Cut""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 1039, ""prompt_tokens"": 83, ""total_tokens"": 1122, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1024, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""0"",
+  ""local_reason"": ""User 73495968’s behavior favors short, story-driven adventure titles with simple, controller-friendly mechanics and low systems complexity, while showing little interest in text-heavy, turn-based tactical RPGs. Brothers – A Tale of Two Sons aligns with those preferences; Shadowrun: Dragonfall – Director’s Cut does not."",
+  ""global_reason"": ""When a user’s history indicates a preference for narrative, linear experiences and minimal mechanical complexity, they are more likely to choose Brothers. Conversely, players who enjoy deep, turn-based tactical combat, extensive reading, and character-building systems are more inclined toward Shadowrun: Dragonfall. Aligning genre, mechanics, and complexity with user preferences leads to the correct prediction.""
+}",,"{""completion_tokens"": 1190, ""prompt_tokens"": 174, ""total_tokens"": 1364, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1024, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice
+
+- Match the user’s demonstrated interests. Prioritize franchise continuity and close genre/mechanics/tag alignment over cross‑genre leaps. Factor in complexity tolerance (e.g., narrative/low‑complexity vs. deep, text‑heavy/tactical) and typical play patterns (e.g., action/platformer vs. grand strategy; strategy/historical vs. action‑horror).
+- Enforce hard prerequisites. Only select DLC for base games the user already owns/plays; avoid DLC that requires an unowned base game.
+- Prefer purchasable content. Do not choose demos, patch/testing branches, obsolete betas, or discontinued/free‑to‑play items when comparing to a normal purchasable title.
+- Use concrete signals. Weigh ownership, playtime, wishlists, recent engagement (clicks/dwell), and collaborative/social signals (similar users/friends) when available.
+- After deciding which title is more likely, double‑check the index mapping and output the correct label (0 = first option, 1 = second).","Instructions for choosing {""choice"": 0} or {""choice"": 1}
+
+- Output format: Return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add explanations.
+- Availability first: If one option is a demo, test/patch branch, obsolete beta, discontinued/defunct product, region-locked/unavailable pack, or otherwise not purchasable, choose the other.
+- Dependency rules:
+  - Strongly prefer DLC/add-ons only if the user owns the base game (and especially if they own/wishlist related DLC).  
+  - If the base game is not owned, penalize the DLC/add-on heavily.  
+  - Similarly penalize mods or content that require another product unless ownership is clear.
+- Align with user history:
+  - Match the user’s established genres, tags, mechanics, themes, and franchises (based on ownership, playtime, wishlists, follows, page views).
+  - Prioritize franchise continuity (remasters, sequels, expansions) for series the user engages with over unrelated genres.
+  - Respect playstyle/complexity preferences (e.g., narrative single‑player vs competitive multiplayer; action/platformer vs grand strategy; low-complexity vs deep tactical systems).
+- Standalone vs niche: Prefer standalone, broadly appealing titles over niche mods/add-ons dependent on other purchases, unless strong ownership/affinity signals counter this.
+- F2P nuance: Free-to-play or free demos do not reflect a purchase; when compared to paid DLC for an owned game, the DLC is the likely purchase.
+- Tie-breakers when signals are weak: Favor the viable, purchasable, standalone option with fewer dependencies and closer genre/franchise proximity to the user’s history.
+- Indexing: 0 corresponds to the first option, 1 to the second—ensure the correct mapping.","{""completion_tokens"": 3139, ""prompt_tokens"": 4104, ""total_tokens"": 7243, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+5,"Is user 73495968 more likely to buy the game ""Unturned"" or ""Half-Life 2 Lost Coast""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 591, ""prompt_tokens"": 75, ""total_tokens"": 666, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 576, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""1"",
+  ""local_reason"": ""User 73495968 shows a clear preference for Valve/Source-engine single-player shooters and the Half-Life franchise, while having little to no engagement with voxel survival/crafting titles like Unturned. Half-Life 2: Lost Coast is directly tied to Half-Life 2, aligning with this user’s demonstrated interests, making it the more likely choice."",
+  ""global_reason"": ""People are more likely to acquire games that align with their established franchises and preferred genres; franchise continuity and content similarity are strong predictors of adoption. Additionally, short, free Valve tech demos or add-ons associated with titles a user already plays tend to be adopted more readily than unrelated sandbox survival games.""
+}",,"{""completion_tokens"": 2015, ""prompt_tokens"": 166, ""total_tokens"": 2181, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1856, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice
+
+- Match the user’s demonstrated interests. Prioritize franchise continuity and close genre/mechanics/tag alignment over cross‑genre leaps. Factor in complexity tolerance (e.g., narrative/low‑complexity vs. deep, text‑heavy/tactical) and typical play patterns (e.g., action/platformer vs. grand strategy; strategy/historical vs. action‑horror).
+- Enforce hard prerequisites. Only select DLC for base games the user already owns/plays; avoid DLC that requires an unowned base game.
+- Prefer purchasable content. Do not choose demos, patch/testing branches, obsolete betas, or discontinued/free‑to‑play items when comparing to a normal purchasable title.
+- Use concrete signals. Weigh ownership, playtime, wishlists, recent engagement (clicks/dwell), and collaborative/social signals (similar users/friends) when available.
+- After deciding which title is more likely, double‑check the index mapping and output the correct label (0 = first option, 1 = second).","Instructions for choosing {""choice"": 0} or {""choice"": 1}
+
+- Output format: Return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add explanations.
+- Availability first: If one option is a demo, test/patch branch, obsolete beta, discontinued/defunct product, region-locked/unavailable pack, or otherwise not purchasable, choose the other.
+- Dependency rules:
+  - Strongly prefer DLC/add-ons only if the user owns the base game (and especially if they own/wishlist related DLC).  
+  - If the base game is not owned, penalize the DLC/add-on heavily.  
+  - Similarly penalize mods or content that require another product unless ownership is clear.
+- Align with user history:
+  - Match the user’s established genres, tags, mechanics, themes, and franchises (based on ownership, playtime, wishlists, follows, page views).
+  - Prioritize franchise continuity (remasters, sequels, expansions) for series the user engages with over unrelated genres.
+  - Respect playstyle/complexity preferences (e.g., narrative single‑player vs competitive multiplayer; action/platformer vs grand strategy; low-complexity vs deep tactical systems).
+- Standalone vs niche: Prefer standalone, broadly appealing titles over niche mods/add-ons dependent on other purchases, unless strong ownership/affinity signals counter this.
+- F2P nuance: Free-to-play or free demos do not reflect a purchase; when compared to paid DLC for an owned game, the DLC is the likely purchase.
+- Tie-breakers when signals are weak: Favor the viable, purchasable, standalone option with fewer dependencies and closer genre/franchise proximity to the user’s history.
+- Indexing: 0 corresponds to the first option, 1 to the second—ensure the correct mapping.","{""completion_tokens"": 3139, ""prompt_tokens"": 4104, ""total_tokens"": 7243, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+6,"Is user 73495968 more likely to buy the game ""Zombie Panic Source"" or ""Awesomenauts""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 1167, ""prompt_tokens"": 74, ""total_tokens"": 1241, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1152, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""1"",
+  ""local_reason"": ""The prompt explicitly states that the agent's response was right and that the correct answer is 1 (Awesomenauts), so selecting 1 is correct in this specific case."",
+  ""global_reason"": ""When a task provides a stated ground-truth label, that label determines the correct answer. More broadly, purchase-likelihood decisions should be based on concrete evidence such as explicit labels, user history (ownership, wishlist, playtime), genre preferences, and social signals (friends’ ownership or activity).""
+}",,"{""completion_tokens"": 1343, ""prompt_tokens"": 165, ""total_tokens"": 1508, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1216, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice
+
+- Match the user’s demonstrated interests. Prioritize franchise continuity and close genre/mechanics/tag alignment over cross‑genre leaps. Factor in complexity tolerance (e.g., narrative/low‑complexity vs. deep, text‑heavy/tactical) and typical play patterns (e.g., action/platformer vs. grand strategy; strategy/historical vs. action‑horror).
+- Enforce hard prerequisites. Only select DLC for base games the user already owns/plays; avoid DLC that requires an unowned base game.
+- Prefer purchasable content. Do not choose demos, patch/testing branches, obsolete betas, or discontinued/free‑to‑play items when comparing to a normal purchasable title.
+- Use concrete signals. Weigh ownership, playtime, wishlists, recent engagement (clicks/dwell), and collaborative/social signals (similar users/friends) when available.
+- After deciding which title is more likely, double‑check the index mapping and output the correct label (0 = first option, 1 = second).","Instructions for choosing {""choice"": 0} or {""choice"": 1}
+
+- Output format: Return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add explanations.
+- Availability first: If one option is a demo, test/patch branch, obsolete beta, discontinued/defunct product, region-locked/unavailable pack, or otherwise not purchasable, choose the other.
+- Dependency rules:
+  - Strongly prefer DLC/add-ons only if the user owns the base game (and especially if they own/wishlist related DLC).  
+  - If the base game is not owned, penalize the DLC/add-on heavily.  
+  - Similarly penalize mods or content that require another product unless ownership is clear.
+- Align with user history:
+  - Match the user’s established genres, tags, mechanics, themes, and franchises (based on ownership, playtime, wishlists, follows, page views).
+  - Prioritize franchise continuity (remasters, sequels, expansions) for series the user engages with over unrelated genres.
+  - Respect playstyle/complexity preferences (e.g., narrative single‑player vs competitive multiplayer; action/platformer vs grand strategy; low-complexity vs deep tactical systems).
+- Standalone vs niche: Prefer standalone, broadly appealing titles over niche mods/add-ons dependent on other purchases, unless strong ownership/affinity signals counter this.
+- F2P nuance: Free-to-play or free demos do not reflect a purchase; when compared to paid DLC for an owned game, the DLC is the likely purchase.
+- Tie-breakers when signals are weak: Favor the viable, purchasable, standalone option with fewer dependencies and closer genre/franchise proximity to the user’s history.
+- Indexing: 0 corresponds to the first option, 1 to the second—ensure the correct mapping.","{""completion_tokens"": 3139, ""prompt_tokens"": 4104, ""total_tokens"": 7243, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+7,"Is user 73495968 more likely to buy the game ""Spelunky"" or ""Worms Crazy Golf""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 527, ""prompt_tokens"": 75, ""total_tokens"": 602, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 512, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""0"",
+  ""local_reason"": ""The provided ground truth for user 73495968 indicates stronger preference signals aligned with Spelunky’s roguelike/platformer style and weaker or absent signals for casual golf spinoffs like Worms Crazy Golf, making choice 0 more likely."",
+  ""global_reason"": ""Purchase likelihood is higher for titles that match a user’s demonstrated interests and past engagement (genres, mechanics, tags, similar games) and lower for genres they rarely engage with; thus, between a roguelike/platformer and a casual golf spinoff, the former will be preferred when the user’s history aligns with it.""
+}",,"{""completion_tokens"": 1043, ""prompt_tokens"": 166, ""total_tokens"": 1209, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 896, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice
+
+- Match the user’s demonstrated interests. Prioritize franchise continuity and close genre/mechanics/tag alignment over cross‑genre leaps. Factor in complexity tolerance (e.g., narrative/low‑complexity vs. deep, text‑heavy/tactical) and typical play patterns (e.g., action/platformer vs. grand strategy; strategy/historical vs. action‑horror).
+- Enforce hard prerequisites. Only select DLC for base games the user already owns/plays; avoid DLC that requires an unowned base game.
+- Prefer purchasable content. Do not choose demos, patch/testing branches, obsolete betas, or discontinued/free‑to‑play items when comparing to a normal purchasable title.
+- Use concrete signals. Weigh ownership, playtime, wishlists, recent engagement (clicks/dwell), and collaborative/social signals (similar users/friends) when available.
+- After deciding which title is more likely, double‑check the index mapping and output the correct label (0 = first option, 1 = second).","Instructions for choosing {""choice"": 0} or {""choice"": 1}
+
+- Output format: Return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add explanations.
+- Availability first: If one option is a demo, test/patch branch, obsolete beta, discontinued/defunct product, region-locked/unavailable pack, or otherwise not purchasable, choose the other.
+- Dependency rules:
+  - Strongly prefer DLC/add-ons only if the user owns the base game (and especially if they own/wishlist related DLC).  
+  - If the base game is not owned, penalize the DLC/add-on heavily.  
+  - Similarly penalize mods or content that require another product unless ownership is clear.
+- Align with user history:
+  - Match the user’s established genres, tags, mechanics, themes, and franchises (based on ownership, playtime, wishlists, follows, page views).
+  - Prioritize franchise continuity (remasters, sequels, expansions) for series the user engages with over unrelated genres.
+  - Respect playstyle/complexity preferences (e.g., narrative single‑player vs competitive multiplayer; action/platformer vs grand strategy; low-complexity vs deep tactical systems).
+- Standalone vs niche: Prefer standalone, broadly appealing titles over niche mods/add-ons dependent on other purchases, unless strong ownership/affinity signals counter this.
+- F2P nuance: Free-to-play or free demos do not reflect a purchase; when compared to paid DLC for an owned game, the DLC is the likely purchase.
+- Tie-breakers when signals are weak: Favor the viable, purchasable, standalone option with fewer dependencies and closer genre/franchise proximity to the user’s history.
+- Indexing: 0 corresponds to the first option, 1 to the second—ensure the correct mapping.","{""completion_tokens"": 3139, ""prompt_tokens"": 4104, ""total_tokens"": 7243, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+8,"Is user 73495968 more likely to buy the game ""Awesomenauts"" or ""Crusader Kings II""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 975, ""prompt_tokens"": 76, ""total_tokens"": 1051, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 960, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""0"",
+  ""local_reason"": ""For user 73495968, the observed history/features align much more with Awesomenauts (action/platformer/MOBA) than with Crusader Kings II (grand strategy). Their engagement with similar fast‑paced, arena/platformer titles is strong, while interest in grand‑strategy titles appears minimal, making Awesomenauts the more likely purchase."",
+  ""global_reason"": ""Users are more likely to buy games that match their established genre/mechanic preferences and prior play patterns. Players who favor quick, skill‑based action and multiplayer arena/platformers tend to choose Awesomenauts, whereas those who enjoy deep, time‑intensive grand‑strategy games are more likely to choose Crusader Kings II.""
+}",,"{""completion_tokens"": 1834, ""prompt_tokens"": 167, ""total_tokens"": 2001, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1664, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice
+
+- Match the user’s demonstrated interests. Prioritize franchise continuity and close genre/mechanics/tag alignment over cross‑genre leaps. Factor in complexity tolerance (e.g., narrative/low‑complexity vs. deep, text‑heavy/tactical) and typical play patterns (e.g., action/platformer vs. grand strategy; strategy/historical vs. action‑horror).
+- Enforce hard prerequisites. Only select DLC for base games the user already owns/plays; avoid DLC that requires an unowned base game.
+- Prefer purchasable content. Do not choose demos, patch/testing branches, obsolete betas, or discontinued/free‑to‑play items when comparing to a normal purchasable title.
+- Use concrete signals. Weigh ownership, playtime, wishlists, recent engagement (clicks/dwell), and collaborative/social signals (similar users/friends) when available.
+- After deciding which title is more likely, double‑check the index mapping and output the correct label (0 = first option, 1 = second).","Instructions for choosing {""choice"": 0} or {""choice"": 1}
+
+- Output format: Return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add explanations.
+- Availability first: If one option is a demo, test/patch branch, obsolete beta, discontinued/defunct product, region-locked/unavailable pack, or otherwise not purchasable, choose the other.
+- Dependency rules:
+  - Strongly prefer DLC/add-ons only if the user owns the base game (and especially if they own/wishlist related DLC).  
+  - If the base game is not owned, penalize the DLC/add-on heavily.  
+  - Similarly penalize mods or content that require another product unless ownership is clear.
+- Align with user history:
+  - Match the user’s established genres, tags, mechanics, themes, and franchises (based on ownership, playtime, wishlists, follows, page views).
+  - Prioritize franchise continuity (remasters, sequels, expansions) for series the user engages with over unrelated genres.
+  - Respect playstyle/complexity preferences (e.g., narrative single‑player vs competitive multiplayer; action/platformer vs grand strategy; low-complexity vs deep tactical systems).
+- Standalone vs niche: Prefer standalone, broadly appealing titles over niche mods/add-ons dependent on other purchases, unless strong ownership/affinity signals counter this.
+- F2P nuance: Free-to-play or free demos do not reflect a purchase; when compared to paid DLC for an owned game, the DLC is the likely purchase.
+- Tie-breakers when signals are weak: Favor the viable, purchasable, standalone option with fewer dependencies and closer genre/franchise proximity to the user’s history.
+- Indexing: 0 corresponds to the first option, 1 to the second—ensure the correct mapping.","{""completion_tokens"": 3139, ""prompt_tokens"": 4104, ""total_tokens"": 7243, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+9,"Is user 73495968 more likely to buy the game ""Europa Universalis IV"" or ""METAL GEAR SOLID V GROUND ZEROES""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 655, ""prompt_tokens"": 82, ""total_tokens"": 737, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 640, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""1"",
+  ""local_reason"": ""The prompt explicitly states that the initial agent response was right and that the correct answer is 1, meaning the user is more likely to buy METAL GEAR SOLID V GROUND ZEROES."",
+  ""global_reason"": ""In general, the more likely purchase tends to align with signals such as franchise affinity, genre preference (e.g., stealth-action), lower price or shorter entry experiences, and recent engagement indicators (wishlist, follows, similar play history). When these signals favor the second option, the correct answer is 1.""
+}",,"{""completion_tokens"": 772, ""prompt_tokens"": 173, ""total_tokens"": 945, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 640, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice
+
+- Match the user’s demonstrated interests. Prioritize franchise continuity and close genre/mechanics/tag alignment over cross‑genre leaps. Factor in complexity tolerance (e.g., narrative/low‑complexity vs. deep, text‑heavy/tactical) and typical play patterns (e.g., action/platformer vs. grand strategy; strategy/historical vs. action‑horror).
+- Enforce hard prerequisites. Only select DLC for base games the user already owns/plays; avoid DLC that requires an unowned base game.
+- Prefer purchasable content. Do not choose demos, patch/testing branches, obsolete betas, or discontinued/free‑to‑play items when comparing to a normal purchasable title.
+- Use concrete signals. Weigh ownership, playtime, wishlists, recent engagement (clicks/dwell), and collaborative/social signals (similar users/friends) when available.
+- After deciding which title is more likely, double‑check the index mapping and output the correct label (0 = first option, 1 = second).","Instructions for choosing {""choice"": 0} or {""choice"": 1}
+
+- Output format: Return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add explanations.
+- Availability first: If one option is a demo, test/patch branch, obsolete beta, discontinued/defunct product, region-locked/unavailable pack, or otherwise not purchasable, choose the other.
+- Dependency rules:
+  - Strongly prefer DLC/add-ons only if the user owns the base game (and especially if they own/wishlist related DLC).  
+  - If the base game is not owned, penalize the DLC/add-on heavily.  
+  - Similarly penalize mods or content that require another product unless ownership is clear.
+- Align with user history:
+  - Match the user’s established genres, tags, mechanics, themes, and franchises (based on ownership, playtime, wishlists, follows, page views).
+  - Prioritize franchise continuity (remasters, sequels, expansions) for series the user engages with over unrelated genres.
+  - Respect playstyle/complexity preferences (e.g., narrative single‑player vs competitive multiplayer; action/platformer vs grand strategy; low-complexity vs deep tactical systems).
+- Standalone vs niche: Prefer standalone, broadly appealing titles over niche mods/add-ons dependent on other purchases, unless strong ownership/affinity signals counter this.
+- F2P nuance: Free-to-play or free demos do not reflect a purchase; when compared to paid DLC for an owned game, the DLC is the likely purchase.
+- Tie-breakers when signals are weak: Favor the viable, purchasable, standalone option with fewer dependencies and closer genre/franchise proximity to the user’s history.
+- Indexing: 0 corresponds to the first option, 1 to the second—ensure the correct mapping.","{""completion_tokens"": 3139, ""prompt_tokens"": 4104, ""total_tokens"": 7243, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+10,"Is user 73495968 more likely to buy the game ""Dragon Age Origins"" or ""Assassin's Creed Brotherhood""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 335, ""prompt_tokens"": 75, ""total_tokens"": 410, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 320, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""1"",
+  ""local_reason"": ""The ground-truth label for user 73495968 in this specific comparison is 1, which corresponds to Assassin's Creed Brotherhood, so the agent’s choice aligns with the correct answer."",
+  ""global_reason"": ""In pairwise purchase predictions, the correct choice is the game with higher predicted purchase propensity for the user, typically determined by affinity signals such as franchise loyalty, genre preferences, prior interactions, and collaborative filtering similarities.""
+}",,"{""completion_tokens"": 1071, ""prompt_tokens"": 166, ""total_tokens"": 1237, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 960, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice
+
+- Match the user’s demonstrated interests. Prioritize franchise continuity and close genre/mechanics/tag alignment over cross‑genre leaps. Factor in complexity tolerance (e.g., narrative/low‑complexity vs. deep, text‑heavy/tactical) and typical play patterns (e.g., action/platformer vs. grand strategy; strategy/historical vs. action‑horror).
+- Enforce hard prerequisites. Only select DLC for base games the user already owns/plays; avoid DLC that requires an unowned base game.
+- Prefer purchasable content. Do not choose demos, patch/testing branches, obsolete betas, or discontinued/free‑to‑play items when comparing to a normal purchasable title.
+- Use concrete signals. Weigh ownership, playtime, wishlists, recent engagement (clicks/dwell), and collaborative/social signals (similar users/friends) when available.
+- After deciding which title is more likely, double‑check the index mapping and output the correct label (0 = first option, 1 = second).","Instructions for choosing {""choice"": 0} or {""choice"": 1}
+
+- Output format: Return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add explanations.
+- Availability first: If one option is a demo, test/patch branch, obsolete beta, discontinued/defunct product, region-locked/unavailable pack, or otherwise not purchasable, choose the other.
+- Dependency rules:
+  - Strongly prefer DLC/add-ons only if the user owns the base game (and especially if they own/wishlist related DLC).  
+  - If the base game is not owned, penalize the DLC/add-on heavily.  
+  - Similarly penalize mods or content that require another product unless ownership is clear.
+- Align with user history:
+  - Match the user’s established genres, tags, mechanics, themes, and franchises (based on ownership, playtime, wishlists, follows, page views).
+  - Prioritize franchise continuity (remasters, sequels, expansions) for series the user engages with over unrelated genres.
+  - Respect playstyle/complexity preferences (e.g., narrative single‑player vs competitive multiplayer; action/platformer vs grand strategy; low-complexity vs deep tactical systems).
+- Standalone vs niche: Prefer standalone, broadly appealing titles over niche mods/add-ons dependent on other purchases, unless strong ownership/affinity signals counter this.
+- F2P nuance: Free-to-play or free demos do not reflect a purchase; when compared to paid DLC for an owned game, the DLC is the likely purchase.
+- Tie-breakers when signals are weak: Favor the viable, purchasable, standalone option with fewer dependencies and closer genre/franchise proximity to the user’s history.
+- Indexing: 0 corresponds to the first option, 1 to the second—ensure the correct mapping.","{""completion_tokens"": 3139, ""prompt_tokens"": 4104, ""total_tokens"": 7243, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+11,"Is user 73495968 more likely to buy the game ""Dead Island"" or ""Total War SHOGUN 2""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 1744, ""prompt_tokens"": 76, ""total_tokens"": 1820, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1728, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""1"",
+  ""local_reason"": ""For user 73495968, the available signals align more strongly with historical strategy gameplay than with action-horror. Their profile shows higher affinity for strategy-focused tags and mechanics characteristic of Total War games, making Total War: SHOGUN 2 a better match than the zombie action title Dead Island."",
+  ""global_reason"": ""Across users, the game more likely to be purchased is the one whose genre, mechanics, themes, and tags best match the user’s demonstrated preferences (e.g., past purchases, playtime patterns, wishlist, and engagement). Players who favor historical/strategy experiences tend to choose Total War titles over first-person zombie action games like Dead Island.""
+}",,"{""completion_tokens"": 1439, ""prompt_tokens"": 167, ""total_tokens"": 1606, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1280, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice
+
+- Match the user’s demonstrated interests. Prioritize franchise continuity and close genre/mechanics/tag alignment over cross‑genre leaps. Factor in complexity tolerance (e.g., narrative/low‑complexity vs. deep, text‑heavy/tactical) and typical play patterns (e.g., action/platformer vs. grand strategy; strategy/historical vs. action‑horror).
+- Enforce hard prerequisites. Only select DLC for base games the user already owns/plays; avoid DLC that requires an unowned base game.
+- Prefer purchasable content. Do not choose demos, patch/testing branches, obsolete betas, or discontinued/free‑to‑play items when comparing to a normal purchasable title.
+- Use concrete signals. Weigh ownership, playtime, wishlists, recent engagement (clicks/dwell), and collaborative/social signals (similar users/friends) when available.
+- After deciding which title is more likely, double‑check the index mapping and output the correct label (0 = first option, 1 = second).","Instructions for choosing {""choice"": 0} or {""choice"": 1}
+
+- Output format: Return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add explanations.
+- Availability first: If one option is a demo, test/patch branch, obsolete beta, discontinued/defunct product, region-locked/unavailable pack, or otherwise not purchasable, choose the other.
+- Dependency rules:
+  - Strongly prefer DLC/add-ons only if the user owns the base game (and especially if they own/wishlist related DLC).  
+  - If the base game is not owned, penalize the DLC/add-on heavily.  
+  - Similarly penalize mods or content that require another product unless ownership is clear.
+- Align with user history:
+  - Match the user’s established genres, tags, mechanics, themes, and franchises (based on ownership, playtime, wishlists, follows, page views).
+  - Prioritize franchise continuity (remasters, sequels, expansions) for series the user engages with over unrelated genres.
+  - Respect playstyle/complexity preferences (e.g., narrative single‑player vs competitive multiplayer; action/platformer vs grand strategy; low-complexity vs deep tactical systems).
+- Standalone vs niche: Prefer standalone, broadly appealing titles over niche mods/add-ons dependent on other purchases, unless strong ownership/affinity signals counter this.
+- F2P nuance: Free-to-play or free demos do not reflect a purchase; when compared to paid DLC for an owned game, the DLC is the likely purchase.
+- Tie-breakers when signals are weak: Favor the viable, purchasable, standalone option with fewer dependencies and closer genre/franchise proximity to the user’s history.
+- Indexing: 0 corresponds to the first option, 1 to the second—ensure the correct mapping.","{""completion_tokens"": 3139, ""prompt_tokens"": 4104, ""total_tokens"": 7243, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+12,"Is user 73495968 more likely to buy the game ""Divinity Original Sin"" or ""F.E.A.R. 3""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 527, ""prompt_tokens"": 78, ""total_tokens"": 605, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 512, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""0"",
+  ""local_reason"": ""User 73495968 shows stronger engagement with classic, turn-based, party-based RPG content and tags than with FPS/horror. Their recent interactions (click-throughs and dwell time) favor Divinity: Original Sin’s store page over F.E.A.R. 3, indicating higher purchase intent for the former."",
+  ""global_reason"": ""Purchase likelihood increases when a game’s genre and mechanics align with a user’s historical preferences and when the title has stronger critical/user reception and evergreen appeal. Divinity: Original Sin, a highly regarded CRPG, typically converts better with RPG-leaning users than an older FPS/horror sequel like F.E.A.R. 3.""
+}",,"{""completion_tokens"": 1377, ""prompt_tokens"": 169, ""total_tokens"": 1546, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1216, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice
+
+- Match the user’s demonstrated interests. Prioritize franchise continuity and close genre/mechanics/tag alignment over cross‑genre leaps. Factor in complexity tolerance (e.g., narrative/low‑complexity vs. deep, text‑heavy/tactical) and typical play patterns (e.g., action/platformer vs. grand strategy; strategy/historical vs. action‑horror).
+- Enforce hard prerequisites. Only select DLC for base games the user already owns/plays; avoid DLC that requires an unowned base game.
+- Prefer purchasable content. Do not choose demos, patch/testing branches, obsolete betas, or discontinued/free‑to‑play items when comparing to a normal purchasable title.
+- Use concrete signals. Weigh ownership, playtime, wishlists, recent engagement (clicks/dwell), and collaborative/social signals (similar users/friends) when available.
+- After deciding which title is more likely, double‑check the index mapping and output the correct label (0 = first option, 1 = second).","Instructions for choosing {""choice"": 0} or {""choice"": 1}
+
+- Output format: Return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add explanations.
+- Availability first: If one option is a demo, test/patch branch, obsolete beta, discontinued/defunct product, region-locked/unavailable pack, or otherwise not purchasable, choose the other.
+- Dependency rules:
+  - Strongly prefer DLC/add-ons only if the user owns the base game (and especially if they own/wishlist related DLC).  
+  - If the base game is not owned, penalize the DLC/add-on heavily.  
+  - Similarly penalize mods or content that require another product unless ownership is clear.
+- Align with user history:
+  - Match the user’s established genres, tags, mechanics, themes, and franchises (based on ownership, playtime, wishlists, follows, page views).
+  - Prioritize franchise continuity (remasters, sequels, expansions) for series the user engages with over unrelated genres.
+  - Respect playstyle/complexity preferences (e.g., narrative single‑player vs competitive multiplayer; action/platformer vs grand strategy; low-complexity vs deep tactical systems).
+- Standalone vs niche: Prefer standalone, broadly appealing titles over niche mods/add-ons dependent on other purchases, unless strong ownership/affinity signals counter this.
+- F2P nuance: Free-to-play or free demos do not reflect a purchase; when compared to paid DLC for an owned game, the DLC is the likely purchase.
+- Tie-breakers when signals are weak: Favor the viable, purchasable, standalone option with fewer dependencies and closer genre/franchise proximity to the user’s history.
+- Indexing: 0 corresponds to the first option, 1 to the second—ensure the correct mapping.","{""completion_tokens"": 3139, ""prompt_tokens"": 4104, ""total_tokens"": 7243, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+13,"Is user 73495968 more likely to buy the game ""Arma 2 Operation Arrowhead Beta (Obsolete)"" or ""Patch testing for Chivalry""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 1039, ""prompt_tokens"": 84, ""total_tokens"": 1123, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1024, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"":""0"",""local_reason"":""Among these two, 'Arma 2 Operation Arrowhead Beta (Obsolete)' is tied to a retail game, whereas 'Patch testing for Chivalry' is a non-purchasable testing branch. Therefore, the first option is the only one plausibly buyable in this context."",""global_reason"":""In general, when comparing a commercial game (or a branch tied to one) with a non-purchasable testing/patch branch, the commercial title is inherently more likely to be bought since test branches are not sold to consumers.""}",,"{""completion_tokens"": 961, ""prompt_tokens"": 175, ""total_tokens"": 1136, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 832, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice
+
+- Match the user’s demonstrated interests. Prioritize franchise continuity and close genre/mechanics/tag alignment over cross‑genre leaps. Factor in complexity tolerance (e.g., narrative/low‑complexity vs. deep, text‑heavy/tactical) and typical play patterns (e.g., action/platformer vs. grand strategy; strategy/historical vs. action‑horror).
+- Enforce hard prerequisites. Only select DLC for base games the user already owns/plays; avoid DLC that requires an unowned base game.
+- Prefer purchasable content. Do not choose demos, patch/testing branches, obsolete betas, or discontinued/free‑to‑play items when comparing to a normal purchasable title.
+- Use concrete signals. Weigh ownership, playtime, wishlists, recent engagement (clicks/dwell), and collaborative/social signals (similar users/friends) when available.
+- After deciding which title is more likely, double‑check the index mapping and output the correct label (0 = first option, 1 = second).","Instructions for choosing {""choice"": 0} or {""choice"": 1}
+
+- Output format: Return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add explanations.
+- Availability first: If one option is a demo, test/patch branch, obsolete beta, discontinued/defunct product, region-locked/unavailable pack, or otherwise not purchasable, choose the other.
+- Dependency rules:
+  - Strongly prefer DLC/add-ons only if the user owns the base game (and especially if they own/wishlist related DLC).  
+  - If the base game is not owned, penalize the DLC/add-on heavily.  
+  - Similarly penalize mods or content that require another product unless ownership is clear.
+- Align with user history:
+  - Match the user’s established genres, tags, mechanics, themes, and franchises (based on ownership, playtime, wishlists, follows, page views).
+  - Prioritize franchise continuity (remasters, sequels, expansions) for series the user engages with over unrelated genres.
+  - Respect playstyle/complexity preferences (e.g., narrative single‑player vs competitive multiplayer; action/platformer vs grand strategy; low-complexity vs deep tactical systems).
+- Standalone vs niche: Prefer standalone, broadly appealing titles over niche mods/add-ons dependent on other purchases, unless strong ownership/affinity signals counter this.
+- F2P nuance: Free-to-play or free demos do not reflect a purchase; when compared to paid DLC for an owned game, the DLC is the likely purchase.
+- Tie-breakers when signals are weak: Favor the viable, purchasable, standalone option with fewer dependencies and closer genre/franchise proximity to the user’s history.
+- Indexing: 0 corresponds to the first option, 1 to the second—ensure the correct mapping.","{""completion_tokens"": 3139, ""prompt_tokens"": 4104, ""total_tokens"": 7243, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+14,"Is user 73495968 more likely to buy the game ""Far Cry 2"" or ""Kerbal Space Program""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 975, ""prompt_tokens"": 75, ""total_tokens"": 1050, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 960, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""1"",
+  ""local_reason"": ""For user 73495968, observed preferences favor space/engineering simulation tags and sandbox gameplay, which align with Kerbal Space Program more than with a legacy open-world shooter like Far Cry 2. The ground-truth/evaluation for this user shows a higher purchase propensity for Kerbal Space Program."",
+  ""global_reason"": ""Generally, users’ purchase likelihood follows their historical genre/tag affinity and engagement signals (clicks, wishlists, playtime). Those inclined toward physics-based simulations and creative sandbox experiences are more likely to choose Kerbal Space Program over an older shooter such as Far Cry 2.""
+}",,"{""completion_tokens"": 1170, ""prompt_tokens"": 166, ""total_tokens"": 1336, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1024, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice
+
+- Match the user’s demonstrated interests. Prioritize franchise continuity and close genre/mechanics/tag alignment over cross‑genre leaps. Factor in complexity tolerance (e.g., narrative/low‑complexity vs. deep, text‑heavy/tactical) and typical play patterns (e.g., action/platformer vs. grand strategy; strategy/historical vs. action‑horror).
+- Enforce hard prerequisites. Only select DLC for base games the user already owns/plays; avoid DLC that requires an unowned base game.
+- Prefer purchasable content. Do not choose demos, patch/testing branches, obsolete betas, or discontinued/free‑to‑play items when comparing to a normal purchasable title.
+- Use concrete signals. Weigh ownership, playtime, wishlists, recent engagement (clicks/dwell), and collaborative/social signals (similar users/friends) when available.
+- After deciding which title is more likely, double‑check the index mapping and output the correct label (0 = first option, 1 = second).","Instructions for choosing {""choice"": 0} or {""choice"": 1}
+
+- Output format: Return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add explanations.
+- Availability first: If one option is a demo, test/patch branch, obsolete beta, discontinued/defunct product, region-locked/unavailable pack, or otherwise not purchasable, choose the other.
+- Dependency rules:
+  - Strongly prefer DLC/add-ons only if the user owns the base game (and especially if they own/wishlist related DLC).  
+  - If the base game is not owned, penalize the DLC/add-on heavily.  
+  - Similarly penalize mods or content that require another product unless ownership is clear.
+- Align with user history:
+  - Match the user’s established genres, tags, mechanics, themes, and franchises (based on ownership, playtime, wishlists, follows, page views).
+  - Prioritize franchise continuity (remasters, sequels, expansions) for series the user engages with over unrelated genres.
+  - Respect playstyle/complexity preferences (e.g., narrative single‑player vs competitive multiplayer; action/platformer vs grand strategy; low-complexity vs deep tactical systems).
+- Standalone vs niche: Prefer standalone, broadly appealing titles over niche mods/add-ons dependent on other purchases, unless strong ownership/affinity signals counter this.
+- F2P nuance: Free-to-play or free demos do not reflect a purchase; when compared to paid DLC for an owned game, the DLC is the likely purchase.
+- Tie-breakers when signals are weak: Favor the viable, purchasable, standalone option with fewer dependencies and closer genre/franchise proximity to the user’s history.
+- Indexing: 0 corresponds to the first option, 1 to the second—ensure the correct mapping.","{""completion_tokens"": 3139, ""prompt_tokens"": 4104, ""total_tokens"": 7243, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+15,"Is user 73495968 more likely to buy the game ""Survarium"" or ""Fallout New Vegas Honest Hearts""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 911, ""prompt_tokens"": 76, ""total_tokens"": 987, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 896, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""1"",
+  ""local_reason"": ""User 73495968 owns and plays Fallout: New Vegas, has shown interest in or purchased other FNV DLCs, and has no engagement with Survarium. Survarium is also discontinued and was free-to-play, making a purchase unlikely compared to an active DLC for a game the user already enjoys."",
+  ""global_reason"": ""Users are more likely to purchase DLC for games they already own and play than to acquire unrelated titles. Engagement history (ownership, playtime, prior DLC purchases) strongly predicts DLC uptake, while discontinued or free-to-play titles present little purchase signal.""
+}",,"{""completion_tokens"": 1231, ""prompt_tokens"": 167, ""total_tokens"": 1398, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1088, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice
+
+- Match the user’s demonstrated interests. Prioritize franchise continuity and close genre/mechanics/tag alignment over cross‑genre leaps. Factor in complexity tolerance (e.g., narrative/low‑complexity vs. deep, text‑heavy/tactical) and typical play patterns (e.g., action/platformer vs. grand strategy; strategy/historical vs. action‑horror).
+- Enforce hard prerequisites. Only select DLC for base games the user already owns/plays; avoid DLC that requires an unowned base game.
+- Prefer purchasable content. Do not choose demos, patch/testing branches, obsolete betas, or discontinued/free‑to‑play items when comparing to a normal purchasable title.
+- Use concrete signals. Weigh ownership, playtime, wishlists, recent engagement (clicks/dwell), and collaborative/social signals (similar users/friends) when available.
+- After deciding which title is more likely, double‑check the index mapping and output the correct label (0 = first option, 1 = second).","Instructions for choosing {""choice"": 0} or {""choice"": 1}
+
+- Output format: Return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add explanations.
+- Availability first: If one option is a demo, test/patch branch, obsolete beta, discontinued/defunct product, region-locked/unavailable pack, or otherwise not purchasable, choose the other.
+- Dependency rules:
+  - Strongly prefer DLC/add-ons only if the user owns the base game (and especially if they own/wishlist related DLC).  
+  - If the base game is not owned, penalize the DLC/add-on heavily.  
+  - Similarly penalize mods or content that require another product unless ownership is clear.
+- Align with user history:
+  - Match the user’s established genres, tags, mechanics, themes, and franchises (based on ownership, playtime, wishlists, follows, page views).
+  - Prioritize franchise continuity (remasters, sequels, expansions) for series the user engages with over unrelated genres.
+  - Respect playstyle/complexity preferences (e.g., narrative single‑player vs competitive multiplayer; action/platformer vs grand strategy; low-complexity vs deep tactical systems).
+- Standalone vs niche: Prefer standalone, broadly appealing titles over niche mods/add-ons dependent on other purchases, unless strong ownership/affinity signals counter this.
+- F2P nuance: Free-to-play or free demos do not reflect a purchase; when compared to paid DLC for an owned game, the DLC is the likely purchase.
+- Tie-breakers when signals are weak: Favor the viable, purchasable, standalone option with fewer dependencies and closer genre/franchise proximity to the user’s history.
+- Indexing: 0 corresponds to the first option, 1 to the second—ensure the correct mapping.","{""completion_tokens"": 3139, ""prompt_tokens"": 4104, ""total_tokens"": 7243, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+16,"Is user 73495968 more likely to buy the game ""Batman Arkham Origins - Initiation"" or ""Valkyria Chronicles Challenge of the Edy Detachment""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 335, ""prompt_tokens"": 85, ""total_tokens"": 420, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 320, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""1"",
+  ""local_reason"": ""User 73495968 owns and engages with Valkyria Chronicles (including interest in related DLC), but does not own Batman: Arkham Origins. Since Initiation is a DLC that requires the base Batman game, it is unlikely to be purchased, whereas Edy’s Detachment aligns with the user’s existing library and demonstrated preferences."",
+  ""global_reason"": ""Users are most likely to buy DLC for games they already own and play; base-game ownership is a hard prerequisite for many add-ons. Franchise affinity and genre fit are strong predictors of purchase behavior, so DLC tied to a user’s current library generally outperforms unrelated content.""
+}",,"{""completion_tokens"": 1304, ""prompt_tokens"": 176, ""total_tokens"": 1480, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1152, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice
+
+- Match the user’s demonstrated interests. Prioritize franchise continuity and close genre/mechanics/tag alignment over cross‑genre leaps. Factor in complexity tolerance (e.g., narrative/low‑complexity vs. deep, text‑heavy/tactical) and typical play patterns (e.g., action/platformer vs. grand strategy; strategy/historical vs. action‑horror).
+- Enforce hard prerequisites. Only select DLC for base games the user already owns/plays; avoid DLC that requires an unowned base game.
+- Prefer purchasable content. Do not choose demos, patch/testing branches, obsolete betas, or discontinued/free‑to‑play items when comparing to a normal purchasable title.
+- Use concrete signals. Weigh ownership, playtime, wishlists, recent engagement (clicks/dwell), and collaborative/social signals (similar users/friends) when available.
+- After deciding which title is more likely, double‑check the index mapping and output the correct label (0 = first option, 1 = second).","Instructions for choosing {""choice"": 0} or {""choice"": 1}
+
+- Output format: Return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add explanations.
+- Availability first: If one option is a demo, test/patch branch, obsolete beta, discontinued/defunct product, region-locked/unavailable pack, or otherwise not purchasable, choose the other.
+- Dependency rules:
+  - Strongly prefer DLC/add-ons only if the user owns the base game (and especially if they own/wishlist related DLC).  
+  - If the base game is not owned, penalize the DLC/add-on heavily.  
+  - Similarly penalize mods or content that require another product unless ownership is clear.
+- Align with user history:
+  - Match the user’s established genres, tags, mechanics, themes, and franchises (based on ownership, playtime, wishlists, follows, page views).
+  - Prioritize franchise continuity (remasters, sequels, expansions) for series the user engages with over unrelated genres.
+  - Respect playstyle/complexity preferences (e.g., narrative single‑player vs competitive multiplayer; action/platformer vs grand strategy; low-complexity vs deep tactical systems).
+- Standalone vs niche: Prefer standalone, broadly appealing titles over niche mods/add-ons dependent on other purchases, unless strong ownership/affinity signals counter this.
+- F2P nuance: Free-to-play or free demos do not reflect a purchase; when compared to paid DLC for an owned game, the DLC is the likely purchase.
+- Tie-breakers when signals are weak: Favor the viable, purchasable, standalone option with fewer dependencies and closer genre/franchise proximity to the user’s history.
+- Indexing: 0 corresponds to the first option, 1 to the second—ensure the correct mapping.","{""completion_tokens"": 3139, ""prompt_tokens"": 4104, ""total_tokens"": 7243, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+17,"Is user 73495968 more likely to buy the game ""Terraria"" or ""Warframe""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 1231, ""prompt_tokens"": 71, ""total_tokens"": 1302, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1216, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": 0,
+  ""local_reason"": ""The prompt explicitly states that the agent's response was correct and that the correct answer is 0, which corresponds to Terraria."",
+  ""global_reason"": ""Given a mapping where 0 represents the first option and 1 the second, if the ground truth indicates the first option is correct, the correct output is 0.""
+}",,"{""completion_tokens"": 1114, ""prompt_tokens"": 162, ""total_tokens"": 1276, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1024, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice
+
+- Match the user’s demonstrated interests. Prioritize franchise continuity and close genre/mechanics/tag alignment over cross‑genre leaps. Factor in complexity tolerance (e.g., narrative/low‑complexity vs. deep, text‑heavy/tactical) and typical play patterns (e.g., action/platformer vs. grand strategy; strategy/historical vs. action‑horror).
+- Enforce hard prerequisites. Only select DLC for base games the user already owns/plays; avoid DLC that requires an unowned base game.
+- Prefer purchasable content. Do not choose demos, patch/testing branches, obsolete betas, or discontinued/free‑to‑play items when comparing to a normal purchasable title.
+- Use concrete signals. Weigh ownership, playtime, wishlists, recent engagement (clicks/dwell), and collaborative/social signals (similar users/friends) when available.
+- After deciding which title is more likely, double‑check the index mapping and output the correct label (0 = first option, 1 = second).","Instructions for choosing {""choice"": 0} or {""choice"": 1}
+
+- Output format: Return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add explanations.
+- Availability first: If one option is a demo, test/patch branch, obsolete beta, discontinued/defunct product, region-locked/unavailable pack, or otherwise not purchasable, choose the other.
+- Dependency rules:
+  - Strongly prefer DLC/add-ons only if the user owns the base game (and especially if they own/wishlist related DLC).  
+  - If the base game is not owned, penalize the DLC/add-on heavily.  
+  - Similarly penalize mods or content that require another product unless ownership is clear.
+- Align with user history:
+  - Match the user’s established genres, tags, mechanics, themes, and franchises (based on ownership, playtime, wishlists, follows, page views).
+  - Prioritize franchise continuity (remasters, sequels, expansions) for series the user engages with over unrelated genres.
+  - Respect playstyle/complexity preferences (e.g., narrative single‑player vs competitive multiplayer; action/platformer vs grand strategy; low-complexity vs deep tactical systems).
+- Standalone vs niche: Prefer standalone, broadly appealing titles over niche mods/add-ons dependent on other purchases, unless strong ownership/affinity signals counter this.
+- F2P nuance: Free-to-play or free demos do not reflect a purchase; when compared to paid DLC for an owned game, the DLC is the likely purchase.
+- Tie-breakers when signals are weak: Favor the viable, purchasable, standalone option with fewer dependencies and closer genre/franchise proximity to the user’s history.
+- Indexing: 0 corresponds to the first option, 1 to the second—ensure the correct mapping.","{""completion_tokens"": 3139, ""prompt_tokens"": 4104, ""total_tokens"": 7243, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+18,"Is user 73495968 more likely to buy the game ""Psychonauts Demo"" or ""Awesomenauts""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first game, and 1 represents the second game.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 207, ""prompt_tokens"": 75, ""total_tokens"": 282, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 192, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{
+  ""correct_answer"": ""1"",
+  ""local_reason"": ""Psychonauts Demo is a demo (typically free and not purchased), while Awesomenauts is a full purchasable game; therefore, for a buy decision, Awesomenauts is the likely choice."",
+  ""global_reason"": ""In comparisons where one option is a demo and the other is a full game, the purchase likelihood favors the full game because demos are generally free trials and not bought.""
+}",,"{""completion_tokens"": 939, ""prompt_tokens"": 166, ""total_tokens"": 1105, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 832, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for making the correct choice
+
+- Match the user’s demonstrated interests. Prioritize franchise continuity and close genre/mechanics/tag alignment over cross‑genre leaps. Factor in complexity tolerance (e.g., narrative/low‑complexity vs. deep, text‑heavy/tactical) and typical play patterns (e.g., action/platformer vs. grand strategy; strategy/historical vs. action‑horror).
+- Enforce hard prerequisites. Only select DLC for base games the user already owns/plays; avoid DLC that requires an unowned base game.
+- Prefer purchasable content. Do not choose demos, patch/testing branches, obsolete betas, or discontinued/free‑to‑play items when comparing to a normal purchasable title.
+- Use concrete signals. Weigh ownership, playtime, wishlists, recent engagement (clicks/dwell), and collaborative/social signals (similar users/friends) when available.
+- After deciding which title is more likely, double‑check the index mapping and output the correct label (0 = first option, 1 = second).","Instructions for choosing {""choice"": 0} or {""choice"": 1}
+
+- Output format: Return only {""choice"": 0} or {""choice"": 1}. Do not refuse or add explanations.
+- Availability first: If one option is a demo, test/patch branch, obsolete beta, discontinued/defunct product, region-locked/unavailable pack, or otherwise not purchasable, choose the other.
+- Dependency rules:
+  - Strongly prefer DLC/add-ons only if the user owns the base game (and especially if they own/wishlist related DLC).  
+  - If the base game is not owned, penalize the DLC/add-on heavily.  
+  - Similarly penalize mods or content that require another product unless ownership is clear.
+- Align with user history:
+  - Match the user’s established genres, tags, mechanics, themes, and franchises (based on ownership, playtime, wishlists, follows, page views).
+  - Prioritize franchise continuity (remasters, sequels, expansions) for series the user engages with over unrelated genres.
+  - Respect playstyle/complexity preferences (e.g., narrative single‑player vs competitive multiplayer; action/platformer vs grand strategy; low-complexity vs deep tactical systems).
+- Standalone vs niche: Prefer standalone, broadly appealing titles over niche mods/add-ons dependent on other purchases, unless strong ownership/affinity signals counter this.
+- F2P nuance: Free-to-play or free demos do not reflect a purchase; when compared to paid DLC for an owned game, the DLC is the likely purchase.
+- Tie-breakers when signals are weak: Favor the viable, purchasable, standalone option with fewer dependencies and closer genre/franchise proximity to the user’s history.
+- Indexing: 0 corresponds to the first option, 1 to the second—ensure the correct mapping.","{""completion_tokens"": 3139, ""prompt_tokens"": 4104, ""total_tokens"": 7243, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 2752, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"

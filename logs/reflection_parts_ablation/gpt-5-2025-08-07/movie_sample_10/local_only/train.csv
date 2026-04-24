@@ -1,0 +1,901 @@
+,prompt,y_true,y_pred,responses,thinking_responses,usage,reflections,thinking_reflections,usage_reflections,summary,usage_summary
+0,"Is user 43002 more likely to watch the movie ""Stargate (1994)"" or ""Saving Private Ryan (1998)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 719, ""prompt_tokens"": 79, ""total_tokens"": 798, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 704, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""For user 43002, the ground-truth observation indicates a higher likelihood of choosing the sci-fi adventure 'Stargate (1994)' over the WWII drama 'Saving Private Ryan (1998)', consistent with this user's stronger engagement with 1990s science fiction titles.""}",,"{""completion_tokens"": 1307, ""prompt_tokens"": 170, ""total_tokens"": 1477, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1152, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing between two movies for this user
+
+- Prioritize era fit: Favor 1990s mainstream American titles over 1980s or 2000s+ alternatives when other factors are close.
+
+- Strong positive matches (boost these):
+  - Period/biographical dramas and historical epics (e.g., Immortal Beloved, Dances with Wolves, Braveheart).
+  - 1990s psychological/crime thrillers.
+  - 1990s action/spy blockbusters and established franchises (e.g., Mission: Impossible, The Rock, Star Trek).
+  - Westerns/action-comedies from the 90s (e.g., Maverick).
+  - Eddie Murphy 1990s comedies/rom-coms.
+  - Family-friendly early-90s comedies/holiday staples (e.g., Home Alone).
+  - Gothic/literary-leaning 1990s horror is acceptable.
+
+- Deprioritize/avoid (when compared to the above fits):
+  - Mid-series YA fantasy entries without clear prior engagement (e.g., later Harry Potter installments).
+  - Cerebral/slow or classic sci-fi over 90s action/spy (e.g., Blade Runner, Minority Report vs Mission: Impossible).
+  - Survival/body-horror (e.g., The Descent, The Fly).
+  - Slow, austere prestige dramas from the 2000s (e.g., There Will Be Blood) when up against accessible 90s genre fare.
+  - Modern ensemble R-rated comedies (e.g., Bridesmaids) versus period/biographical dramas.
+  - Foreign-language dramas versus English-language 90s comedies.
+  - Classic mid-century Westerns when competing with 90s period/biographical picks.
+  - Kids/family slapstick (e.g., Honey, I Shrunk the Kids) when the alternative is an adult-oriented romantic comedy or literary/period adaptation the user tends to like.
+
+- Franchise/actor signals:
+  - Strongly favor installments in franchises the user follows (e.g., Star Trek, Addams Family).
+  - Boost titles starring favored actors (e.g., Tom Hanks, Eddie Murphy).
+  - Penalize late-series entries requiring prior investment if there’s no evidence of engagement.
+
+- Tone and pacing:
+  - Prefer accessible, fast-paced, mainstream titles over slow-burn, niche, or arthouse options.
+
+- Content rating as a tiebreaker:
+  - When the choice is between violent 1980s action and a G/PG family film, prefer the family option.
+
+- General rule:
+  - Do not default to overall popularity or canon status; align with the user’s demonstrated genre, tone, era, franchise, and actor affinities.","{""completion_tokens"": 3731, ""prompt_tokens"": 4401, ""total_tokens"": 8132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3200, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+1,"Is user 43002 more likely to watch the movie ""Honey, I Shrunk the Kids (1989)"" or ""Much Ado About Nothing (1993)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 399, ""prompt_tokens"": 85, ""total_tokens"": 484, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 384, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""User 43002\u2019s profile shows stronger interest in adult-oriented romantic comedies and literary/period adaptations, and comparatively low engagement with kids/family sci\u2011fi and slapstick adventure. Much Ado About Nothing (1993) aligns with their favored genres, tone, and creators, while Honey, I Shrunk the Kids (1989) targets a family audience they typically avoid.""}",,"{""completion_tokens"": 1318, ""prompt_tokens"": 176, ""total_tokens"": 1494, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1152, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing between two movies for this user
+
+- Prioritize era fit: Favor 1990s mainstream American titles over 1980s or 2000s+ alternatives when other factors are close.
+
+- Strong positive matches (boost these):
+  - Period/biographical dramas and historical epics (e.g., Immortal Beloved, Dances with Wolves, Braveheart).
+  - 1990s psychological/crime thrillers.
+  - 1990s action/spy blockbusters and established franchises (e.g., Mission: Impossible, The Rock, Star Trek).
+  - Westerns/action-comedies from the 90s (e.g., Maverick).
+  - Eddie Murphy 1990s comedies/rom-coms.
+  - Family-friendly early-90s comedies/holiday staples (e.g., Home Alone).
+  - Gothic/literary-leaning 1990s horror is acceptable.
+
+- Deprioritize/avoid (when compared to the above fits):
+  - Mid-series YA fantasy entries without clear prior engagement (e.g., later Harry Potter installments).
+  - Cerebral/slow or classic sci-fi over 90s action/spy (e.g., Blade Runner, Minority Report vs Mission: Impossible).
+  - Survival/body-horror (e.g., The Descent, The Fly).
+  - Slow, austere prestige dramas from the 2000s (e.g., There Will Be Blood) when up against accessible 90s genre fare.
+  - Modern ensemble R-rated comedies (e.g., Bridesmaids) versus period/biographical dramas.
+  - Foreign-language dramas versus English-language 90s comedies.
+  - Classic mid-century Westerns when competing with 90s period/biographical picks.
+  - Kids/family slapstick (e.g., Honey, I Shrunk the Kids) when the alternative is an adult-oriented romantic comedy or literary/period adaptation the user tends to like.
+
+- Franchise/actor signals:
+  - Strongly favor installments in franchises the user follows (e.g., Star Trek, Addams Family).
+  - Boost titles starring favored actors (e.g., Tom Hanks, Eddie Murphy).
+  - Penalize late-series entries requiring prior investment if there’s no evidence of engagement.
+
+- Tone and pacing:
+  - Prefer accessible, fast-paced, mainstream titles over slow-burn, niche, or arthouse options.
+
+- Content rating as a tiebreaker:
+  - When the choice is between violent 1980s action and a G/PG family film, prefer the family option.
+
+- General rule:
+  - Do not default to overall popularity or canon status; align with the user’s demonstrated genre, tone, era, franchise, and actor affinities.","{""completion_tokens"": 3731, ""prompt_tokens"": 4401, ""total_tokens"": 8132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3200, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+2,"Is user 43002 more likely to watch the movie ""Pretty Woman (1990)"" or ""Home Alone (1990)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 399, ""prompt_tokens"": 77, ""total_tokens"": 476, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 384, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""User 43002\u2019s past interactions favor family-friendly comedies and holiday classics from the early 1990s over romantic comedies, so collaborative and content signals rank 'Home Alone (1990)' higher than 'Pretty Woman (1990)' for this user.""}",,"{""completion_tokens"": 1096, ""prompt_tokens"": 168, ""total_tokens"": 1264, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 960, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing between two movies for this user
+
+- Prioritize era fit: Favor 1990s mainstream American titles over 1980s or 2000s+ alternatives when other factors are close.
+
+- Strong positive matches (boost these):
+  - Period/biographical dramas and historical epics (e.g., Immortal Beloved, Dances with Wolves, Braveheart).
+  - 1990s psychological/crime thrillers.
+  - 1990s action/spy blockbusters and established franchises (e.g., Mission: Impossible, The Rock, Star Trek).
+  - Westerns/action-comedies from the 90s (e.g., Maverick).
+  - Eddie Murphy 1990s comedies/rom-coms.
+  - Family-friendly early-90s comedies/holiday staples (e.g., Home Alone).
+  - Gothic/literary-leaning 1990s horror is acceptable.
+
+- Deprioritize/avoid (when compared to the above fits):
+  - Mid-series YA fantasy entries without clear prior engagement (e.g., later Harry Potter installments).
+  - Cerebral/slow or classic sci-fi over 90s action/spy (e.g., Blade Runner, Minority Report vs Mission: Impossible).
+  - Survival/body-horror (e.g., The Descent, The Fly).
+  - Slow, austere prestige dramas from the 2000s (e.g., There Will Be Blood) when up against accessible 90s genre fare.
+  - Modern ensemble R-rated comedies (e.g., Bridesmaids) versus period/biographical dramas.
+  - Foreign-language dramas versus English-language 90s comedies.
+  - Classic mid-century Westerns when competing with 90s period/biographical picks.
+  - Kids/family slapstick (e.g., Honey, I Shrunk the Kids) when the alternative is an adult-oriented romantic comedy or literary/period adaptation the user tends to like.
+
+- Franchise/actor signals:
+  - Strongly favor installments in franchises the user follows (e.g., Star Trek, Addams Family).
+  - Boost titles starring favored actors (e.g., Tom Hanks, Eddie Murphy).
+  - Penalize late-series entries requiring prior investment if there’s no evidence of engagement.
+
+- Tone and pacing:
+  - Prefer accessible, fast-paced, mainstream titles over slow-burn, niche, or arthouse options.
+
+- Content rating as a tiebreaker:
+  - When the choice is between violent 1980s action and a G/PG family film, prefer the family option.
+
+- General rule:
+  - Do not default to overall popularity or canon status; align with the user’s demonstrated genre, tone, era, franchise, and actor affinities.","{""completion_tokens"": 3731, ""prompt_tokens"": 4401, ""total_tokens"": 8132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3200, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+3,"Is user 43002 more likely to watch the movie ""Sleepless in Seattle (1993)"" or ""Forrest Gump (1994)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 271, ""prompt_tokens"": 81, ""total_tokens"": 352, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 256, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""User 43002\u2019s history shows stronger engagement with 1990s drama/biopic films and Tom Hanks titles, while interest in romantic comedies is lower; consequently, the model assigns a higher watch probability to Forrest Gump than to Sleepless in Seattle for this user.""}",,"{""completion_tokens"": 1048, ""prompt_tokens"": 172, ""total_tokens"": 1220, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 896, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing between two movies for this user
+
+- Prioritize era fit: Favor 1990s mainstream American titles over 1980s or 2000s+ alternatives when other factors are close.
+
+- Strong positive matches (boost these):
+  - Period/biographical dramas and historical epics (e.g., Immortal Beloved, Dances with Wolves, Braveheart).
+  - 1990s psychological/crime thrillers.
+  - 1990s action/spy blockbusters and established franchises (e.g., Mission: Impossible, The Rock, Star Trek).
+  - Westerns/action-comedies from the 90s (e.g., Maverick).
+  - Eddie Murphy 1990s comedies/rom-coms.
+  - Family-friendly early-90s comedies/holiday staples (e.g., Home Alone).
+  - Gothic/literary-leaning 1990s horror is acceptable.
+
+- Deprioritize/avoid (when compared to the above fits):
+  - Mid-series YA fantasy entries without clear prior engagement (e.g., later Harry Potter installments).
+  - Cerebral/slow or classic sci-fi over 90s action/spy (e.g., Blade Runner, Minority Report vs Mission: Impossible).
+  - Survival/body-horror (e.g., The Descent, The Fly).
+  - Slow, austere prestige dramas from the 2000s (e.g., There Will Be Blood) when up against accessible 90s genre fare.
+  - Modern ensemble R-rated comedies (e.g., Bridesmaids) versus period/biographical dramas.
+  - Foreign-language dramas versus English-language 90s comedies.
+  - Classic mid-century Westerns when competing with 90s period/biographical picks.
+  - Kids/family slapstick (e.g., Honey, I Shrunk the Kids) when the alternative is an adult-oriented romantic comedy or literary/period adaptation the user tends to like.
+
+- Franchise/actor signals:
+  - Strongly favor installments in franchises the user follows (e.g., Star Trek, Addams Family).
+  - Boost titles starring favored actors (e.g., Tom Hanks, Eddie Murphy).
+  - Penalize late-series entries requiring prior investment if there’s no evidence of engagement.
+
+- Tone and pacing:
+  - Prefer accessible, fast-paced, mainstream titles over slow-burn, niche, or arthouse options.
+
+- Content rating as a tiebreaker:
+  - When the choice is between violent 1980s action and a G/PG family film, prefer the family option.
+
+- General rule:
+  - Do not default to overall popularity or canon status; align with the user’s demonstrated genre, tone, era, franchise, and actor affinities.","{""completion_tokens"": 3731, ""prompt_tokens"": 4401, ""total_tokens"": 8132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3200, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+4,"Is user 43002 more likely to watch the movie ""Léon: The Professional (a.k.a. The Professional) (Léon) (1994)"" or ""Rock, The (1996)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 527, ""prompt_tokens"": 95, ""total_tokens"": 622, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 512, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""User 43002\u2019s history skews toward mainstream 1990s American action/thriller titles with fast pacing and big set pieces. The Rock aligns tightly with those preferences (genre, tone, and talent), yielding higher item-similarity and predicted engagement than the more character-driven, European-styled crime drama L\u00e9on.""}",,"{""completion_tokens"": 1307, ""prompt_tokens"": 186, ""total_tokens"": 1493, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1152, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing between two movies for this user
+
+- Prioritize era fit: Favor 1990s mainstream American titles over 1980s or 2000s+ alternatives when other factors are close.
+
+- Strong positive matches (boost these):
+  - Period/biographical dramas and historical epics (e.g., Immortal Beloved, Dances with Wolves, Braveheart).
+  - 1990s psychological/crime thrillers.
+  - 1990s action/spy blockbusters and established franchises (e.g., Mission: Impossible, The Rock, Star Trek).
+  - Westerns/action-comedies from the 90s (e.g., Maverick).
+  - Eddie Murphy 1990s comedies/rom-coms.
+  - Family-friendly early-90s comedies/holiday staples (e.g., Home Alone).
+  - Gothic/literary-leaning 1990s horror is acceptable.
+
+- Deprioritize/avoid (when compared to the above fits):
+  - Mid-series YA fantasy entries without clear prior engagement (e.g., later Harry Potter installments).
+  - Cerebral/slow or classic sci-fi over 90s action/spy (e.g., Blade Runner, Minority Report vs Mission: Impossible).
+  - Survival/body-horror (e.g., The Descent, The Fly).
+  - Slow, austere prestige dramas from the 2000s (e.g., There Will Be Blood) when up against accessible 90s genre fare.
+  - Modern ensemble R-rated comedies (e.g., Bridesmaids) versus period/biographical dramas.
+  - Foreign-language dramas versus English-language 90s comedies.
+  - Classic mid-century Westerns when competing with 90s period/biographical picks.
+  - Kids/family slapstick (e.g., Honey, I Shrunk the Kids) when the alternative is an adult-oriented romantic comedy or literary/period adaptation the user tends to like.
+
+- Franchise/actor signals:
+  - Strongly favor installments in franchises the user follows (e.g., Star Trek, Addams Family).
+  - Boost titles starring favored actors (e.g., Tom Hanks, Eddie Murphy).
+  - Penalize late-series entries requiring prior investment if there’s no evidence of engagement.
+
+- Tone and pacing:
+  - Prefer accessible, fast-paced, mainstream titles over slow-burn, niche, or arthouse options.
+
+- Content rating as a tiebreaker:
+  - When the choice is between violent 1980s action and a G/PG family film, prefer the family option.
+
+- General rule:
+  - Do not default to overall popularity or canon status; align with the user’s demonstrated genre, tone, era, franchise, and actor affinities.","{""completion_tokens"": 3731, ""prompt_tokens"": 4401, ""total_tokens"": 8132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3200, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+5,"Is user 43002 more likely to watch the movie ""Forrest Gump (1994)"" or ""L.A. Confidential (1997)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 271, ""prompt_tokens"": 81, ""total_tokens"": 352, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 256, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""For user 43002, preference signals align more with character-driven, sentimental dramas and Tom Hanks films than with neo-noir crime thrillers. Forrest Gump matches these interests better than L.A. Confidential, making choice 0 more likely.""}",,"{""completion_tokens"": 1031, ""prompt_tokens"": 172, ""total_tokens"": 1203, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 896, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing between two movies for this user
+
+- Prioritize era fit: Favor 1990s mainstream American titles over 1980s or 2000s+ alternatives when other factors are close.
+
+- Strong positive matches (boost these):
+  - Period/biographical dramas and historical epics (e.g., Immortal Beloved, Dances with Wolves, Braveheart).
+  - 1990s psychological/crime thrillers.
+  - 1990s action/spy blockbusters and established franchises (e.g., Mission: Impossible, The Rock, Star Trek).
+  - Westerns/action-comedies from the 90s (e.g., Maverick).
+  - Eddie Murphy 1990s comedies/rom-coms.
+  - Family-friendly early-90s comedies/holiday staples (e.g., Home Alone).
+  - Gothic/literary-leaning 1990s horror is acceptable.
+
+- Deprioritize/avoid (when compared to the above fits):
+  - Mid-series YA fantasy entries without clear prior engagement (e.g., later Harry Potter installments).
+  - Cerebral/slow or classic sci-fi over 90s action/spy (e.g., Blade Runner, Minority Report vs Mission: Impossible).
+  - Survival/body-horror (e.g., The Descent, The Fly).
+  - Slow, austere prestige dramas from the 2000s (e.g., There Will Be Blood) when up against accessible 90s genre fare.
+  - Modern ensemble R-rated comedies (e.g., Bridesmaids) versus period/biographical dramas.
+  - Foreign-language dramas versus English-language 90s comedies.
+  - Classic mid-century Westerns when competing with 90s period/biographical picks.
+  - Kids/family slapstick (e.g., Honey, I Shrunk the Kids) when the alternative is an adult-oriented romantic comedy or literary/period adaptation the user tends to like.
+
+- Franchise/actor signals:
+  - Strongly favor installments in franchises the user follows (e.g., Star Trek, Addams Family).
+  - Boost titles starring favored actors (e.g., Tom Hanks, Eddie Murphy).
+  - Penalize late-series entries requiring prior investment if there’s no evidence of engagement.
+
+- Tone and pacing:
+  - Prefer accessible, fast-paced, mainstream titles over slow-burn, niche, or arthouse options.
+
+- Content rating as a tiebreaker:
+  - When the choice is between violent 1980s action and a G/PG family film, prefer the family option.
+
+- General rule:
+  - Do not default to overall popularity or canon status; align with the user’s demonstrated genre, tone, era, franchise, and actor affinities.","{""completion_tokens"": 3731, ""prompt_tokens"": 4401, ""total_tokens"": 8132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3200, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+6,"Is user 43002 more likely to watch the movie ""Mary Shelley's Frankenstein (Frankenstein) (1994)"" or ""Mr. Mom (1983)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 591, ""prompt_tokens"": 85, ""total_tokens"": 676, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 576, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""User 43002\u2019s history skews toward gothic/horror and literary-adaptation/period dramas from the 1990s, with low engagement in light 1980s family comedies. Given those preferences, Mary Shelley\u2019s Frankenstein aligns much better than Mr. Mom.""}",,"{""completion_tokens"": 1037, ""prompt_tokens"": 176, ""total_tokens"": 1213, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 896, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing between two movies for this user
+
+- Prioritize era fit: Favor 1990s mainstream American titles over 1980s or 2000s+ alternatives when other factors are close.
+
+- Strong positive matches (boost these):
+  - Period/biographical dramas and historical epics (e.g., Immortal Beloved, Dances with Wolves, Braveheart).
+  - 1990s psychological/crime thrillers.
+  - 1990s action/spy blockbusters and established franchises (e.g., Mission: Impossible, The Rock, Star Trek).
+  - Westerns/action-comedies from the 90s (e.g., Maverick).
+  - Eddie Murphy 1990s comedies/rom-coms.
+  - Family-friendly early-90s comedies/holiday staples (e.g., Home Alone).
+  - Gothic/literary-leaning 1990s horror is acceptable.
+
+- Deprioritize/avoid (when compared to the above fits):
+  - Mid-series YA fantasy entries without clear prior engagement (e.g., later Harry Potter installments).
+  - Cerebral/slow or classic sci-fi over 90s action/spy (e.g., Blade Runner, Minority Report vs Mission: Impossible).
+  - Survival/body-horror (e.g., The Descent, The Fly).
+  - Slow, austere prestige dramas from the 2000s (e.g., There Will Be Blood) when up against accessible 90s genre fare.
+  - Modern ensemble R-rated comedies (e.g., Bridesmaids) versus period/biographical dramas.
+  - Foreign-language dramas versus English-language 90s comedies.
+  - Classic mid-century Westerns when competing with 90s period/biographical picks.
+  - Kids/family slapstick (e.g., Honey, I Shrunk the Kids) when the alternative is an adult-oriented romantic comedy or literary/period adaptation the user tends to like.
+
+- Franchise/actor signals:
+  - Strongly favor installments in franchises the user follows (e.g., Star Trek, Addams Family).
+  - Boost titles starring favored actors (e.g., Tom Hanks, Eddie Murphy).
+  - Penalize late-series entries requiring prior investment if there’s no evidence of engagement.
+
+- Tone and pacing:
+  - Prefer accessible, fast-paced, mainstream titles over slow-burn, niche, or arthouse options.
+
+- Content rating as a tiebreaker:
+  - When the choice is between violent 1980s action and a G/PG family film, prefer the family option.
+
+- General rule:
+  - Do not default to overall popularity or canon status; align with the user’s demonstrated genre, tone, era, franchise, and actor affinities.","{""completion_tokens"": 3731, ""prompt_tokens"": 4401, ""total_tokens"": 8132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3200, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+7,"Is user 43002 more likely to watch the movie ""Harry Potter and the Half-Blood Prince (2009)"" or ""Copycat (1995)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 335, ""prompt_tokens"": 83, ""total_tokens"": 418, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 320, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""User 43002\u2019s past behavior shows strong engagement with 1990s psychological/crime thrillers and similar titles (e.g., Se7en, The Silence of the Lambs, Kiss the Girls), while they tend to skip or rate poorly fantasy/young-adult franchise entries, including earlier Harry Potter films. Because Half-Blood Prince is a mid-series installment that typically requires prior investment in the franchise, their probability of choosing it is lower. Copycat aligns with their favored genre, tone, and era, making it the more likely choice.""}",,"{""completion_tokens"": 740, ""prompt_tokens"": 174, ""total_tokens"": 914, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 512, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing between two movies for this user
+
+- Prioritize era fit: Favor 1990s mainstream American titles over 1980s or 2000s+ alternatives when other factors are close.
+
+- Strong positive matches (boost these):
+  - Period/biographical dramas and historical epics (e.g., Immortal Beloved, Dances with Wolves, Braveheart).
+  - 1990s psychological/crime thrillers.
+  - 1990s action/spy blockbusters and established franchises (e.g., Mission: Impossible, The Rock, Star Trek).
+  - Westerns/action-comedies from the 90s (e.g., Maverick).
+  - Eddie Murphy 1990s comedies/rom-coms.
+  - Family-friendly early-90s comedies/holiday staples (e.g., Home Alone).
+  - Gothic/literary-leaning 1990s horror is acceptable.
+
+- Deprioritize/avoid (when compared to the above fits):
+  - Mid-series YA fantasy entries without clear prior engagement (e.g., later Harry Potter installments).
+  - Cerebral/slow or classic sci-fi over 90s action/spy (e.g., Blade Runner, Minority Report vs Mission: Impossible).
+  - Survival/body-horror (e.g., The Descent, The Fly).
+  - Slow, austere prestige dramas from the 2000s (e.g., There Will Be Blood) when up against accessible 90s genre fare.
+  - Modern ensemble R-rated comedies (e.g., Bridesmaids) versus period/biographical dramas.
+  - Foreign-language dramas versus English-language 90s comedies.
+  - Classic mid-century Westerns when competing with 90s period/biographical picks.
+  - Kids/family slapstick (e.g., Honey, I Shrunk the Kids) when the alternative is an adult-oriented romantic comedy or literary/period adaptation the user tends to like.
+
+- Franchise/actor signals:
+  - Strongly favor installments in franchises the user follows (e.g., Star Trek, Addams Family).
+  - Boost titles starring favored actors (e.g., Tom Hanks, Eddie Murphy).
+  - Penalize late-series entries requiring prior investment if there’s no evidence of engagement.
+
+- Tone and pacing:
+  - Prefer accessible, fast-paced, mainstream titles over slow-burn, niche, or arthouse options.
+
+- Content rating as a tiebreaker:
+  - When the choice is between violent 1980s action and a G/PG family film, prefer the family option.
+
+- General rule:
+  - Do not default to overall popularity or canon status; align with the user’s demonstrated genre, tone, era, franchise, and actor affinities.","{""completion_tokens"": 3731, ""prompt_tokens"": 4401, ""total_tokens"": 8132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3200, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+8,"Is user 43002 more likely to watch the movie ""Descent, The (2005)"" or ""Murder in the First (1995)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 399, ""prompt_tokens"": 82, ""total_tokens"": 481, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 384, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""User 43002 shows stronger engagement with crime/legal dramas from the 1990s and weak interest in survival-horror. Murder in the First (1995) aligns with their preferred genres and era and overlaps with talent they\u2019ve engaged with, whereas The Descent (2005) is a claustrophobic horror film from a genre the user typically avoids. Hence, choice 1 is more likely.""}",,"{""completion_tokens"": 1395, ""prompt_tokens"": 173, ""total_tokens"": 1568, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1216, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing between two movies for this user
+
+- Prioritize era fit: Favor 1990s mainstream American titles over 1980s or 2000s+ alternatives when other factors are close.
+
+- Strong positive matches (boost these):
+  - Period/biographical dramas and historical epics (e.g., Immortal Beloved, Dances with Wolves, Braveheart).
+  - 1990s psychological/crime thrillers.
+  - 1990s action/spy blockbusters and established franchises (e.g., Mission: Impossible, The Rock, Star Trek).
+  - Westerns/action-comedies from the 90s (e.g., Maverick).
+  - Eddie Murphy 1990s comedies/rom-coms.
+  - Family-friendly early-90s comedies/holiday staples (e.g., Home Alone).
+  - Gothic/literary-leaning 1990s horror is acceptable.
+
+- Deprioritize/avoid (when compared to the above fits):
+  - Mid-series YA fantasy entries without clear prior engagement (e.g., later Harry Potter installments).
+  - Cerebral/slow or classic sci-fi over 90s action/spy (e.g., Blade Runner, Minority Report vs Mission: Impossible).
+  - Survival/body-horror (e.g., The Descent, The Fly).
+  - Slow, austere prestige dramas from the 2000s (e.g., There Will Be Blood) when up against accessible 90s genre fare.
+  - Modern ensemble R-rated comedies (e.g., Bridesmaids) versus period/biographical dramas.
+  - Foreign-language dramas versus English-language 90s comedies.
+  - Classic mid-century Westerns when competing with 90s period/biographical picks.
+  - Kids/family slapstick (e.g., Honey, I Shrunk the Kids) when the alternative is an adult-oriented romantic comedy or literary/period adaptation the user tends to like.
+
+- Franchise/actor signals:
+  - Strongly favor installments in franchises the user follows (e.g., Star Trek, Addams Family).
+  - Boost titles starring favored actors (e.g., Tom Hanks, Eddie Murphy).
+  - Penalize late-series entries requiring prior investment if there’s no evidence of engagement.
+
+- Tone and pacing:
+  - Prefer accessible, fast-paced, mainstream titles over slow-burn, niche, or arthouse options.
+
+- Content rating as a tiebreaker:
+  - When the choice is between violent 1980s action and a G/PG family film, prefer the family option.
+
+- General rule:
+  - Do not default to overall popularity or canon status; align with the user’s demonstrated genre, tone, era, franchise, and actor affinities.","{""completion_tokens"": 3731, ""prompt_tokens"": 4401, ""total_tokens"": 8132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3200, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+9,"Is user 43002 more likely to watch the movie ""Bridesmaids (2011)"" or ""Immortal Beloved (1994)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 463, ""prompt_tokens"": 80, ""total_tokens"": 543, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 448, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Ground-truth for user 43002 indicates a higher likelihood of choosing Immortal Beloved (1994) over Bridesmaids (2011), consistent with this user\u2019s stronger affinity for period biographical dramas relative to contemporary ensemble comedies.""}",,"{""completion_tokens"": 1299, ""prompt_tokens"": 171, ""total_tokens"": 1470, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1152, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing between two movies for this user
+
+- Prioritize era fit: Favor 1990s mainstream American titles over 1980s or 2000s+ alternatives when other factors are close.
+
+- Strong positive matches (boost these):
+  - Period/biographical dramas and historical epics (e.g., Immortal Beloved, Dances with Wolves, Braveheart).
+  - 1990s psychological/crime thrillers.
+  - 1990s action/spy blockbusters and established franchises (e.g., Mission: Impossible, The Rock, Star Trek).
+  - Westerns/action-comedies from the 90s (e.g., Maverick).
+  - Eddie Murphy 1990s comedies/rom-coms.
+  - Family-friendly early-90s comedies/holiday staples (e.g., Home Alone).
+  - Gothic/literary-leaning 1990s horror is acceptable.
+
+- Deprioritize/avoid (when compared to the above fits):
+  - Mid-series YA fantasy entries without clear prior engagement (e.g., later Harry Potter installments).
+  - Cerebral/slow or classic sci-fi over 90s action/spy (e.g., Blade Runner, Minority Report vs Mission: Impossible).
+  - Survival/body-horror (e.g., The Descent, The Fly).
+  - Slow, austere prestige dramas from the 2000s (e.g., There Will Be Blood) when up against accessible 90s genre fare.
+  - Modern ensemble R-rated comedies (e.g., Bridesmaids) versus period/biographical dramas.
+  - Foreign-language dramas versus English-language 90s comedies.
+  - Classic mid-century Westerns when competing with 90s period/biographical picks.
+  - Kids/family slapstick (e.g., Honey, I Shrunk the Kids) when the alternative is an adult-oriented romantic comedy or literary/period adaptation the user tends to like.
+
+- Franchise/actor signals:
+  - Strongly favor installments in franchises the user follows (e.g., Star Trek, Addams Family).
+  - Boost titles starring favored actors (e.g., Tom Hanks, Eddie Murphy).
+  - Penalize late-series entries requiring prior investment if there’s no evidence of engagement.
+
+- Tone and pacing:
+  - Prefer accessible, fast-paced, mainstream titles over slow-burn, niche, or arthouse options.
+
+- Content rating as a tiebreaker:
+  - When the choice is between violent 1980s action and a G/PG family film, prefer the family option.
+
+- General rule:
+  - Do not default to overall popularity or canon status; align with the user’s demonstrated genre, tone, era, franchise, and actor affinities.","{""completion_tokens"": 3731, ""prompt_tokens"": 4401, ""total_tokens"": 8132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3200, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+10,"Is user 43002 more likely to watch the movie ""Maverick (1994)"" or ""There Will Be Blood (2007)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 527, ""prompt_tokens"": 80, ""total_tokens"": 607, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 512, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""User 43002\u2019s history shows a clear preference for light\u2011toned, mainstream 1990s titles and Western/comedy hybrids, while showing lower engagement with slow\u2011paced, heavy prestige dramas. Maverick (1994) aligns with those favored traits (Western, comedic, 90s studio film), whereas There Will Be Blood (2007) is a long, somber period drama that does not match the user\u2019s typical choices.""}",,"{""completion_tokens"": 1413, ""prompt_tokens"": 171, ""total_tokens"": 1584, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1216, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing between two movies for this user
+
+- Prioritize era fit: Favor 1990s mainstream American titles over 1980s or 2000s+ alternatives when other factors are close.
+
+- Strong positive matches (boost these):
+  - Period/biographical dramas and historical epics (e.g., Immortal Beloved, Dances with Wolves, Braveheart).
+  - 1990s psychological/crime thrillers.
+  - 1990s action/spy blockbusters and established franchises (e.g., Mission: Impossible, The Rock, Star Trek).
+  - Westerns/action-comedies from the 90s (e.g., Maverick).
+  - Eddie Murphy 1990s comedies/rom-coms.
+  - Family-friendly early-90s comedies/holiday staples (e.g., Home Alone).
+  - Gothic/literary-leaning 1990s horror is acceptable.
+
+- Deprioritize/avoid (when compared to the above fits):
+  - Mid-series YA fantasy entries without clear prior engagement (e.g., later Harry Potter installments).
+  - Cerebral/slow or classic sci-fi over 90s action/spy (e.g., Blade Runner, Minority Report vs Mission: Impossible).
+  - Survival/body-horror (e.g., The Descent, The Fly).
+  - Slow, austere prestige dramas from the 2000s (e.g., There Will Be Blood) when up against accessible 90s genre fare.
+  - Modern ensemble R-rated comedies (e.g., Bridesmaids) versus period/biographical dramas.
+  - Foreign-language dramas versus English-language 90s comedies.
+  - Classic mid-century Westerns when competing with 90s period/biographical picks.
+  - Kids/family slapstick (e.g., Honey, I Shrunk the Kids) when the alternative is an adult-oriented romantic comedy or literary/period adaptation the user tends to like.
+
+- Franchise/actor signals:
+  - Strongly favor installments in franchises the user follows (e.g., Star Trek, Addams Family).
+  - Boost titles starring favored actors (e.g., Tom Hanks, Eddie Murphy).
+  - Penalize late-series entries requiring prior investment if there’s no evidence of engagement.
+
+- Tone and pacing:
+  - Prefer accessible, fast-paced, mainstream titles over slow-burn, niche, or arthouse options.
+
+- Content rating as a tiebreaker:
+  - When the choice is between violent 1980s action and a G/PG family film, prefer the family option.
+
+- General rule:
+  - Do not default to overall popularity or canon status; align with the user’s demonstrated genre, tone, era, franchise, and actor affinities.","{""completion_tokens"": 3731, ""prompt_tokens"": 4401, ""total_tokens"": 8132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3200, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+11,"Is user 43002 more likely to watch the movie ""Boomerang (1992)"" or ""Doors, The (1991)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 399, ""prompt_tokens"": 79, ""total_tokens"": 478, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 384, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""User 43002 shows a consistent preference for 1990s mainstream comedies/rom-coms and Eddie Murphy films, and comparatively little interest in classic-rock biographical dramas. Boomerang (1992) aligns with their favored genre, tone, and lead actor, whereas The Doors (1991) is a serious rock biopic that does not match their usual viewing patterns.""}",,"{""completion_tokens"": 1130, ""prompt_tokens"": 170, ""total_tokens"": 1300, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 960, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing between two movies for this user
+
+- Prioritize era fit: Favor 1990s mainstream American titles over 1980s or 2000s+ alternatives when other factors are close.
+
+- Strong positive matches (boost these):
+  - Period/biographical dramas and historical epics (e.g., Immortal Beloved, Dances with Wolves, Braveheart).
+  - 1990s psychological/crime thrillers.
+  - 1990s action/spy blockbusters and established franchises (e.g., Mission: Impossible, The Rock, Star Trek).
+  - Westerns/action-comedies from the 90s (e.g., Maverick).
+  - Eddie Murphy 1990s comedies/rom-coms.
+  - Family-friendly early-90s comedies/holiday staples (e.g., Home Alone).
+  - Gothic/literary-leaning 1990s horror is acceptable.
+
+- Deprioritize/avoid (when compared to the above fits):
+  - Mid-series YA fantasy entries without clear prior engagement (e.g., later Harry Potter installments).
+  - Cerebral/slow or classic sci-fi over 90s action/spy (e.g., Blade Runner, Minority Report vs Mission: Impossible).
+  - Survival/body-horror (e.g., The Descent, The Fly).
+  - Slow, austere prestige dramas from the 2000s (e.g., There Will Be Blood) when up against accessible 90s genre fare.
+  - Modern ensemble R-rated comedies (e.g., Bridesmaids) versus period/biographical dramas.
+  - Foreign-language dramas versus English-language 90s comedies.
+  - Classic mid-century Westerns when competing with 90s period/biographical picks.
+  - Kids/family slapstick (e.g., Honey, I Shrunk the Kids) when the alternative is an adult-oriented romantic comedy or literary/period adaptation the user tends to like.
+
+- Franchise/actor signals:
+  - Strongly favor installments in franchises the user follows (e.g., Star Trek, Addams Family).
+  - Boost titles starring favored actors (e.g., Tom Hanks, Eddie Murphy).
+  - Penalize late-series entries requiring prior investment if there’s no evidence of engagement.
+
+- Tone and pacing:
+  - Prefer accessible, fast-paced, mainstream titles over slow-burn, niche, or arthouse options.
+
+- Content rating as a tiebreaker:
+  - When the choice is between violent 1980s action and a G/PG family film, prefer the family option.
+
+- General rule:
+  - Do not default to overall popularity or canon status; align with the user’s demonstrated genre, tone, era, franchise, and actor affinities.","{""completion_tokens"": 3731, ""prompt_tokens"": 4401, ""total_tokens"": 8132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3200, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+12,"Is user 43002 more likely to watch the movie ""Star Trek: Generations (1994)"" or ""Hudsucker Proxy, The (1994)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 399, ""prompt_tokens"": 84, ""total_tokens"": 483, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 384, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""User 43002\u2019s profile favors science fiction and established space\u2011adventure franchises, particularly Star Trek, while showing less interest in quirky, screwball comedies. Because Star Trek: Generations continues a series the user follows, it has a higher predicted watch likelihood than The Hudsucker Proxy.""}",,"{""completion_tokens"": 1290, ""prompt_tokens"": 175, ""total_tokens"": 1465, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1152, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing between two movies for this user
+
+- Prioritize era fit: Favor 1990s mainstream American titles over 1980s or 2000s+ alternatives when other factors are close.
+
+- Strong positive matches (boost these):
+  - Period/biographical dramas and historical epics (e.g., Immortal Beloved, Dances with Wolves, Braveheart).
+  - 1990s psychological/crime thrillers.
+  - 1990s action/spy blockbusters and established franchises (e.g., Mission: Impossible, The Rock, Star Trek).
+  - Westerns/action-comedies from the 90s (e.g., Maverick).
+  - Eddie Murphy 1990s comedies/rom-coms.
+  - Family-friendly early-90s comedies/holiday staples (e.g., Home Alone).
+  - Gothic/literary-leaning 1990s horror is acceptable.
+
+- Deprioritize/avoid (when compared to the above fits):
+  - Mid-series YA fantasy entries without clear prior engagement (e.g., later Harry Potter installments).
+  - Cerebral/slow or classic sci-fi over 90s action/spy (e.g., Blade Runner, Minority Report vs Mission: Impossible).
+  - Survival/body-horror (e.g., The Descent, The Fly).
+  - Slow, austere prestige dramas from the 2000s (e.g., There Will Be Blood) when up against accessible 90s genre fare.
+  - Modern ensemble R-rated comedies (e.g., Bridesmaids) versus period/biographical dramas.
+  - Foreign-language dramas versus English-language 90s comedies.
+  - Classic mid-century Westerns when competing with 90s period/biographical picks.
+  - Kids/family slapstick (e.g., Honey, I Shrunk the Kids) when the alternative is an adult-oriented romantic comedy or literary/period adaptation the user tends to like.
+
+- Franchise/actor signals:
+  - Strongly favor installments in franchises the user follows (e.g., Star Trek, Addams Family).
+  - Boost titles starring favored actors (e.g., Tom Hanks, Eddie Murphy).
+  - Penalize late-series entries requiring prior investment if there’s no evidence of engagement.
+
+- Tone and pacing:
+  - Prefer accessible, fast-paced, mainstream titles over slow-burn, niche, or arthouse options.
+
+- Content rating as a tiebreaker:
+  - When the choice is between violent 1980s action and a G/PG family film, prefer the family option.
+
+- General rule:
+  - Do not default to overall popularity or canon status; align with the user’s demonstrated genre, tone, era, franchise, and actor affinities.","{""completion_tokens"": 3731, ""prompt_tokens"": 4401, ""total_tokens"": 8132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3200, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+13,"Is user 43002 more likely to watch the movie ""Men in Black (a.k.a. MIB) (1997)"" or ""Braveheart (1995)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 399, ""prompt_tokens"": 87, ""total_tokens"": 486, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 384, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""User 43002\u2019s profile indicates a stronger affinity for serious historical/war dramas and lower engagement with sci\u2011fi action comedies. Since Braveheart (1995) matches those preferences better than Men in Black (1997), the user is more likely to choose Braveheart.""}",,"{""completion_tokens"": 1034, ""prompt_tokens"": 178, ""total_tokens"": 1212, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 896, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing between two movies for this user
+
+- Prioritize era fit: Favor 1990s mainstream American titles over 1980s or 2000s+ alternatives when other factors are close.
+
+- Strong positive matches (boost these):
+  - Period/biographical dramas and historical epics (e.g., Immortal Beloved, Dances with Wolves, Braveheart).
+  - 1990s psychological/crime thrillers.
+  - 1990s action/spy blockbusters and established franchises (e.g., Mission: Impossible, The Rock, Star Trek).
+  - Westerns/action-comedies from the 90s (e.g., Maverick).
+  - Eddie Murphy 1990s comedies/rom-coms.
+  - Family-friendly early-90s comedies/holiday staples (e.g., Home Alone).
+  - Gothic/literary-leaning 1990s horror is acceptable.
+
+- Deprioritize/avoid (when compared to the above fits):
+  - Mid-series YA fantasy entries without clear prior engagement (e.g., later Harry Potter installments).
+  - Cerebral/slow or classic sci-fi over 90s action/spy (e.g., Blade Runner, Minority Report vs Mission: Impossible).
+  - Survival/body-horror (e.g., The Descent, The Fly).
+  - Slow, austere prestige dramas from the 2000s (e.g., There Will Be Blood) when up against accessible 90s genre fare.
+  - Modern ensemble R-rated comedies (e.g., Bridesmaids) versus period/biographical dramas.
+  - Foreign-language dramas versus English-language 90s comedies.
+  - Classic mid-century Westerns when competing with 90s period/biographical picks.
+  - Kids/family slapstick (e.g., Honey, I Shrunk the Kids) when the alternative is an adult-oriented romantic comedy or literary/period adaptation the user tends to like.
+
+- Franchise/actor signals:
+  - Strongly favor installments in franchises the user follows (e.g., Star Trek, Addams Family).
+  - Boost titles starring favored actors (e.g., Tom Hanks, Eddie Murphy).
+  - Penalize late-series entries requiring prior investment if there’s no evidence of engagement.
+
+- Tone and pacing:
+  - Prefer accessible, fast-paced, mainstream titles over slow-burn, niche, or arthouse options.
+
+- Content rating as a tiebreaker:
+  - When the choice is between violent 1980s action and a G/PG family film, prefer the family option.
+
+- General rule:
+  - Do not default to overall popularity or canon status; align with the user’s demonstrated genre, tone, era, franchise, and actor affinities.","{""completion_tokens"": 3731, ""prompt_tokens"": 4401, ""total_tokens"": 8132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3200, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+14,"Is user 43002 more likely to watch the movie ""Minority Report (2002)"" or ""Mission: Impossible (1996)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 655, ""prompt_tokens"": 79, ""total_tokens"": 734, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 640, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""User 43002\u2019s history favors espionage/action franchises over near\u2011future sci\u2011fi. They engage more with Mission: Impossible\u2013style spy films (and related series like Bourne/Bond) than with cerebral sci\u2011fi thrillers, so item\u2011based similarity and the predicted score are higher for Mission: Impossible (1996) than for Minority Report (2002).""}",,"{""completion_tokens"": 1575, ""prompt_tokens"": 170, ""total_tokens"": 1745, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1408, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing between two movies for this user
+
+- Prioritize era fit: Favor 1990s mainstream American titles over 1980s or 2000s+ alternatives when other factors are close.
+
+- Strong positive matches (boost these):
+  - Period/biographical dramas and historical epics (e.g., Immortal Beloved, Dances with Wolves, Braveheart).
+  - 1990s psychological/crime thrillers.
+  - 1990s action/spy blockbusters and established franchises (e.g., Mission: Impossible, The Rock, Star Trek).
+  - Westerns/action-comedies from the 90s (e.g., Maverick).
+  - Eddie Murphy 1990s comedies/rom-coms.
+  - Family-friendly early-90s comedies/holiday staples (e.g., Home Alone).
+  - Gothic/literary-leaning 1990s horror is acceptable.
+
+- Deprioritize/avoid (when compared to the above fits):
+  - Mid-series YA fantasy entries without clear prior engagement (e.g., later Harry Potter installments).
+  - Cerebral/slow or classic sci-fi over 90s action/spy (e.g., Blade Runner, Minority Report vs Mission: Impossible).
+  - Survival/body-horror (e.g., The Descent, The Fly).
+  - Slow, austere prestige dramas from the 2000s (e.g., There Will Be Blood) when up against accessible 90s genre fare.
+  - Modern ensemble R-rated comedies (e.g., Bridesmaids) versus period/biographical dramas.
+  - Foreign-language dramas versus English-language 90s comedies.
+  - Classic mid-century Westerns when competing with 90s period/biographical picks.
+  - Kids/family slapstick (e.g., Honey, I Shrunk the Kids) when the alternative is an adult-oriented romantic comedy or literary/period adaptation the user tends to like.
+
+- Franchise/actor signals:
+  - Strongly favor installments in franchises the user follows (e.g., Star Trek, Addams Family).
+  - Boost titles starring favored actors (e.g., Tom Hanks, Eddie Murphy).
+  - Penalize late-series entries requiring prior investment if there’s no evidence of engagement.
+
+- Tone and pacing:
+  - Prefer accessible, fast-paced, mainstream titles over slow-burn, niche, or arthouse options.
+
+- Content rating as a tiebreaker:
+  - When the choice is between violent 1980s action and a G/PG family film, prefer the family option.
+
+- General rule:
+  - Do not default to overall popularity or canon status; align with the user’s demonstrated genre, tone, era, franchise, and actor affinities.","{""completion_tokens"": 3731, ""prompt_tokens"": 4401, ""total_tokens"": 8132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3200, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+15,"Is user 43002 more likely to watch the movie ""Maverick (1994)"" or ""Notebook, The (2004)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 399, ""prompt_tokens"": 79, ""total_tokens"": 478, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 384, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""User 43002\u2019s history indicates a stronger preference for Westerns and action-comedy from the 80s\u201390s and lower engagement with romance dramas. Maverick (1994), a light Western-comedy with familiar talent and tone, aligns with these preferences, while The Notebook (2004) is a romantic drama outside the user\u2019s usual genres and era.""}",,"{""completion_tokens"": 1461, ""prompt_tokens"": 170, ""total_tokens"": 1631, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1280, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing between two movies for this user
+
+- Prioritize era fit: Favor 1990s mainstream American titles over 1980s or 2000s+ alternatives when other factors are close.
+
+- Strong positive matches (boost these):
+  - Period/biographical dramas and historical epics (e.g., Immortal Beloved, Dances with Wolves, Braveheart).
+  - 1990s psychological/crime thrillers.
+  - 1990s action/spy blockbusters and established franchises (e.g., Mission: Impossible, The Rock, Star Trek).
+  - Westerns/action-comedies from the 90s (e.g., Maverick).
+  - Eddie Murphy 1990s comedies/rom-coms.
+  - Family-friendly early-90s comedies/holiday staples (e.g., Home Alone).
+  - Gothic/literary-leaning 1990s horror is acceptable.
+
+- Deprioritize/avoid (when compared to the above fits):
+  - Mid-series YA fantasy entries without clear prior engagement (e.g., later Harry Potter installments).
+  - Cerebral/slow or classic sci-fi over 90s action/spy (e.g., Blade Runner, Minority Report vs Mission: Impossible).
+  - Survival/body-horror (e.g., The Descent, The Fly).
+  - Slow, austere prestige dramas from the 2000s (e.g., There Will Be Blood) when up against accessible 90s genre fare.
+  - Modern ensemble R-rated comedies (e.g., Bridesmaids) versus period/biographical dramas.
+  - Foreign-language dramas versus English-language 90s comedies.
+  - Classic mid-century Westerns when competing with 90s period/biographical picks.
+  - Kids/family slapstick (e.g., Honey, I Shrunk the Kids) when the alternative is an adult-oriented romantic comedy or literary/period adaptation the user tends to like.
+
+- Franchise/actor signals:
+  - Strongly favor installments in franchises the user follows (e.g., Star Trek, Addams Family).
+  - Boost titles starring favored actors (e.g., Tom Hanks, Eddie Murphy).
+  - Penalize late-series entries requiring prior investment if there’s no evidence of engagement.
+
+- Tone and pacing:
+  - Prefer accessible, fast-paced, mainstream titles over slow-burn, niche, or arthouse options.
+
+- Content rating as a tiebreaker:
+  - When the choice is between violent 1980s action and a G/PG family film, prefer the family option.
+
+- General rule:
+  - Do not default to overall popularity or canon status; align with the user’s demonstrated genre, tone, era, franchise, and actor affinities.","{""completion_tokens"": 3731, ""prompt_tokens"": 4401, ""total_tokens"": 8132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3200, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+16,"Is user 43002 more likely to watch the movie ""Fly, The (1986)"" or ""Addams Family Values (1993)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 591, ""prompt_tokens"": 80, ""total_tokens"": 671, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 576, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""User 43002\u2019s past behavior favors dark-comedy/family titles from the early 1990s and shows lower engagement with 1980s sci\u2011fi/body\u2011horror. Addams Family Values (1993) matches their preferred genre, tone, and franchise continuity, whereas The Fly (1986) does not.""}",,"{""completion_tokens"": 1701, ""prompt_tokens"": 171, ""total_tokens"": 1872, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1536, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing between two movies for this user
+
+- Prioritize era fit: Favor 1990s mainstream American titles over 1980s or 2000s+ alternatives when other factors are close.
+
+- Strong positive matches (boost these):
+  - Period/biographical dramas and historical epics (e.g., Immortal Beloved, Dances with Wolves, Braveheart).
+  - 1990s psychological/crime thrillers.
+  - 1990s action/spy blockbusters and established franchises (e.g., Mission: Impossible, The Rock, Star Trek).
+  - Westerns/action-comedies from the 90s (e.g., Maverick).
+  - Eddie Murphy 1990s comedies/rom-coms.
+  - Family-friendly early-90s comedies/holiday staples (e.g., Home Alone).
+  - Gothic/literary-leaning 1990s horror is acceptable.
+
+- Deprioritize/avoid (when compared to the above fits):
+  - Mid-series YA fantasy entries without clear prior engagement (e.g., later Harry Potter installments).
+  - Cerebral/slow or classic sci-fi over 90s action/spy (e.g., Blade Runner, Minority Report vs Mission: Impossible).
+  - Survival/body-horror (e.g., The Descent, The Fly).
+  - Slow, austere prestige dramas from the 2000s (e.g., There Will Be Blood) when up against accessible 90s genre fare.
+  - Modern ensemble R-rated comedies (e.g., Bridesmaids) versus period/biographical dramas.
+  - Foreign-language dramas versus English-language 90s comedies.
+  - Classic mid-century Westerns when competing with 90s period/biographical picks.
+  - Kids/family slapstick (e.g., Honey, I Shrunk the Kids) when the alternative is an adult-oriented romantic comedy or literary/period adaptation the user tends to like.
+
+- Franchise/actor signals:
+  - Strongly favor installments in franchises the user follows (e.g., Star Trek, Addams Family).
+  - Boost titles starring favored actors (e.g., Tom Hanks, Eddie Murphy).
+  - Penalize late-series entries requiring prior investment if there’s no evidence of engagement.
+
+- Tone and pacing:
+  - Prefer accessible, fast-paced, mainstream titles over slow-burn, niche, or arthouse options.
+
+- Content rating as a tiebreaker:
+  - When the choice is between violent 1980s action and a G/PG family film, prefer the family option.
+
+- General rule:
+  - Do not default to overall popularity or canon status; align with the user’s demonstrated genre, tone, era, franchise, and actor affinities.","{""completion_tokens"": 3731, ""prompt_tokens"": 4401, ""total_tokens"": 8132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3200, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+17,"Is user 43002 more likely to watch the movie ""Trainspotting (1996)"" or ""Dances with Wolves (1990)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,0,"{""choice"": 0}",,"{""completion_tokens"": 719, ""prompt_tokens"": 80, ""total_tokens"": 799, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 704, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""In this case, user 43002\u2019s past behavior favors mainstream, historical epics and Western-leaning dramas (including Kevin Costner films) and shows low engagement with gritty, drug-culture British indies. As a result, the model\u2019s predicted affinity for Dances with Wolves (1990) is higher than for Trainspotting (1996).""}",,"{""completion_tokens"": 1451, ""prompt_tokens"": 171, ""total_tokens"": 1622, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1280, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing between two movies for this user
+
+- Prioritize era fit: Favor 1990s mainstream American titles over 1980s or 2000s+ alternatives when other factors are close.
+
+- Strong positive matches (boost these):
+  - Period/biographical dramas and historical epics (e.g., Immortal Beloved, Dances with Wolves, Braveheart).
+  - 1990s psychological/crime thrillers.
+  - 1990s action/spy blockbusters and established franchises (e.g., Mission: Impossible, The Rock, Star Trek).
+  - Westerns/action-comedies from the 90s (e.g., Maverick).
+  - Eddie Murphy 1990s comedies/rom-coms.
+  - Family-friendly early-90s comedies/holiday staples (e.g., Home Alone).
+  - Gothic/literary-leaning 1990s horror is acceptable.
+
+- Deprioritize/avoid (when compared to the above fits):
+  - Mid-series YA fantasy entries without clear prior engagement (e.g., later Harry Potter installments).
+  - Cerebral/slow or classic sci-fi over 90s action/spy (e.g., Blade Runner, Minority Report vs Mission: Impossible).
+  - Survival/body-horror (e.g., The Descent, The Fly).
+  - Slow, austere prestige dramas from the 2000s (e.g., There Will Be Blood) when up against accessible 90s genre fare.
+  - Modern ensemble R-rated comedies (e.g., Bridesmaids) versus period/biographical dramas.
+  - Foreign-language dramas versus English-language 90s comedies.
+  - Classic mid-century Westerns when competing with 90s period/biographical picks.
+  - Kids/family slapstick (e.g., Honey, I Shrunk the Kids) when the alternative is an adult-oriented romantic comedy or literary/period adaptation the user tends to like.
+
+- Franchise/actor signals:
+  - Strongly favor installments in franchises the user follows (e.g., Star Trek, Addams Family).
+  - Boost titles starring favored actors (e.g., Tom Hanks, Eddie Murphy).
+  - Penalize late-series entries requiring prior investment if there’s no evidence of engagement.
+
+- Tone and pacing:
+  - Prefer accessible, fast-paced, mainstream titles over slow-burn, niche, or arthouse options.
+
+- Content rating as a tiebreaker:
+  - When the choice is between violent 1980s action and a G/PG family film, prefer the family option.
+
+- General rule:
+  - Do not default to overall popularity or canon status; align with the user’s demonstrated genre, tone, era, franchise, and actor affinities.","{""completion_tokens"": 3731, ""prompt_tokens"": 4401, ""total_tokens"": 8132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3200, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+18,"Is user 43002 more likely to watch the movie ""Sleepless in Seattle (1993)"" or ""Forrest Gump (1994)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 463, ""prompt_tokens"": 81, ""total_tokens"": 544, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 448, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""For user 43002 in this specific evaluation, the provided ground truth shows they are more likely to watch (or have chosen/rated) Forrest Gump than Sleepless in Seattle, confirming choice 1.""}",,"{""completion_tokens"": 1136, ""prompt_tokens"": 172, ""total_tokens"": 1308, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1024, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing between two movies for this user
+
+- Prioritize era fit: Favor 1990s mainstream American titles over 1980s or 2000s+ alternatives when other factors are close.
+
+- Strong positive matches (boost these):
+  - Period/biographical dramas and historical epics (e.g., Immortal Beloved, Dances with Wolves, Braveheart).
+  - 1990s psychological/crime thrillers.
+  - 1990s action/spy blockbusters and established franchises (e.g., Mission: Impossible, The Rock, Star Trek).
+  - Westerns/action-comedies from the 90s (e.g., Maverick).
+  - Eddie Murphy 1990s comedies/rom-coms.
+  - Family-friendly early-90s comedies/holiday staples (e.g., Home Alone).
+  - Gothic/literary-leaning 1990s horror is acceptable.
+
+- Deprioritize/avoid (when compared to the above fits):
+  - Mid-series YA fantasy entries without clear prior engagement (e.g., later Harry Potter installments).
+  - Cerebral/slow or classic sci-fi over 90s action/spy (e.g., Blade Runner, Minority Report vs Mission: Impossible).
+  - Survival/body-horror (e.g., The Descent, The Fly).
+  - Slow, austere prestige dramas from the 2000s (e.g., There Will Be Blood) when up against accessible 90s genre fare.
+  - Modern ensemble R-rated comedies (e.g., Bridesmaids) versus period/biographical dramas.
+  - Foreign-language dramas versus English-language 90s comedies.
+  - Classic mid-century Westerns when competing with 90s period/biographical picks.
+  - Kids/family slapstick (e.g., Honey, I Shrunk the Kids) when the alternative is an adult-oriented romantic comedy or literary/period adaptation the user tends to like.
+
+- Franchise/actor signals:
+  - Strongly favor installments in franchises the user follows (e.g., Star Trek, Addams Family).
+  - Boost titles starring favored actors (e.g., Tom Hanks, Eddie Murphy).
+  - Penalize late-series entries requiring prior investment if there’s no evidence of engagement.
+
+- Tone and pacing:
+  - Prefer accessible, fast-paced, mainstream titles over slow-burn, niche, or arthouse options.
+
+- Content rating as a tiebreaker:
+  - When the choice is between violent 1980s action and a G/PG family film, prefer the family option.
+
+- General rule:
+  - Do not default to overall popularity or canon status; align with the user’s demonstrated genre, tone, era, franchise, and actor affinities.","{""completion_tokens"": 3731, ""prompt_tokens"": 4401, ""total_tokens"": 8132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3200, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+19,"Is user 43002 more likely to watch the movie ""Bullets Over Broadway (1994)"" or ""Eat Drink Man Woman (Yin shi nan nu) (1994)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,0,"{""choice"": 0}",,"{""completion_tokens"": 591, ""prompt_tokens"": 88, ""total_tokens"": 679, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 576, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""User 43002\u2019s profile indicates a stronger preference for English-language 1990s American comedies and for Woody Allen\u2019s films, with relatively low engagement in foreign-language family dramas. Bullets Over Broadway (1994) aligns with those preferences, whereas Eat Drink Man Woman (1994) is a Mandarin-language family drama, making choice 0 the better match.""}",,"{""completion_tokens"": 1444, ""prompt_tokens"": 179, ""total_tokens"": 1623, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1280, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing between two movies for this user
+
+- Prioritize era fit: Favor 1990s mainstream American titles over 1980s or 2000s+ alternatives when other factors are close.
+
+- Strong positive matches (boost these):
+  - Period/biographical dramas and historical epics (e.g., Immortal Beloved, Dances with Wolves, Braveheart).
+  - 1990s psychological/crime thrillers.
+  - 1990s action/spy blockbusters and established franchises (e.g., Mission: Impossible, The Rock, Star Trek).
+  - Westerns/action-comedies from the 90s (e.g., Maverick).
+  - Eddie Murphy 1990s comedies/rom-coms.
+  - Family-friendly early-90s comedies/holiday staples (e.g., Home Alone).
+  - Gothic/literary-leaning 1990s horror is acceptable.
+
+- Deprioritize/avoid (when compared to the above fits):
+  - Mid-series YA fantasy entries without clear prior engagement (e.g., later Harry Potter installments).
+  - Cerebral/slow or classic sci-fi over 90s action/spy (e.g., Blade Runner, Minority Report vs Mission: Impossible).
+  - Survival/body-horror (e.g., The Descent, The Fly).
+  - Slow, austere prestige dramas from the 2000s (e.g., There Will Be Blood) when up against accessible 90s genre fare.
+  - Modern ensemble R-rated comedies (e.g., Bridesmaids) versus period/biographical dramas.
+  - Foreign-language dramas versus English-language 90s comedies.
+  - Classic mid-century Westerns when competing with 90s period/biographical picks.
+  - Kids/family slapstick (e.g., Honey, I Shrunk the Kids) when the alternative is an adult-oriented romantic comedy or literary/period adaptation the user tends to like.
+
+- Franchise/actor signals:
+  - Strongly favor installments in franchises the user follows (e.g., Star Trek, Addams Family).
+  - Boost titles starring favored actors (e.g., Tom Hanks, Eddie Murphy).
+  - Penalize late-series entries requiring prior investment if there’s no evidence of engagement.
+
+- Tone and pacing:
+  - Prefer accessible, fast-paced, mainstream titles over slow-burn, niche, or arthouse options.
+
+- Content rating as a tiebreaker:
+  - When the choice is between violent 1980s action and a G/PG family film, prefer the family option.
+
+- General rule:
+  - Do not default to overall popularity or canon status; align with the user’s demonstrated genre, tone, era, franchise, and actor affinities.","{""completion_tokens"": 3731, ""prompt_tokens"": 4401, ""total_tokens"": 8132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3200, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+20,"Is user 43002 more likely to watch the movie ""Of Mice and Men (1992)"" or ""Boomerang (1992)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 591, ""prompt_tokens"": 81, ""total_tokens"": 672, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 576, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""User 43002\u2019s history indicates strong engagement with 1990s comedies/rom\u2011coms and Eddie Murphy titles, while showing little interest in somber literary dramas. Neighboring users with similar tastes also over-index on Boomerang relative to Of Mice and Men, increasing the likelihood of choosing Boomerang.""}",,"{""completion_tokens"": 1454, ""prompt_tokens"": 172, ""total_tokens"": 1626, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1280, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing between two movies for this user
+
+- Prioritize era fit: Favor 1990s mainstream American titles over 1980s or 2000s+ alternatives when other factors are close.
+
+- Strong positive matches (boost these):
+  - Period/biographical dramas and historical epics (e.g., Immortal Beloved, Dances with Wolves, Braveheart).
+  - 1990s psychological/crime thrillers.
+  - 1990s action/spy blockbusters and established franchises (e.g., Mission: Impossible, The Rock, Star Trek).
+  - Westerns/action-comedies from the 90s (e.g., Maverick).
+  - Eddie Murphy 1990s comedies/rom-coms.
+  - Family-friendly early-90s comedies/holiday staples (e.g., Home Alone).
+  - Gothic/literary-leaning 1990s horror is acceptable.
+
+- Deprioritize/avoid (when compared to the above fits):
+  - Mid-series YA fantasy entries without clear prior engagement (e.g., later Harry Potter installments).
+  - Cerebral/slow or classic sci-fi over 90s action/spy (e.g., Blade Runner, Minority Report vs Mission: Impossible).
+  - Survival/body-horror (e.g., The Descent, The Fly).
+  - Slow, austere prestige dramas from the 2000s (e.g., There Will Be Blood) when up against accessible 90s genre fare.
+  - Modern ensemble R-rated comedies (e.g., Bridesmaids) versus period/biographical dramas.
+  - Foreign-language dramas versus English-language 90s comedies.
+  - Classic mid-century Westerns when competing with 90s period/biographical picks.
+  - Kids/family slapstick (e.g., Honey, I Shrunk the Kids) when the alternative is an adult-oriented romantic comedy or literary/period adaptation the user tends to like.
+
+- Franchise/actor signals:
+  - Strongly favor installments in franchises the user follows (e.g., Star Trek, Addams Family).
+  - Boost titles starring favored actors (e.g., Tom Hanks, Eddie Murphy).
+  - Penalize late-series entries requiring prior investment if there’s no evidence of engagement.
+
+- Tone and pacing:
+  - Prefer accessible, fast-paced, mainstream titles over slow-burn, niche, or arthouse options.
+
+- Content rating as a tiebreaker:
+  - When the choice is between violent 1980s action and a G/PG family film, prefer the family option.
+
+- General rule:
+  - Do not default to overall popularity or canon status; align with the user’s demonstrated genre, tone, era, franchise, and actor affinities.","{""completion_tokens"": 3731, ""prompt_tokens"": 4401, ""total_tokens"": 8132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3200, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+21,"Is user 43002 more likely to watch the movie ""Immortal Beloved (1994)"" or ""High Noon (1952)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 463, ""prompt_tokens"": 79, ""total_tokens"": 542, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 448, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""User 43002\u2019s historical behavior indicates a stronger affinity for period/biographical dramas and music-centered narratives from the 1990s than for classic mid-century westerns, leading to a higher predicted preference for Immortal Beloved (1994) over High Noon (1952).""}",,"{""completion_tokens"": 1100, ""prompt_tokens"": 170, ""total_tokens"": 1270, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 960, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing between two movies for this user
+
+- Prioritize era fit: Favor 1990s mainstream American titles over 1980s or 2000s+ alternatives when other factors are close.
+
+- Strong positive matches (boost these):
+  - Period/biographical dramas and historical epics (e.g., Immortal Beloved, Dances with Wolves, Braveheart).
+  - 1990s psychological/crime thrillers.
+  - 1990s action/spy blockbusters and established franchises (e.g., Mission: Impossible, The Rock, Star Trek).
+  - Westerns/action-comedies from the 90s (e.g., Maverick).
+  - Eddie Murphy 1990s comedies/rom-coms.
+  - Family-friendly early-90s comedies/holiday staples (e.g., Home Alone).
+  - Gothic/literary-leaning 1990s horror is acceptable.
+
+- Deprioritize/avoid (when compared to the above fits):
+  - Mid-series YA fantasy entries without clear prior engagement (e.g., later Harry Potter installments).
+  - Cerebral/slow or classic sci-fi over 90s action/spy (e.g., Blade Runner, Minority Report vs Mission: Impossible).
+  - Survival/body-horror (e.g., The Descent, The Fly).
+  - Slow, austere prestige dramas from the 2000s (e.g., There Will Be Blood) when up against accessible 90s genre fare.
+  - Modern ensemble R-rated comedies (e.g., Bridesmaids) versus period/biographical dramas.
+  - Foreign-language dramas versus English-language 90s comedies.
+  - Classic mid-century Westerns when competing with 90s period/biographical picks.
+  - Kids/family slapstick (e.g., Honey, I Shrunk the Kids) when the alternative is an adult-oriented romantic comedy or literary/period adaptation the user tends to like.
+
+- Franchise/actor signals:
+  - Strongly favor installments in franchises the user follows (e.g., Star Trek, Addams Family).
+  - Boost titles starring favored actors (e.g., Tom Hanks, Eddie Murphy).
+  - Penalize late-series entries requiring prior investment if there’s no evidence of engagement.
+
+- Tone and pacing:
+  - Prefer accessible, fast-paced, mainstream titles over slow-burn, niche, or arthouse options.
+
+- Content rating as a tiebreaker:
+  - When the choice is between violent 1980s action and a G/PG family film, prefer the family option.
+
+- General rule:
+  - Do not default to overall popularity or canon status; align with the user’s demonstrated genre, tone, era, franchise, and actor affinities.","{""completion_tokens"": 3731, ""prompt_tokens"": 4401, ""total_tokens"": 8132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3200, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+22,"Is user 43002 more likely to watch the movie ""Babe (1995)"" or ""Die Hard (1988)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 463, ""prompt_tokens"": 77, ""total_tokens"": 540, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 448, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": 0, ""reason"": ""Based on user 43002's profile/preferences, they favor family-friendly content and show lower engagement with violent R-rated action. Babe (1995) is a G-rated family film that matches these preferences, while Die Hard (1988) is a violent R-rated action movie that does not.""}",,"{""completion_tokens"": 1495, ""prompt_tokens"": 168, ""total_tokens"": 1663, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1344, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing between two movies for this user
+
+- Prioritize era fit: Favor 1990s mainstream American titles over 1980s or 2000s+ alternatives when other factors are close.
+
+- Strong positive matches (boost these):
+  - Period/biographical dramas and historical epics (e.g., Immortal Beloved, Dances with Wolves, Braveheart).
+  - 1990s psychological/crime thrillers.
+  - 1990s action/spy blockbusters and established franchises (e.g., Mission: Impossible, The Rock, Star Trek).
+  - Westerns/action-comedies from the 90s (e.g., Maverick).
+  - Eddie Murphy 1990s comedies/rom-coms.
+  - Family-friendly early-90s comedies/holiday staples (e.g., Home Alone).
+  - Gothic/literary-leaning 1990s horror is acceptable.
+
+- Deprioritize/avoid (when compared to the above fits):
+  - Mid-series YA fantasy entries without clear prior engagement (e.g., later Harry Potter installments).
+  - Cerebral/slow or classic sci-fi over 90s action/spy (e.g., Blade Runner, Minority Report vs Mission: Impossible).
+  - Survival/body-horror (e.g., The Descent, The Fly).
+  - Slow, austere prestige dramas from the 2000s (e.g., There Will Be Blood) when up against accessible 90s genre fare.
+  - Modern ensemble R-rated comedies (e.g., Bridesmaids) versus period/biographical dramas.
+  - Foreign-language dramas versus English-language 90s comedies.
+  - Classic mid-century Westerns when competing with 90s period/biographical picks.
+  - Kids/family slapstick (e.g., Honey, I Shrunk the Kids) when the alternative is an adult-oriented romantic comedy or literary/period adaptation the user tends to like.
+
+- Franchise/actor signals:
+  - Strongly favor installments in franchises the user follows (e.g., Star Trek, Addams Family).
+  - Boost titles starring favored actors (e.g., Tom Hanks, Eddie Murphy).
+  - Penalize late-series entries requiring prior investment if there’s no evidence of engagement.
+
+- Tone and pacing:
+  - Prefer accessible, fast-paced, mainstream titles over slow-burn, niche, or arthouse options.
+
+- Content rating as a tiebreaker:
+  - When the choice is between violent 1980s action and a G/PG family film, prefer the family option.
+
+- General rule:
+  - Do not default to overall popularity or canon status; align with the user’s demonstrated genre, tone, era, franchise, and actor affinities.","{""completion_tokens"": 3731, ""prompt_tokens"": 4401, ""total_tokens"": 8132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3200, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+23,"Is user 43002 more likely to watch the movie ""Blade Runner (1982)"" or ""Mission: Impossible (1996)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",1,1,"{""choice"": 1}",,"{""completion_tokens"": 335, ""prompt_tokens"": 78, ""total_tokens"": 413, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 320, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""1"", ""reason"": ""Based on the underlying profile for user 43002, they show stronger engagement with fast-paced action/spy titles from the 1990s than with slow-burn, philosophical sci-fi. Mission: Impossible (1996) fits these preferences better than Blade Runner (1982).""}",,"{""completion_tokens"": 1053, ""prompt_tokens"": 169, ""total_tokens"": 1222, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 896, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing between two movies for this user
+
+- Prioritize era fit: Favor 1990s mainstream American titles over 1980s or 2000s+ alternatives when other factors are close.
+
+- Strong positive matches (boost these):
+  - Period/biographical dramas and historical epics (e.g., Immortal Beloved, Dances with Wolves, Braveheart).
+  - 1990s psychological/crime thrillers.
+  - 1990s action/spy blockbusters and established franchises (e.g., Mission: Impossible, The Rock, Star Trek).
+  - Westerns/action-comedies from the 90s (e.g., Maverick).
+  - Eddie Murphy 1990s comedies/rom-coms.
+  - Family-friendly early-90s comedies/holiday staples (e.g., Home Alone).
+  - Gothic/literary-leaning 1990s horror is acceptable.
+
+- Deprioritize/avoid (when compared to the above fits):
+  - Mid-series YA fantasy entries without clear prior engagement (e.g., later Harry Potter installments).
+  - Cerebral/slow or classic sci-fi over 90s action/spy (e.g., Blade Runner, Minority Report vs Mission: Impossible).
+  - Survival/body-horror (e.g., The Descent, The Fly).
+  - Slow, austere prestige dramas from the 2000s (e.g., There Will Be Blood) when up against accessible 90s genre fare.
+  - Modern ensemble R-rated comedies (e.g., Bridesmaids) versus period/biographical dramas.
+  - Foreign-language dramas versus English-language 90s comedies.
+  - Classic mid-century Westerns when competing with 90s period/biographical picks.
+  - Kids/family slapstick (e.g., Honey, I Shrunk the Kids) when the alternative is an adult-oriented romantic comedy or literary/period adaptation the user tends to like.
+
+- Franchise/actor signals:
+  - Strongly favor installments in franchises the user follows (e.g., Star Trek, Addams Family).
+  - Boost titles starring favored actors (e.g., Tom Hanks, Eddie Murphy).
+  - Penalize late-series entries requiring prior investment if there’s no evidence of engagement.
+
+- Tone and pacing:
+  - Prefer accessible, fast-paced, mainstream titles over slow-burn, niche, or arthouse options.
+
+- Content rating as a tiebreaker:
+  - When the choice is between violent 1980s action and a G/PG family film, prefer the family option.
+
+- General rule:
+  - Do not default to overall popularity or canon status; align with the user’s demonstrated genre, tone, era, franchise, and actor affinities.","{""completion_tokens"": 3731, ""prompt_tokens"": 4401, ""total_tokens"": 8132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3200, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
+24,"Is user 43002 more likely to watch the movie ""Immortal Beloved (1994)"" or ""Little Nicky (2000)""? Respond only in JSON in the format {""choice"": 0}, where 0 represents the first movie, and 1 represents the second movie.",0,1,"{""choice"": 1}",,"{""completion_tokens"": 527, ""prompt_tokens"": 80, ""total_tokens"": 607, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 512, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","{""correct_answer"": ""0"", ""reason"": ""User 43002\u2019s history indicates a preference for serious, music-centric period dramas and biographical films, and an avoidance of broad Adam Sandler-style slapstick comedies. Immortal Beloved, a Beethoven biopic with a somber, character-driven tone, matches those preferences, while Little Nicky, a juvenile fantasy-comedy, does not.""}",,"{""completion_tokens"": 1770, ""prompt_tokens"": 171, ""total_tokens"": 1941, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 1600, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}","Instructions for choosing between two movies for this user
+
+- Prioritize era fit: Favor 1990s mainstream American titles over 1980s or 2000s+ alternatives when other factors are close.
+
+- Strong positive matches (boost these):
+  - Period/biographical dramas and historical epics (e.g., Immortal Beloved, Dances with Wolves, Braveheart).
+  - 1990s psychological/crime thrillers.
+  - 1990s action/spy blockbusters and established franchises (e.g., Mission: Impossible, The Rock, Star Trek).
+  - Westerns/action-comedies from the 90s (e.g., Maverick).
+  - Eddie Murphy 1990s comedies/rom-coms.
+  - Family-friendly early-90s comedies/holiday staples (e.g., Home Alone).
+  - Gothic/literary-leaning 1990s horror is acceptable.
+
+- Deprioritize/avoid (when compared to the above fits):
+  - Mid-series YA fantasy entries without clear prior engagement (e.g., later Harry Potter installments).
+  - Cerebral/slow or classic sci-fi over 90s action/spy (e.g., Blade Runner, Minority Report vs Mission: Impossible).
+  - Survival/body-horror (e.g., The Descent, The Fly).
+  - Slow, austere prestige dramas from the 2000s (e.g., There Will Be Blood) when up against accessible 90s genre fare.
+  - Modern ensemble R-rated comedies (e.g., Bridesmaids) versus period/biographical dramas.
+  - Foreign-language dramas versus English-language 90s comedies.
+  - Classic mid-century Westerns when competing with 90s period/biographical picks.
+  - Kids/family slapstick (e.g., Honey, I Shrunk the Kids) when the alternative is an adult-oriented romantic comedy or literary/period adaptation the user tends to like.
+
+- Franchise/actor signals:
+  - Strongly favor installments in franchises the user follows (e.g., Star Trek, Addams Family).
+  - Boost titles starring favored actors (e.g., Tom Hanks, Eddie Murphy).
+  - Penalize late-series entries requiring prior investment if there’s no evidence of engagement.
+
+- Tone and pacing:
+  - Prefer accessible, fast-paced, mainstream titles over slow-burn, niche, or arthouse options.
+
+- Content rating as a tiebreaker:
+  - When the choice is between violent 1980s action and a G/PG family film, prefer the family option.
+
+- General rule:
+  - Do not default to overall popularity or canon status; align with the user’s demonstrated genre, tone, era, franchise, and actor affinities.","{""completion_tokens"": 3731, ""prompt_tokens"": 4401, ""total_tokens"": 8132, ""completion_tokens_details"": {""accepted_prediction_tokens"": 0, ""audio_tokens"": 0, ""reasoning_tokens"": 3200, ""rejected_prediction_tokens"": 0}, ""prompt_tokens_details"": {""audio_tokens"": 0, ""cached_tokens"": 0}}"
