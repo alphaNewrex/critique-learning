@@ -12,14 +12,21 @@ by re-running the pipeline.
 - **Title:** Learning from Supervision with Semantic and Episodic Memory: A Reflective Approach to Agent Adaptation
 - **Authors:** Jackson Hassell, Dan Zhang, Hannah Kim, Tom Mitchell, Estevam Hruschka
 - **Venue:** ACM CAIS 2026
-- **DOI:** TBD
+- **DOI:** 10.1145/3786335.3813154
 - **BibTeX:**
   ```bibtex
   @inproceedings{hassell2026learning,
-    title     = {Learning from Supervision with Semantic and Episodic Memory: A Reflective Approach to Agent Adaptation},
     author    = {Hassell, Jackson and Zhang, Dan and Kim, Hannah and Mitchell, Tom and Hruschka, Estevam},
-    booktitle = {Proceedings of the ACM Conference on AI and Agentic Systems (CAIS)},
+    title     = {Learning from Supervision with Semantic and Episodic Memory: A Reflective Approach to Agent Adaptation},
     year      = {2026},
+    isbn      = {979-8-4007-2415-2/2026/05},
+    publisher = {Association for Computing Machinery},
+    address   = {New York, NY, USA},
+    url       = {https://doi.org/10.1145/3786335.3813154},
+    doi       = {10.1145/3786335.3813154},
+    booktitle = {Proceedings of the ACM Conference on AI and Agentic Systems},
+    location  = {San Jose, CA, USA},
+    series    = {CAIS '26}
   }
   ```
 
