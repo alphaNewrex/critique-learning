@@ -306,7 +306,7 @@ def table_accuracy(all_data):
     section_header("Table 1a: Non-reasoning model accuracy per dataset")
     _print_accuracy_group("(* best / . second-best across the 5 experiments)",
                           all_data, NON_REASONING_MODELS)
-    section_header("Table 2b: Reasoning model accuracy per dataset")
+    section_header("Table 1b: Reasoning model accuracy per dataset")
     _print_accuracy_group("(* best / . second-best across the 5 experiments)",
                           all_data, REASONING_MODELS)
     
