@@ -80,7 +80,7 @@ All datasets used within the product are listed below with their sources and lic
   Source: [qiaojin/PubMedQA](https://huggingface.co/datasets/qiaojin/PubMedQA) on Hugging Face
   License: MIT
 - **NFCorpus**
-  Source: [Heidelberg StatNLP NFCorpus](https://www.cl.uni-heidelberg.de/statnlpgroup/nfcorpus/)
+  Source: [Heidelberg StatNLP NFCorpus](https://www.cl.uni-heidelberg.de/statnlpgroup/nfcorpus/) Use [`ir-datasets`](https://ir-datasets.com/nfcorpus.html) to download the data.
   License: Free for academic use per the upstream page. For any other use of the embedded NutritionFacts.org data, consult the NutritionFacts.org Terms of Service and contact Dr. Michael Greger directly.
 - **Multi-Condition Ranking**
   Source: [megagonlabs/MCR](https://github.com/megagonlabs/MCR)
@@ -178,6 +178,40 @@ pip install -r requirements.txt
 
 On first use the sentence-transformers embedder (`blevlabs/stella_en_v5`,
 ~1.5B params) will be downloaded and cached by `huggingface_hub`.
+
+### Installation via Docker
+
+For a fully pinned environment (Python, PyTorch, FAISS, sentence-transformers,
+all transitive deps), build the shipped image:
+
+```bash
+docker build -t critique-learning .
+```
+
+The default `CMD` runs `scripts/reproduce_paper_tables.py` against the
+shipped `logs/`, so a smoke test of the analysis path is just:
+
+```bash
+docker run --rm critique-learning
+```
+
+To re-run pipeline stages from inside the container, mount `logs/` so
+outputs persist on the host, mount a HuggingFace cache so the embedder
+is only downloaded once, and pass API keys via `--env-file`.
+Docker's `--env-file` requires plain `KEY=value` format (no `export`);
+copy [`.env.docker.example`](.env.docker.example) to `.env.docker`,
+fill in your keys, then:
+
+```bash
+docker run --rm -it \
+    --env-file .env.docker \
+    -v "$(pwd)/logs:/workspace/logs" \
+    -v "$HOME/.cache/huggingface:/workspace/.cache/huggingface" \
+    critique-learning \
+    python scripts/run_pipeline.py \
+        --dataset data_samples/anime_sample_1 \
+        --model gpt-4o-mini-2024-07-18
+```
 
 ---
 
@@ -437,3 +471,33 @@ The shipped `data_samples/` is the paper's exact split and is what every
 experiment in this repo consumes. See
 [`data_samples/README.md`](data_samples/README.md) for the upstream source
 and exact transformation applied to each dataset.
+
+---
+
+## Troubleshooting
+
+### macOS / Apple Silicon: FAISS + PyTorch OpenMP collision
+
+On Apple Silicon Macs, `faiss-cpu` and `torch` ship their own OpenMP
+runtimes, which can collide and segfault during the "Building RAG
+pipeline" stage. Export the following before invoking any pipeline
+script:
+
+```bash
+export OMP_NUM_THREADS=1
+export KMP_DUPLICATE_LIB_OK=TRUE
+```
+
+The shipped [`Dockerfile`](Dockerfile) sets these by default.
+
+### Self-hosted models via Ollama: context-length default
+
+The pipeline assumes the model server honors the model's native context
+length. OpenAI and Fireworks both do; **Ollama defaults to
+`num_ctx=2048` regardless of the underlying model**, which is too small
+for the K=5 few-shot prompts the pipeline builds. Before
+`ollama serve`, set:
+
+```bash
+export OLLAMA_CONTEXT_LENGTH=16384   # or larger
+```
