@@ -26,7 +26,7 @@ raw inputs at the expected paths under a top-level `datasets/` directory.
 ### `nfcorpus_short_questions/` — NFCorpus
 
 - **Source:** [NFCorpus dev split](https://www.cl.uni-heidelberg.de/statnlpgroup/nfcorpus/)
-  via `ir-datasets`.
+  via [`ir-datasets`](https://ir-datasets.com/nfcorpus.html).
 - **Transformation:** NFCorpus associates each article with multiple papers
   at varying degrees of relevance. We converted this into a pairwise
   binary-choice task by, for each article, picking **one paper at the closest
