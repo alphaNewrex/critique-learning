@@ -33,11 +33,10 @@ DEVICE = torch.device("cuda" if torch.cuda.is_available() else "mps" if torch.ba
 
 
 def report(rows, scores, no_memory):
-    ranks = json.loads(data.RANKS.read_text(encoding="utf-8"))
     candidates = defaultdict(list)
     for row, score in zip(rows, scores):
-        candidates[row["question"]].append((score, -ranks[row["question"]].index(row["entry"]), row))
-    top10 = [[t for t in c if t[1] > -10] for c in candidates.values()]
+        candidates[row["question"]].append((score, -row["rank"], row))
+    top10 = [[t for t in c if t[1] >= -10] for c in candidates.values()]
     picks = {
         "learned": [max(c, key=lambda t: t[:2])[2] for c in candidates.values()],
         "learned in top-10": [max(c, key=lambda t: t[:2])[2] for c in top10],

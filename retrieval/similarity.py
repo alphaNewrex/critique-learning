@@ -18,7 +18,7 @@ def main():
         rag = RAG_Pipeline_DF(train, "prompt")
         for q in questions:
             if q["id"].startswith(group):
-                ranks[q["id"]] = [m for _, m in rag.search(q["prompt"], k=len(q["pool"]))]
+                ranks[q["id"]] = [[m, float(d)] for d, m in rag.search(q["prompt"], k=len(q["pool"]))]
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(ranks))
 
