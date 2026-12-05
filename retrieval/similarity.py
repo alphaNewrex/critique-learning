@@ -6,7 +6,7 @@ import torch  # noqa: F401  must load before faiss (pipeline.rag_utils) or torch
 from pipeline.rag_utils import RAG_Pipeline_DF
 from retrieval import data
 
-OUT = data.ROOT / "logs/retrieval/steam_stella_rank.json"
+OUT = data.RANKS
 
 
 def main():

@@ -3,6 +3,8 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
+RESPONSES = ROOT / "logs/retrieval/steam_responses.jsonl"
+RANKS = ROOT / "logs/retrieval/steam_stella_rank.json"
 MODEL = "gpt-4o-mini-2024-07-18"
 SYSTEM_PROMPT = "You are a helpful, wise, and knowledgeable assistant."
 
