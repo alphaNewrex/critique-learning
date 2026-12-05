@@ -8,12 +8,13 @@ from retrieval import data
 QUESTION = "Will the agent answer the new question correctly after seeing this past example?"
 
 
-def val_ids(questions):
+def val_ids(questions, fold):
     rng = random.Random(0)
     val = set()
     for user in range(1, 11):
         ids = [q["id"] for q in questions if q["split"] == "train" and q["id"].startswith(f"steam_sample_{user}/")]
-        val.update(rng.sample(ids, 5))
+        rng.shuffle(ids)
+        val.update(ids[5 * fold:5 * fold + 5])
     return val
 
 
@@ -26,9 +27,9 @@ def text(question, example):
     )
 
 
-def load():
+def load(fold):
     questions, memory = data.load_steam()
-    val = val_ids(questions)
+    val = val_ids(questions, fold)
     records = [json.loads(line) for line in data.RESPONSES.read_text(encoding="utf-8").splitlines()]
     answers = {(r["question"], r["entry"]): r for r in records if r["entry"] and r["repeat"] == 0}
     alone = defaultdict(list)
