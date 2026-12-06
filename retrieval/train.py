@@ -1,21 +1,14 @@
 import json
-import math
 import random
 import statistics
 import sys
 from collections import defaultdict
+from typing import Any
 
-import laya
 import torch
-import torch.nn.functional as F
 from huggingface_hub import snapshot_download
-from laya.train import (
-    TrainConfig,
-    items_from_rows,
-    load_checkpoint,
-    save_checkpoint,
-    train_model,
-)
+from laya.common import collate_items
+from laya.train import encode_item, items_from_rows, load_checkpoint
 from tqdm import tqdm
 from transformers.models.auto.modeling_auto import AutoModelForSequenceClassification
 from transformers.models.auto.tokenization_auto import AutoTokenizer
@@ -27,7 +20,6 @@ OUT = data.ROOT / "logs/retrieval/models"
 LAYA, LAYA_REVISION = "convaiinnovations/laya", "7b928d828b7b0e022f929d9bd2e44165aa270148"
 BERT = "answerdotai/ModernBERT-large"
 EPOCHS = 3
-BATCH = 16
 FOLDS = 5
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
 
@@ -61,80 +53,90 @@ def report(rows, scores, no_memory):
     return result
 
 
-def train_laya(rows, fold):
-    base = snapshot_download(LAYA, revision=LAYA_REVISION, allow_patterns=["rl_agent_config.json", "model.safetensors", "tokenizer/*", "encoder/*"])
-    question = {"correct": {"type": "noul", "instructions": pairs.QUESTION}}
-
-    def scores(path):
-        answers = laya.load(path, device=DEVICE.type).predict_batch([r["text"] for r in rows["val"]], question, batch_size=BATCH)
-        return [a["answers"]["correct"]["noul"] for a in answers]
-
-    model, tok, cfg = load_checkpoint(base)
-    model.to(DEVICE)
+def laya():
+    model, tok, cfg = load_checkpoint(snapshot_download(LAYA, revision=LAYA_REVISION, allow_patterns=["rl_agent_config.json", "model.safetensors", "tokenizer/*", "encoder/*"]))
+    encoder: Any = model.encoder
+    encoder.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     max_len, head_max_len = cfg.get("max_len", 512), cfg.get("head_max_len", 192)
-    train = [{"state": r["text"], "questions": question, "gold": {"correct": {"probabilities": {"false": 1 - r["p"], "true": r["p"]}}}} for r in rows["train"]]
-    items, _ = items_from_rows(tok, train, max_len, head_max_len)
-    config = TrainConfig(epochs=EPOCHS, loss="soft-ce", micro_batch=BATCH, grad_accum=1, calib_frac=0.0, seed=0)
+    question = {"correct": {"type": "noul", "instructions": pairs.QUESTION}}
+    gold = {"correct": {"probabilities": {"false": 0.5, "true": 0.5}}}
 
-    def save(epoch, _loss):
-        save_checkpoint(model, tok, dict(cfg, max_len=max_len, head_max_len=head_max_len), str(OUT / f"laya/fold{fold}/epoch{epoch + 1}"))
+    def score(rows):
+        items, _ = items_from_rows(tok, [{"state": r["text"], "questions": question, "gold": gold} for r in rows], max_len, head_max_len)
+        batch: Any = collate_items([[encode_item(tok, it, max_len, head_max_len) for it in items]], tok.pad_token_id)
+        logits, _ = model(*(batch[k].to(DEVICE) for k in ("input_ids", "attention_mask", "marker_pos", "marker_mask", "qtype")))
+        return logits[:, 1] - logits[:, 0]
 
-    train_model(model, tok, items, config, DEVICE, max_len, head_max_len, on_epoch_end=save)
-    return {epoch: scores(str(OUT / f"laya/fold{fold}/epoch{epoch}") if epoch else base) for epoch in range(EPOCHS + 1)}
+    params = dict(model.named_parameters())
+    return model, score, [
+        {"params": [p for n, p in params.items() if n.startswith("encoder.")], "lr": 2.5e-5},
+        {"params": [p for n, p in params.items() if not n.startswith("encoder.")], "lr": 1e-4},
+    ]
 
 
-def train_bert(rows, fold):
+def bert():
     tok = AutoTokenizer.from_pretrained(BERT)
-    model = AutoModelForSequenceClassification.from_pretrained(BERT, num_labels=1).to(DEVICE)
+    model = AutoModelForSequenceClassification.from_pretrained(BERT, num_labels=1)
     model.gradient_checkpointing_enable()
-    optimizer = torch.optim.AdamW(model.parameters(), lr=2e-5, weight_decay=0.01)
-    steps = EPOCHS * math.ceil(len(rows["train"]) / BATCH)
+
+    def score(rows):
+        encoded = tok([r["text"] for r in rows], truncation=True, max_length=512, padding=True, return_tensors="pt").to(DEVICE)
+        return model(**encoded).logits.squeeze(-1)
+
+    return model, score, [{"params": list(model.parameters()), "lr": 2e-5}]
+
+
+def train(kind, rows):
+    model, score, groups = {"laya": laya, "bert": bert}[kind]()
+    model.to(DEVICE)
+    by_question = defaultdict(list)
+    for r in rows["train"]:
+        by_question[r["question"]].append(r)
+    questions = list(by_question.values())
+    optimizer = torch.optim.AdamW(groups, weight_decay=0.01)
+    steps = EPOCHS * len(questions)
     scheduler = get_linear_schedule_with_warmup(optimizer, steps // 10, steps)
-
-    def encode(batch):
-        return tok([r["text"] for r in batch], truncation=True, max_length=512, padding=True, return_tensors="pt").to(DEVICE)
-
     rng = random.Random(0)
     scores = {}
     for epoch in range(1, EPOCHS + 1):
         model.train()
-        train = rows["train"][:]
-        rng.shuffle(train)
-        for i in tqdm(range(0, len(train), BATCH), desc=f"epoch {epoch}"):
-            batch = train[i:i + BATCH]
-            logits = model(**encode(batch)).logits.squeeze(-1)
-            F.binary_cross_entropy_with_logits(logits, torch.tensor([r["p"] for r in batch], device=DEVICE)).backward()
+        rng.shuffle(questions)
+        for group in tqdm(questions, desc=f"epoch {epoch}"):
+            p = torch.tensor([r["p"] for r in group], device=DEVICE)
+            with torch.autocast(DEVICE.type, dtype=torch.bfloat16, enabled=DEVICE.type == "cuda"):
+                logits = score(group)
+            loss = -(p / p.sum() * torch.log_softmax(logits.float(), 0)).sum()
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             optimizer.step()
             scheduler.step()
             optimizer.zero_grad()
         model.eval()
-        with torch.no_grad():
-            scores[epoch] = [s for i in range(0, len(rows["val"]), BATCH) for s in model(**encode(rows["val"][i:i + BATCH])).logits.squeeze(-1).tolist()]
-    model.save_pretrained(OUT / f"bert/fold{fold}")
-    tok.save_pretrained(OUT / f"bert/fold{fold}")
+        with torch.no_grad(), torch.autocast(DEVICE.type, dtype=torch.bfloat16, enabled=DEVICE.type == "cuda"):
+            scores[epoch] = [s for i in range(0, len(rows["val"]), 24) for s in score(rows["val"][i:i + 24]).float().tolist()]
     return scores
 
 
-def cross_validate(kind):
+def cross_validate(kind, size):
     rows, scores, no_memory = [], defaultdict(list), {}
     for fold in range(FOLDS):
-        fold_rows, no_memory = pairs.load(fold)
+        fold_rows, no_memory = pairs.load(fold, size)
         rows += fold_rows["val"]
-        for epoch, s in json.loads((OUT / f"{kind}_fold{fold}.json").read_text(encoding="utf-8")).items():
+        for epoch, s in json.loads((OUT / f"{kind}_n{size}_fold{fold}.json").read_text(encoding="utf-8")).items():
             scores[epoch] += s
     return {epoch: report(rows, s, no_memory) for epoch, s in scores.items()}
 
 
-def main(kind, fold):
+def main(kind, fold, size):
     if fold == "cv":
-        results = cross_validate(kind)
+        results = cross_validate(kind, int(size))
     else:
         torch.manual_seed(0)
-        rows, no_memory = pairs.load(int(fold))
-        scores = {"laya": train_laya, "bert": train_bert}[kind](rows, int(fold))
-        (OUT / f"{kind}_fold{fold}.json").write_text(json.dumps(scores), encoding="utf-8")
+        rows, no_memory = pairs.load(int(fold), int(size))
+        scores = train(kind, rows)
+        (OUT / f"{kind}_n{size}_fold{fold}.json").write_text(json.dumps(scores), encoding="utf-8")
         results = {epoch: report(rows["val"], s, no_memory) for epoch, s in scores.items()}
-    (OUT / f"{kind}_{fold}_report.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+    (OUT / f"{kind}_n{size}_{fold}_report.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(json.dumps(results, indent=2))
 
 
