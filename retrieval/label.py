@@ -10,7 +10,7 @@ from tqdm import tqdm
 
 from retrieval import data
 
-LOG = data.ROOT / "logs/retrieval/steam_responses.jsonl"
+LOG = data.RESPONSES
 client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=os.environ["OPEN_ROUTER_API_KEY"])
 
 
