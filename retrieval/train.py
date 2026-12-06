@@ -97,7 +97,7 @@ def train(kind, rows):
     steps = EPOCHS * len(questions)
     scheduler = get_linear_schedule_with_warmup(optimizer, steps // 10, steps)
     rng = random.Random(0)
-    scores = {}
+    scores, fit = {}, {}
     for epoch in range(1, EPOCHS + 1):
         model.train()
         rng.shuffle(questions)
@@ -114,7 +114,8 @@ def train(kind, rows):
         model.eval()
         with torch.no_grad(), torch.autocast(DEVICE.type, dtype=torch.bfloat16, enabled=DEVICE.type == "cuda"):
             scores[epoch] = [s for i in range(0, len(rows["val"]), 24) for s in score(rows["val"][i:i + 24]).float().tolist()]
-    return scores
+            fit[epoch] = [s for group in by_question.values() for s in score(group).float().tolist()]
+    return scores, fit
 
 
 def cross_validate(kind, size):
@@ -133,8 +134,9 @@ def main(kind, fold, size):
     else:
         torch.manual_seed(0)
         rows, no_memory = pairs.load(int(fold), int(size))
-        scores = train(kind, rows)
+        scores, fit = train(kind, rows)
         (OUT / f"{kind}_n{size}_fold{fold}.json").write_text(json.dumps(scores), encoding="utf-8")
+        (OUT / f"{kind}_n{size}_fold{fold}_fit.json").write_text(json.dumps(fit), encoding="utf-8")
         results = {epoch: report(rows["val"], s, no_memory) for epoch, s in scores.items()}
     (OUT / f"{kind}_n{size}_{fold}_report.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(json.dumps(results, indent=2))
