@@ -16,7 +16,9 @@ from transformers.optimization import get_linear_schedule_with_warmup
 
 from retrieval import data, pairs
 
-OUT = data.ROOT / "logs/retrieval/models"
+SCORES = data.ROOT / "logs/retrieval/scores"
+REPORTS = data.ROOT / "logs/retrieval/reports"
+MODELS = data.ROOT / "logs/retrieval/models"
 LAYA, LAYA_REVISION = "convaiinnovations/laya", "7b928d828b7b0e022f929d9bd2e44165aa270148"
 BERT = "answerdotai/ModernBERT-large"
 EPOCHS = 3
@@ -86,7 +88,7 @@ def bert():
     return model, score, [{"params": list(model.parameters()), "lr": 2e-5}]
 
 
-def train(kind, rows):
+def train(kind, rows, save=None):
     model, score, groups = {"laya": laya, "bert": bert}[kind]()
     model.to(DEVICE)
     by_question = defaultdict(list)
@@ -114,6 +116,9 @@ def train(kind, rows):
         model.eval()
         with torch.no_grad(), torch.autocast(DEVICE.type, dtype=torch.bfloat16, enabled=DEVICE.type == "cuda"):
             scores[epoch] = [s for i in range(0, len(rows["val"]), 24) for s in score(rows["val"][i:i + 24]).float().tolist()]
+    if save:
+        save.parent.mkdir(exist_ok=True)
+        torch.save(model.state_dict(), save)
     return scores
 
 
@@ -122,7 +127,7 @@ def cross_validate(name, size):
     for fold in range(FOLDS):
         fold_rows, no_memory = pairs.load(fold, size)
         rows += fold_rows["val"]
-        for epoch, s in json.loads((OUT / f"{name}_fold{fold}.json").read_text(encoding="utf-8")).items():
+        for epoch, s in json.loads((SCORES / f"{name}_fold{fold}.json").read_text(encoding="utf-8")).items():
             scores[epoch] += s
     return {epoch: report(rows, s, no_memory) for epoch, s in scores.items()}
 
@@ -134,12 +139,12 @@ def main(kind, fold, size, flip=""):
     else:
         torch.manual_seed(0)
         rows, no_memory = pairs.load(fold if fold == "test" else int(fold), int(size), bool(flip))
-        scores = train(kind, rows)
-        (OUT / f"{name}_fold{fold}.json").write_text(json.dumps(scores), encoding="utf-8")
+        scores = train(kind, rows, MODELS / f"{name}.pt" if fold == "test" else None)
+        (SCORES / f"{name}_fold{fold}.json").write_text(json.dumps(scores), encoding="utf-8")
         if fold == "test":
             return
         results = {epoch: report(rows["val"], s, no_memory) for epoch, s in scores.items()}
-    (OUT / f"{name}_{fold}_report.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+    (REPORTS / f"{name}_{fold}_report.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(json.dumps(results, indent=2))
 
 

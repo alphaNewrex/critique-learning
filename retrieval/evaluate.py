@@ -10,7 +10,7 @@ from retrieval import data, pairs
 from retrieval.build import label
 
 OUT = data.ROOT / "logs/retrieval/steam_test_responses.jsonl"
-MODELS = data.ROOT / "logs/retrieval/models"
+SCORES = data.ROOT / "logs/retrieval/scores"
 EPOCH = "3"
 
 
@@ -24,7 +24,7 @@ def picks():
         "stella top-1": {q: min(c, key=lambda r: r["rank"])["entry"] for q, c in by_question.items()},
     }
     for kind in ("laya", "bert"):
-        scores = json.loads((MODELS / f"{kind}_flip_n20_foldtest.json").read_text(encoding="utf-8"))[EPOCH]
+        scores = json.loads((SCORES / f"{kind}_flip_n20_foldtest.json").read_text(encoding="utf-8"))[EPOCH]
         best = {}
         for r, s in zip(rows["val"], scores):
             if r["question"] not in best or (s, -r["rank"]) > best[r["question"]][0]:
