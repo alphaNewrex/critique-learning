@@ -117,26 +117,27 @@ def train(kind, rows):
     return scores
 
 
-def cross_validate(kind, size):
+def cross_validate(name, size):
     rows, scores, no_memory = [], defaultdict(list), {}
     for fold in range(FOLDS):
         fold_rows, no_memory = pairs.load(fold, size)
         rows += fold_rows["val"]
-        for epoch, s in json.loads((OUT / f"{kind}_n{size}_fold{fold}.json").read_text(encoding="utf-8")).items():
+        for epoch, s in json.loads((OUT / f"{name}_fold{fold}.json").read_text(encoding="utf-8")).items():
             scores[epoch] += s
     return {epoch: report(rows, s, no_memory) for epoch, s in scores.items()}
 
 
-def main(kind, fold, size):
+def main(kind, fold, size, flip=""):
+    name = f"{kind}{'_flip' if flip else ''}_n{size}"
     if fold == "cv":
-        results = cross_validate(kind, int(size))
+        results = cross_validate(name, int(size))
     else:
         torch.manual_seed(0)
-        rows, no_memory = pairs.load(int(fold), int(size))
+        rows, no_memory = pairs.load(int(fold), int(size), bool(flip))
         scores = train(kind, rows)
-        (OUT / f"{kind}_n{size}_fold{fold}.json").write_text(json.dumps(scores), encoding="utf-8")
+        (OUT / f"{name}_fold{fold}.json").write_text(json.dumps(scores), encoding="utf-8")
         results = {epoch: report(rows["val"], s, no_memory) for epoch, s in scores.items()}
-    (OUT / f"{kind}_n{size}_{fold}_report.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+    (OUT / f"{name}_{fold}_report.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(json.dumps(results, indent=2))
 
 

@@ -10,7 +10,6 @@ from tqdm import tqdm
 
 from retrieval import data
 
-LOG = data.RESPONSES
 SYSTEM_PROMPT = "You are a helpful, wise, and knowledgeable assistant."
 client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=os.environ["OPEN_ROUTER_API_KEY"])
 
@@ -29,7 +28,7 @@ def prompt(question, example=None):
     )
 
 
-def plan(questions):
+def plan(questions, extra):
     rng = random.Random(0)
     calls = []
     for q in questions:
@@ -38,9 +37,10 @@ def plan(questions):
         calls += [(q, None, r) for r in range(3)]
         for entry in q["pool"]:
             calls.append((q, entry, 0))
-            if rng.random() < 0.1:
+            if rng.random() < extra:
                 calls.append((q, entry, 1))
     return calls
+
 
 
 def ask(call, memory):
@@ -73,16 +73,20 @@ def ask(call, memory):
     }
 
 
-def main(limit=None):
+def main(flipped=False, limit=None):
     questions, memory = data.load_steam()
-    done = {(r["question"], r["entry"], r["repeat"]) for r in map(json.loads, LOG.read_text(encoding="utf-8").splitlines())} if LOG.exists() else set()
-    todo = [c for c in plan(questions) if (c[0]["id"], c[1], c[2]) not in done][:limit]
-    LOG.parent.mkdir(parents=True, exist_ok=True)
-    with open(LOG, "a", encoding="utf-8") as f, ThreadPoolExecutor(8) as pool:
+    log = data.FLIPPED if flipped else data.RESPONSES
+    if flipped:
+        questions = [data.flip(q) for q in questions]
+    done = {(r["question"], r["entry"], r["repeat"]) for r in map(json.loads, log.read_text(encoding="utf-8").splitlines())} if log.exists() else set()
+    todo = [c for c in plan(questions, 0 if flipped else 0.1) if (c[0]["id"], c[1], c[2]) not in done][:limit]
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with open(log, "a", encoding="utf-8") as f, ThreadPoolExecutor(8) as pool:
         for record in tqdm(pool.map(lambda c: ask(c, memory), todo), total=len(todo)):
             f.write(json.dumps(record) + "\n")
             f.flush()
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else None)
+    args = sys.argv[1:]
+    main("flip" in args, next((int(a) for a in args if a.isdigit()), None))

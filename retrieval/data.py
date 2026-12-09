@@ -1,9 +1,11 @@
+import re
 from pathlib import Path
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 RESPONSES = ROOT / "logs/retrieval/steam_responses.jsonl"
+FLIPPED = ROOT / "logs/retrieval/steam_responses_flipped.jsonl"
 RANKS = ROOT / "logs/retrieval/steam_stella_rank.json"
 GENRES = ROOT / "logs/retrieval/steam_genres.json"
 MODEL = "gpt-4o-mini-2024-07-18"
@@ -24,3 +26,8 @@ def load_steam():
         for i, row in enumerate(test.to_dict("records")):
             questions.append({"id": f"{group}/test/{i}", "split": "test", "prompt": row["prompt"], "y_true": row["y_true"], "pool": ids})
     return questions, memory
+
+
+def flip(q):
+    a, b = re.findall(r'"([^"]+)"', q["prompt"].split("Respond only")[0])
+    return {**q, "prompt": q["prompt"].replace(f'"{a}" or "{b}"', f'"{b}" or "{a}"'), "y_true": str(1 - int(q["y_true"]))}

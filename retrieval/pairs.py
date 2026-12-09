@@ -37,7 +37,7 @@ def text(question, example, rank, size, distance, table):
     )
 
 
-def load(fold, size=20):
+def load(fold, size=20, flipped=False):
     questions, memory = data.load_steam()
     by_id = {q["id"]: q for q in questions}
     val, train = split(questions, fold, size)
@@ -45,6 +45,7 @@ def load(fold, size=20):
     table = json.loads(data.GENRES.read_text(encoding="utf-8"))
     records = [json.loads(line) for line in data.RESPONSES.read_text(encoding="utf-8").splitlines()]
     answers = {(r["question"], r["entry"]): r for r in records if r["entry"] and r["repeat"] == 0}
+    flips = {(r["question"], r["entry"]): r["p_correct"] for r in map(json.loads, data.FLIPPED.read_text(encoding="utf-8").splitlines()) if r["entry"]} if flipped else {}
     alone = defaultdict(list)
     for r in records:
         if r["entry"] is None:
@@ -61,13 +62,20 @@ def load(fold, size=20):
                 "entry": entry,
                 "rank": rank,
                 "distance": distance,
-                "p": a["p_correct"],
+                "p": min(a["p_correct"], flips[(q["id"], entry)]) if flipped and side == "train" else a["p_correct"],
                 "correct": a["pred"] == a["y_true"],
             })
     for side in ("train", "val"):
         for r in rows[side]:
             q = by_id[r["question"]]
             r["text"] = text(q["prompt"], memory[r["entry"]], r["rank"], len(q["pool"]), r["distance"], table)
+    if flipped:
+        helped = {r["question"] for r in rows["train"] if r["p"] > 0.5}
+        rows["train"] = [r for r in rows["train"] if r["question"] in helped]
+        rows["train"] += [
+            {**r, "question": r["question"] + "/flip", "text": text(data.flip(by_id[r["question"]])["prompt"], memory[r["entry"]], r["rank"], len(by_id[r["question"]]["pool"]), r["distance"], table)}
+            for r in rows["train"]
+        ]
     no_memory = {
         q: (statistics.fmean(r["pred"] == r["y_true"] for r in rs), statistics.fmean(r["p_correct"] for r in rs))
         for q, rs in alone.items()
