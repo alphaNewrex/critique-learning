@@ -55,8 +55,6 @@ def load(fold, size=20):
         if side is None:
             continue
         for rank, (entry, distance) in enumerate(ranks[q["id"]], 1):
-            if side == "train" and entry in val:
-                continue
             a = answers[(q["id"], entry)]
             rows[side].append({
                 "question": q["id"],
