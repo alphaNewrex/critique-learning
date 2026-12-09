@@ -8,7 +8,7 @@ import urllib.request
 
 from retrieval import data
 
-OUT = data.ROOT / "logs/retrieval/steam_genres.json"
+OUT = data.GENRES
 UCSD = "https://mcauleylab.ucsd.edu/public_datasets/data/steam/steam_games.json.gz"
 EXTRA = re.compile(r"( - .*| DLC .*| (Multiplayer|Single Player|Beta|Demo|Soundtrack)\b.*)$")
 EDITION = re.compile(r"(gameoftheyear|goty|edition|definitive|deathinitive|remastered|redux|directorscut|complete|enhanced|gold|special|legacy|steam|hd)+$")

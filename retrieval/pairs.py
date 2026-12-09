@@ -5,7 +5,6 @@ import statistics
 from collections import defaultdict
 
 from retrieval import data
-from retrieval.genres import OUT as GENRES
 
 QUESTION = "Will the agent answer the new question correctly after seeing this past example?"
 
@@ -43,7 +42,7 @@ def load(fold, size=20):
     by_id = {q["id"]: q for q in questions}
     val, train = split(questions, fold, size)
     ranks = json.loads(data.RANKS.read_text(encoding="utf-8"))
-    table = json.loads(GENRES.read_text(encoding="utf-8"))
+    table = json.loads(data.GENRES.read_text(encoding="utf-8"))
     records = [json.loads(line) for line in data.RESPONSES.read_text(encoding="utf-8").splitlines()]
     answers = {(r["question"], r["entry"]): r for r in records if r["entry"] and r["repeat"] == 0}
     alone = defaultdict(list)

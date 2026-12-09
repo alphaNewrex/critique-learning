@@ -5,8 +5,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 RESPONSES = ROOT / "logs/retrieval/steam_responses.jsonl"
 RANKS = ROOT / "logs/retrieval/steam_stella_rank.json"
+GENRES = ROOT / "logs/retrieval/steam_genres.json"
 MODEL = "gpt-4o-mini-2024-07-18"
-SYSTEM_PROMPT = "You are a helpful, wise, and knowledgeable assistant."
 
 
 def load_steam():
@@ -24,17 +24,3 @@ def load_steam():
         for i, row in enumerate(test.to_dict("records")):
             questions.append({"id": f"{group}/test/{i}", "split": "test", "prompt": row["prompt"], "y_true": row["y_true"], "pool": ids})
     return questions, memory
-
-
-def prompt(question, example=None):
-    if example is None:
-        return question
-    return (
-        "Here are some examples that may be useful:\n\n"
-        "Example 1:\n"
-        f"Question: {example['prompt']}\n"
-        f"Agent Response: {example['response']}\n"
-        f"Reflection: {example['reflection']}\n"
-        "\n"
-        f"\nHere is your final question. Make sure to learn from these past examples!\n{question}"
-    )

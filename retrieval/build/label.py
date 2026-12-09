@@ -11,7 +11,22 @@ from tqdm import tqdm
 from retrieval import data
 
 LOG = data.RESPONSES
+SYSTEM_PROMPT = "You are a helpful, wise, and knowledgeable assistant."
 client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=os.environ["OPEN_ROUTER_API_KEY"])
+
+
+def prompt(question, example=None):
+    if example is None:
+        return question
+    return (
+        "Here are some examples that may be useful:\n\n"
+        "Example 1:\n"
+        f"Question: {example['prompt']}\n"
+        f"Agent Response: {example['response']}\n"
+        f"Reflection: {example['reflection']}\n"
+        "\n"
+        f"\nHere is your final question. Make sure to learn from these past examples!\n{question}"
+    )
 
 
 def plan(questions):
@@ -33,8 +48,8 @@ def ask(call, memory):
     response = client.chat.completions.create(
         model=f"openai/{data.MODEL}",
         messages=[
-            {"role": "system", "content": data.SYSTEM_PROMPT},
-            {"role": "user", "content": data.prompt(q["prompt"], memory.get(entry))},
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": prompt(q["prompt"], memory.get(entry))},
         ],
         temperature=0,
         max_tokens=32,
