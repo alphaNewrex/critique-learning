@@ -133,9 +133,11 @@ def main(kind, fold, size, flip=""):
         results = cross_validate(name, int(size))
     else:
         torch.manual_seed(0)
-        rows, no_memory = pairs.load(int(fold), int(size), bool(flip))
+        rows, no_memory = pairs.load(fold if fold == "test" else int(fold), int(size), bool(flip))
         scores = train(kind, rows)
         (OUT / f"{name}_fold{fold}.json").write_text(json.dumps(scores), encoding="utf-8")
+        if fold == "test":
+            return
         results = {epoch: report(rows["val"], s, no_memory) for epoch, s in scores.items()}
     (OUT / f"{name}_{fold}_report.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(json.dumps(results, indent=2))

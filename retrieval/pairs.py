@@ -40,7 +40,11 @@ def text(question, example, rank, size, distance, table):
 def load(fold, size=20, flipped=False):
     questions, memory = data.load_steam()
     by_id = {q["id"]: q for q in questions}
-    val, train = split(questions, fold, size)
+    if fold == "test":
+        val = {q["id"] for q in questions if q["split"] == "test"}
+        train = {q["id"] for q in questions if q["split"] == "train"}
+    else:
+        val, train = split(questions, fold, size)
     ranks = json.loads(data.RANKS.read_text(encoding="utf-8"))
     table = json.loads(data.GENRES.read_text(encoding="utf-8"))
     records = [json.loads(line) for line in data.RESPONSES.read_text(encoding="utf-8").splitlines()]
@@ -56,14 +60,14 @@ def load(fold, size=20, flipped=False):
         if side is None:
             continue
         for rank, (entry, distance) in enumerate(ranks[q["id"]], 1):
-            a = answers[(q["id"], entry)]
+            a = answers.get((q["id"], entry))
             rows[side].append({
                 "question": q["id"],
                 "entry": entry,
                 "rank": rank,
                 "distance": distance,
-                "p": min(a["p_correct"], flips[(q["id"], entry)]) if flipped and side == "train" else a["p_correct"],
-                "correct": a["pred"] == a["y_true"],
+                "p": None if a is None else min(a["p_correct"], flips[(q["id"], entry)]) if flipped and side == "train" else a["p_correct"],
+                "correct": None if a is None else a["pred"] == a["y_true"],
             })
     for side in ("train", "val"):
         for r in rows[side]:
