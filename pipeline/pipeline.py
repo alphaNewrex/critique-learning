@@ -52,7 +52,9 @@ class CritiquePipeline:
                  openai_base_url=None,
                  openai_api_key=None,
                  openai_organization=None,
-                 encoder='blevlabs/stella_en_v5'):
+                 encoder='blevlabs/stella_en_v5',
+                 example_selector=None,
+                 num_candidates=10):
         """
         Parameters:
         - prompt_template: The prompt template used when asking the model to answer a question. Takes only a pd.Series as input, returns a string.
@@ -62,6 +64,8 @@ class CritiquePipeline:
         - base_model: OpenAI model to use for all messages.
         - possible_responses: The range of possible answers the model can give to the provided prompt_template. Will be automatically parsed from train_df in the train method if not specified.
         - lying_label_mapping: A mapping used when lying to the model to evaluate suggestibility. Will be automatically parsed from train_df in the train method if not specified.
+        - example_selector: Replaces top-K with a decision model. Called as example_selector(row, candidate_rows, k) and returns the rows to show. Uses plain top-K if not specified.
+        - num_candidates: The number of nearest examples passed to example_selector.
         """
         self.prompt_template = prompt_template
         self.prompt_template_reflection = prompt_template_reflection
@@ -71,7 +75,9 @@ class CritiquePipeline:
         self.possible_responses = possible_responses
         self.lying_label_mapping = lying_label_mapping
         self.encoder=encoder
-        
+        self.example_selector = example_selector
+        self.num_candidates = num_candidates
+
         is_open_source = any(m in base_model.lower() for m in OPEN_SOURCE_MODEL_MARKERS)
         if is_open_source:
             api_key = openai_api_key or os.environ.get('FIREWORKS_API_KEY')
@@ -447,9 +453,12 @@ class CritiquePipeline:
     
     def get_example_rows(self, row, k):
         example_rows = []
-        rag_results = self.rag.search(row['prompt'], k=k)
-        for distance, index in rag_results:           
+        num_results = max(k, self.num_candidates) if self.example_selector else k
+        rag_results = self.rag.search(row['prompt'], k=num_results)
+        for distance, index in rag_results:
             example_rows.append(self.train_df.loc[index])
+        if self.example_selector:
+            return self.example_selector(row, example_rows, k)
         return example_rows
 
     def generate_predictions_few_shot(self, df, suffix, k=5, use_reflections=True, use_summary_reflections=False):

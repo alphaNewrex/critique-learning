@@ -1,0 +1,40 @@
+[project]
+name = "critique-retrieval"
+version = "0.1.0"
+description = "Learned retrieval for critique-based agent memory"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "numpy==1.26.2",
+    "openai>=1.65.4,<2",
+    "tqdm>=4.66.5",
+]
+
+[project.optional-dependencies]
+# Pinned to the paper's versions so the short lists match its retrieval.
+embed = [
+    "accelerate==1.6.0",
+    "faiss-cpu==1.11.0",
+    "pandas==2.2.3",
+    # Older scipy wheels fail to load on current macOS.
+    "scipy>=1.16",
+    "sentence-transformers==4.1.0",
+    "tokenizers==0.21.1",
+    "torch==2.7.0",
+    "transformers==4.51.3",
+]
+
+train = ["laya==0.4.21"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/critique_retrieval"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
