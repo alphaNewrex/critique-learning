@@ -52,3 +52,10 @@ def test_ensembles_map_answers_back_before_voting():
         records.append({"condition": f"c~repeat{i}", "question_id": "m/test/0", "pred": "1", "order": MCR["options"]})
     result = shuffle.ensembles(records, "c", {"m/test/0": MCR})["mcr"]["m/test/0"]
     assert result == {"single": False, "shuffle": True, "repeat": False}
+
+
+def test_repeat_means_average_unchanged_runs_only():
+    runs = [{"condition": c, "task": "mcr", "question_id": "q", "correct": hit} for c, hit in
+            [("x", True), ("x~repeat1", False), ("x~repeat2", True), ("x~repeat3", True), ("x~shuffle1", False)]]
+    partial = [{"condition": "x", "task": "mcr", "question_id": "r", "correct": True}]
+    assert shuffle.repeat_means(runs + partial, "x") == {"mcr": {"q": 0.75}}

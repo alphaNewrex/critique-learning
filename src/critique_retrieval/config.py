@@ -50,7 +50,7 @@ TASK_DIRS = {
     "movie": [f"movie_sample_{i}" for i in _USERS],
 }
 # Hypothesis tests run on these. The rest only add training questions.
-CORE_TASKS = ("steam", "mcr")
+CORE_TASKS = ("steam", "mcr", "movie", "anime")
 # No test question in these tasks names an item that memory names, but many train
 # questions do, and the judges rank those examples first. Training drops them so it
 # sees what test sees.

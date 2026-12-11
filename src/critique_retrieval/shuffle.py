@@ -72,6 +72,21 @@ def ensembles(records: list[dict], condition: str, questions: dict) -> dict[str,
     return result
 
 
+def repeat_means(records: list[dict], condition: str) -> dict[str, dict[str, float]]:
+    """Each question's accuracy averaged over its unchanged runs, per task. Only questions
+    with all VARIANTS runs count, so every condition averages the same number of runs."""
+    runs = {}
+    for r in records:
+        base, _, variant = r["condition"].partition("~")
+        if base == condition and (not variant or variant.startswith("repeat")):
+            runs.setdefault((r["task"], r["question_id"]), []).append(r["correct"])
+    result = {}
+    for (task, question_id), hits in runs.items():
+        if len(hits) == VARIANTS:
+            result.setdefault(task, {})[question_id] = sum(hits) / VARIANTS
+    return result
+
+
 def vote(answers: list[str | None]) -> str | None:
     """The most common answer; ties go to the earliest answer among the tied, so the unchanged prompt wins."""
     counts = Counter(a for a in answers if a is not None)

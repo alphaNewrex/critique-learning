@@ -102,3 +102,14 @@ def test_outcomes_ask_each_candidate_and_no_memory_and_average_hits():
     assert [c["condition"] for c in calls] == ["outcome|none|0", "outcome|none|1", "outcome|a|0", "outcome|a|1"]
     records = [{**c, "correct": c["condition"] != "outcome|a|1"} for c in calls]
     assert outcome_rates(records) == {"q": {NO_MEMORY: 1.0, "a": 0.5}}
+
+
+def test_robust_can_plan_repeats_without_shuffles():
+    from critique_retrieval.answering import plan_robust
+
+    question = {"question_id": "q", "task": "mcr", "split": "test", "prompt": "Option 1: a\nOption 2: b\nOption 3: c\nOption 4: d",
+                "y_true": "1", "options": ["1", "2", "3", "4"]}
+    memory = [{"entry_id": e, "prompt": e, "response": "r", "reflection": "x"} for e in ("a", "b")]
+    calls = plan_robust([question], [], memory, ["mcr"], "m", {"c@2": {"q": ["a", "b"]}}, ("repeat",))
+    assert [c["condition"] for c in calls] == ["c@2~repeat1", "c@2~repeat2", "c@2~repeat3"]
+    assert all(c["entry_id"] == ["a", "b"] and c["order"] == question["options"] for c in calls)

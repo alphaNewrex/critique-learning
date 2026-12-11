@@ -129,10 +129,11 @@ def outcome_rates(records: list[dict]) -> dict[str, dict[str, float]]:
     return {q: {e: sum(v) / len(v) for e, v in by_entry.items()} for q, by_entry in hits.items()}
 
 
-def plan_robust(questions, shortlists, memory, tasks, model, examples) -> list[dict]:
+def plan_robust(questions, shortlists, memory, tasks, model, examples, kinds=("shuffle", "repeat")) -> list[dict]:
     """Plans the extra variants for shuffling and voting; variant 0 is the condition's existing run.
 
-    `examples` maps a condition name to the entry ids it shows per question.
+    `examples` maps a condition name to the entry ids it shows per question. `kinds` picks
+    shuffled variants, unchanged repeats, or both.
     """
     entries = {e["entry_id"]: e for e in memory}
     calls = []
@@ -144,6 +145,8 @@ def plan_robust(questions, shortlists, memory, tasks, model, examples) -> list[d
             for i, order in enumerate(shuffle.orders(q)[1:], 1):
                 for name, variant in ((f"{condition}~shuffle{i}", shuffle.relabel(q, order)),
                                       (f"{condition}~repeat{i}", {**q, "order": q["options"]})):
+                    if name.rpartition("~")[2].rstrip("0123456789") not in kinds:
+                        continue
                     prompt = (examples_prompt(variant["prompt"], [entries[e] for e in ids]) if ids
                               else no_memory_prompt(variant["prompt"]))
                     call = _call(model, name, variant, ids[0] if len(ids) == 1 else ids or None, prompt)

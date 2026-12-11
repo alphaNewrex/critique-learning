@@ -141,7 +141,8 @@ def score(args):
         from critique_retrieval import d3_lora
 
         adapter = args.adapter.resolve()
-        agent, name = selection.SystemOne(d3_lora.load_tuned(adapter)), adapter.name
+        model, distance_weight, temperature = d3_lora.load_tuned(adapter)
+        agent, name = selection.SystemOne(model), adapter.name
     elif args.hub:
         from critique_retrieval import d3_lora
 
@@ -160,6 +161,8 @@ def score(args):
     keep = lambda q: q["question_id"] in val or (q["split"] == "test" and q["task"] in CORE_TASKS)
     shortlists = read_jsonl(SHORTLISTS)
     rows = selection.score(agent, read_jsonl(QUESTIONS), shortlists, read_jsonl(MEMORY), keep)
+    if args.adapter and distance_weight:
+        rows = d3_lora.add_distance(rows, shortlists, distance_weight, temperature)
     print(f"{write_jsonl(LAYA_SCORES / f'{name}.jsonl', rows)} short lists scored")
     pick_report(rows)
 
@@ -170,8 +173,10 @@ def train_d3(args):
     result = d3_lora.train(
         args.data.resolve(), args.output.resolve(), args.epochs, args.micro_batch,
         args.grad_accum, args.lr, args.rank, args.alpha,
+        args.listwise, args.sharpness, args.distance, SHORTLISTS,
     )
-    print(json.dumps({k: result[k] for k in ("val_before", "val_after", "temperature", "trainable_parameters")}, indent=2))
+    keys = ("val_before", "val_after", "temperature", "distance_weight", "trainable_parameters")
+    print(json.dumps({k: result[k] for k in keys if k in result}, indent=2))
 
 
 def pick_report(rows):
@@ -268,13 +273,18 @@ def robust(args):
     for condition in args.conditions:
         if condition == "no_memory":
             examples[condition] = {q: [] for q in candidates}
-        elif condition == "top5":
-            examples[condition] = {q: ids[:5] for q, ids in candidates.items()}
+        elif condition in ("top3", "top5"):
+            examples[condition] = {q: ids[: int(condition[3:])] for q, ids in candidates.items()}
         else:
-            scores = {r["question_id"]: r["scores"] for r in read_jsonl(LAYA_SCORES / f"{condition}.jsonl")}
-            examples[condition] = {q: [max(sorted(s), key=s.get)] for q, s in scores.items()}
+            # "name@3" shows the model's 3 best, as in evaluate; plain "name" shows its best.
+            name, _, k = condition.partition("@")
+            scores = {r["question_id"]: r["scores"] for r in read_jsonl(LAYA_SCORES / f"{name}.jsonl")}
+            examples[condition] = {
+                q: sorted(sorted(s), key=lambda e, s=s: -s[e])[: int(k or 1)] for q, s in scores.items()
+            }
+    kinds = ("repeat",) if args.repeats_only else ("shuffle", "repeat")
     calls = answering.plan_robust(
-        questions, read_jsonl(SHORTLISTS), read_jsonl(MEMORY), CORE_TASKS, ANSWER_MODEL, examples
+        questions, read_jsonl(SHORTLISTS), read_jsonl(MEMORY), CORE_TASKS, ANSWER_MODEL, examples, kinds
     )
     print(f"{len(calls)} calls on {ANSWER_MODEL}")
     if args.run:
@@ -289,6 +299,11 @@ def robust(args):
                 losses = sum(r["single"] and not r[kind] for r in rows.values())
                 line[f"{kind}_vs_single"] = f"{wins}-{losses} p={binomtest(wins, wins + losses).pvalue:.3f}" if wins + losses else "0-0"
             print(json.dumps({"condition": condition, "task": task, "questions": len(rows), **line}))
+    print(f"mean over {shuffle.VARIANTS} unchanged runs per question:")
+    for condition in args.conditions:
+        for task, means in sorted(shuffle.repeat_means(records, condition).items()):
+            print(json.dumps({"condition": condition, "task": task, "questions": len(means),
+                              "accuracy": round(sum(means.values()) / len(means), 3)}))
 
 
 def report(_):
@@ -387,6 +402,9 @@ def main():
     p.add_argument("--lr", type=float, default=1e-4)
     p.add_argument("--rank", type=int, default=16)
     p.add_argument("--alpha", type=int, default=32)
+    p.add_argument("--listwise", type=float, default=0.0, help="weight of the per-list loss; 0 trains pairs only")
+    p.add_argument("--sharpness", type=float, default=0.1, help="label temperature of the per-list target")
+    p.add_argument("--distance", action="store_true", help="learn a weight on each candidate's similarity")
     p.set_defaults(func=train_d3)
     p = commands.add_parser("critique", help="rewrite the core tasks' critiques with a stronger critic")
     p.add_argument("--model", default="gemini-4-argon-medium")
@@ -403,6 +421,7 @@ def main():
     p.add_argument("--conditions", nargs="+", default=["no_memory", "top5", "d3-mini-lora-15047576"])
     p.add_argument("--run", action="store_true")
     p.add_argument("--workers", type=int, default=6)
+    p.add_argument("--repeats-only", action="store_true", help="skip shuffled variants")
     p.set_defaults(func=robust)
     commands.add_parser("report", help="measure room to improve on train data").set_defaults(func=report)
     p = commands.add_parser("export", help="write labeled pairs and Laya training files")
